@@ -9,22 +9,30 @@ Route::get('/', HomeController::class)->middleware(HandleAiBots::class)->name('h
 
 Route::get('/llms.txt', function () {
     $path = public_path('llms.txt');
+
     if (! file_exists($path)) {
         abort(404);
     }
 
-    return response(file_get_contents($path), 200, [
+    $content = file_get_contents($path);
+    $content ?: throw new Exception('Could not load llms.txt content');
+
+    return response($content, 200, [
         'Content-Type' => 'text/markdown; charset=UTF-8',
     ]);
 });
 
 Route::get('/llms-full.txt', function () {
     $path = public_path('llms-full.txt');
+
     if (! file_exists($path)) {
         abort(404);
     }
 
-    return response(file_get_contents($path), 200, [
+    $content = file_get_contents($path);
+    $content ?: throw new Exception('Could not load llms-full.txt content');
+
+    return response($content, 200, [
         'Content-Type' => 'text/markdown; charset=UTF-8',
     ]);
 });
