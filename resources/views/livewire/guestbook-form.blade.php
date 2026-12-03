@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\RedirectResponse;
 use App\Models\Signee;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Volt\Component;
@@ -11,9 +12,9 @@ new class extends Component {
     public string $name = '';
     public bool $isAnonymous = false;
 
-    public function mount(string $userId)
+    public function mount(string $userId): void
     {
-        $this->user = Signee::where('alt_id', $userId)->orWhere('id', $userId)->firstOrFail();
+        $this->user = Signee::query()->where('alt_id', $userId)->orWhere('id', $userId)->firstOrFail();
 
         // Security check
         if (!app()->isLocal() && Auth::guard('signee')->id() !== $this->user->id) {
@@ -23,10 +24,10 @@ new class extends Component {
         $this->message = $this->user->message ?? '';
         $this->private = (bool) ($this->user->private ?? false);
         $this->isAnonymous = empty($this->user->name) || $this->user->name === 'Anonymous';
-        $this->name = $this->isAnonymous ? '' : $this->user->name;
+        $this->name = $this->isAnonymous ? '' : $this->user->name ?? '';
     }
 
-    public function save()
+    public function save(): RedirectResponse
     {
         // Double check auth
         if (!app()->isLocal() && Auth::guard('signee')->id() !== $this->user->id) {
@@ -51,7 +52,7 @@ new class extends Component {
         $this->user->update($updateData);
 
         $this->dispatch('guestbook-signed');
-        
+
         $this->js('$flux.modal("guestbook-modal").close()');
 
         return redirect()->to('/#guestbook')->with('status', 'Thank you for signing the guestbook!');
@@ -75,28 +76,28 @@ new class extends Component {
     </div>
 
     @if(empty($user->name) || $user->name === 'Anonymous')
-        <flux:input 
-            wire:model="name" 
-            label="Your Name (Optional)" 
-            placeholder="Enter your name if you'd like to share it" 
+        <flux:input
+            wire:model="name"
+            label="Your Name (Optional)"
+            placeholder="Enter your name if you'd like to share it"
             description="Since your login didn't provide a name, you're listed as Anonymous by default."
         />
     @endif
 
     <flux:textarea
-        wire:model="message" 
-        label="Message" 
-        placeholder="What's on your mind?" 
+        wire:model="message"
+        label="Message"
+        placeholder="What's on your mind?"
         rows="4"
         description="Share a thought, a greeting, or just say hi!"
     />
 
-    <flux:checkbox 
-        wire:model="private" 
-        label="Keep this message private" 
+    <flux:checkbox
+        wire:model="private"
+        label="Keep this message private"
         description="Only public messages are displayed on the global map."
     />
-    
+
     <div class="flex flex-col sm:flex-row sm:justify-end gap-3 mt-8">
         <flux:modal.close>
             <x-button class="text-pale-night-black dark:text-pale-night-white ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">Cancel</x-button>

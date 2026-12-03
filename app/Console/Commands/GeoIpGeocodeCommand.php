@@ -6,6 +6,7 @@ use App\Models\Signee;
 use App\Models\Visitor;
 use App\Services\GeocodeService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 
 class GeoIpGeocodeCommand extends Command
 {
@@ -14,7 +15,9 @@ class GeoIpGeocodeCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'geoip:geocode {--max-mind : Use MaxMind for coordinates instead of Geocodio}';
+    protected $signature = 'geoip:geocode
+                            {--max-mind : Use MaxMind for coordinates instead of Geocodio}
+                            {--force : Re-geocode every signee and visitor from MaxMind, replacing stored coordinates}';
 
     /**
      * The console command description.
@@ -39,6 +42,10 @@ class GeoIpGeocodeCommand extends Command
             $this->error('MaxMind database not found at '.$dbPath.'. Run geoip:download first.');
 
             return 1;
+        }
+
+        if ($this->option('force')) {
+            return $this->geocodeAllFromMaxMind($geocodeService);
         }
 
         $this->info('Fetching records missing coordinates...');
@@ -87,16 +94,8 @@ class GeoIpGeocodeCommand extends Command
                 $lat = $location['latitude'];
                 $lng = $location['longitude'];
 
-                if ($this->option('max-mind') && $lat && $lng) {
-                    $updateData = [
-                        'latitude' => $lat,
-                        'longitude' => $lng,
-                        'city' => $city,
-                        'state' => $state,
-                        'country' => $country,
-                    ];
-
-                    $record->location()->updateOrCreate([], $updateData);
+                if ($this->option('max-mind') && $this->hasCoordinates($lat, $lng)) {
+                    $this->storeMaxMindLocation($record, $location);
                     $this->info("Geocoded $ip via MaxMind.");
 
                     continue;
@@ -179,5 +178,66 @@ class GeoIpGeocodeCommand extends Command
 
             return 1;
         }
+    }
+
+    /**
+     * Replace stored coordinates for every record that has an IP address.
+     *
+     * MaxMind's own latitude and longitude are written through. Geocodio is not consulted,
+     * because it only covers a handful of countries and previously stored US guesses
+     * under the correct city name.
+     */
+    private function geocodeAllFromMaxMind(GeocodeService $geocodeService): int
+    {
+        $updated = 0;
+        $skipped = 0;
+
+        foreach ([Signee::class, Visitor::class] as $model) {
+            $model::query()
+                ->whereNotNull('ip_address')
+                ->where('ip_address', '!=', '')
+                ->lazyById()
+                ->each(function (Signee|Visitor $record) use ($geocodeService, &$updated, &$skipped): void {
+                    $ip = $record->ip_address;
+                    $location = $geocodeService->lookup($ip);
+
+                    if (! $this->hasCoordinates($location['latitude'] ?? null, $location['longitude'] ?? null)) {
+                        $this->warn("No MaxMind coordinates for {$ip}.");
+                        $skipped++;
+
+                        return;
+                    }
+
+                    $this->storeMaxMindLocation($record, $location);
+                    $updated++;
+                });
+        }
+
+        Cache::forget('guestbook_map_points_with_signees');
+        Cache::forget('guestbook_map_points_without_signees');
+
+        $this->info("Re-geocoded {$updated} records from MaxMind. Skipped {$skipped}.");
+
+        return 0;
+    }
+
+    private function hasCoordinates(mixed $latitude, mixed $longitude): bool
+    {
+        return is_numeric($latitude) && is_numeric($longitude);
+    }
+
+    /**
+     * @param  array<string, string|float|null>  $location
+     */
+    private function storeMaxMindLocation(Signee|Visitor $record, array $location): void
+    {
+        $record->location()->updateOrCreate([], [
+            'latitude' => $location['latitude'],
+            'longitude' => $location['longitude'],
+            'city' => $location['city'],
+            'state' => $location['state'],
+            'country' => $location['country'],
+            'place_id' => $location['place_id'] ?? null,
+        ]);
     }
 }

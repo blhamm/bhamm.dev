@@ -17,6 +17,9 @@ new class extends Component {
         Cache::forget('guestbook_map_points_without_signees');
     }
 
+    /**
+        @return mixed[]
+    */
     public function with(): array
     {
         $featureKey = Feature::active('guestbook-signees') ? 'with_signees' : 'without_signees';
@@ -215,7 +218,7 @@ new class extends Component {
                     :class="showSignees ? 'opacity-100' : 'opacity-50 grayscale'"
                     class="bg-pale-night-white/80 dark:bg-pale-night-black/80 backdrop-blur-md rounded-lg px-4 py-2 text-xs text-pale-night-black dark:text-white border border-pale-night-black/10 dark:border-white/10 shadow-xl flex items-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
                 <span
-                    class="inline-block w-2 h-2 rounded-full bg-[#82aaff] mr-2 shadow-[0_0_8px_rgba(130,170,255,0.6)]"></span>
+                    class="inline-block w-2 h-2 rounded-full bg-pale-night-blue mr-2 shadow-[0_0_8px_rgba(130,170,255,0.6)]"></span>
                 Signee
             </button>
             @endfeature
@@ -223,7 +226,7 @@ new class extends Component {
                     :class="showVisitors ? 'opacity-100' : 'opacity-50 grayscale'"
                     class="bg-pale-night-white/80 dark:bg-pale-night-black/80 backdrop-blur-md rounded-lg px-4 py-2 text-xs text-pale-night-black dark:text-white border border-pale-night-black/10 dark:border-white/10 shadow-xl flex items-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
                 <span
-                    class="inline-block w-2 h-2 rounded-full bg-[#c3e88d] mr-2 animate-pulse shadow-[0_0_8px_rgba(195,232,141,0.6)]"></span>
+                    class="inline-block w-2 h-2 rounded-full bg-pale-night-green mr-2 animate-pulse shadow-[0_0_8px_rgba(195,232,141,0.6)]"></span>
                 Recent Visitor
             </button>
         </div>

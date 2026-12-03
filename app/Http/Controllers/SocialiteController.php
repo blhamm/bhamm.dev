@@ -55,7 +55,7 @@ class SocialiteController extends Controller
         if (! $signee) {
             $attributes['email'] = $socialUser->getEmail();
             $attributes['name'] = ! empty($socialName) ? $socialName : 'Anonymous';
-            $signee = Signee::create($attributes);
+            $signee = Signee::query()->create($attributes);
         } else {
             if (! empty($socialName) && ($signee->name === 'Anonymous' || empty($signee->name))) {
                 $attributes['name'] = $socialName;
