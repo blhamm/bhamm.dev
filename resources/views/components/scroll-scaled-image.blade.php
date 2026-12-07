@@ -20,12 +20,46 @@
             const elephantBob = this.$refs.elephantBob;
             const elephantImg = this.$refs.elephantImg;
             const maskScale = { value: 16 };
+            // Soles sit on the last opaque row of fast_elephant.webp (1963 / 1964).
+            const FOOT_Y_RATIO = 1963 / 1964;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let lastMaskScale = Number.NaN;
 
             const setMaskTransform = () => {
+                const value = Math.round(maskScale.value * 10000) / 10000;
+                if (value === lastMaskScale) return;
+                lastMaskScale = value;
                 maskText.setAttribute(
                     'transform',
-                    `translate(1000 500) scale(${maskScale.value}) translate(-1000 -500)`,
+                    `translate(1000 500) scale(${value}) translate(-1000 -500)`,
                 );
+            };
+
+            const headerClearancePx = () => {
+                const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+                return (window.innerWidth < 768 ? 4 : 10) * rem;
+            };
+
+            // Plant the image foot line on the bottom of the final-size SHIP IT glyphs.
+            // Measured with the frame transform cleared, then shifted by the header-clearance
+            // translate the container has settled to before the run starts. Scale and the
+            // gallop use a bottom origin so neither one lifts the feet.
+            const alignElephantFeet = () => {
+                const measure = this.$refs.maskMeasure;
+                if (!measure || !elephant || !elephantImg) return;
+                const imageHeight = elephantImg.offsetHeight;
+                if (!imageHeight) return;
+
+                const previous = container.style.transform;
+                container.style.transform = 'none';
+                const textRect = measure.getBoundingClientRect();
+                const wrapperRect = wrapper.getBoundingClientRect();
+                container.style.transform = previous;
+
+                if (!textRect.height) return;
+
+                const textBottom = textRect.bottom - wrapperRect.top + headerClearancePx();
+                elephant.style.top = `${textBottom - imageHeight * FOOT_Y_RATIO}px`;
             };
 
             const getStartScale = () => {
@@ -64,9 +98,18 @@
                 },
             });
 
-            // Initial states
+            // Initial states. Origin is the sole line so the 0.9 → 1.15 scale
+            // grows upward and the feet stay on the mask.
             setMaskTransform();
-            gsap.set(elephant, { autoAlpha: 0, x: '120vw' });
+            gsap.set(elephant, {
+                autoAlpha: 0,
+                x: '120vw',
+                transformOrigin: '50% 100%',
+            });
+            gsap.set(elephantBob, {
+                transformOrigin: '50% 100%',
+                scaleY: 1,
+            });
 
             // Phase 1: Framing zoom out (0.0 -> 0.8)
             tl.fromTo(
@@ -134,49 +177,75 @@
             );
 
             // Phase 3: Fast Elephant Running Animation (2.3 -> 3.8)
-            // Make visible right before entering screen
-            tl.set(elephant, { autoAlpha: 1 }, 2.25);
-
-            // X-axis translation & scaling on outer elephant container
-            tl.fromTo(
-                elephant,
-                { x: '120vw', scale: 0.9 },
-                {
-                    x: '-120vw',
-                    scale: 1.15,
-                    ease: 'power1.inOut',
-                    duration: 1.5,
-                },
-                2.3,
-            );
-
-            // Y-axis bobbing on inner elephantBob wrapper (isolates transforms and prevents matrix conflicts)
-            tl.fromTo(
-                elephantBob,
-                { y: 0 },
-                {
-                    y: -28,
-                    repeat: 3,
-                    yoyo: true,
-                    ease: 'sine.inOut',
-                    duration: 0.375, // 0.375 * 4 = 1.5s exactly matches the run duration
-                },
-                2.3,
-            );
-
-            // Hide offscreen elephant after run finishes
+            // The container's header-clearance tween also ends at 2.3, so the
+            // feet (aligned to that settled mask) don't chase a moving target.
+            // Hold the timeline length even when the run is skipped so the mask
+            // timing from the recent scroll work stays the same.
             tl.set(elephant, { autoAlpha: 0 }, 3.85);
 
-            // Recalculate ScrollTrigger measurements
-            setTimeout(() => ScrollTrigger.refresh(), 100);
+            if (!reduceMotion) {
+                tl.set(elephant, { autoAlpha: 1 }, 2.3);
+
+                // X translation and scale live on the outer element. No nested
+                // will-change: Safari desyncs nested composited layers inside a
+                // pinned/fixed element when ProMotion delivers uneven frames.
+                tl.fromTo(
+                    elephant,
+                    { x: '120vw', scale: 0.9 },
+                    {
+                        x: '-120vw',
+                        scale: 1.15,
+                        force3D: true,
+                        ease: 'power1.inOut',
+                        duration: 1.5,
+                    },
+                    2.3,
+                );
+
+                // Gallop is a scaleY about the feet, not a yoyo translate.
+                // Scrubbed yoyo/repeat seeks snap when the playhead crosses a
+                // cycle boundary, which ProMotion hits much more often than 60Hz.
+                // Two full compressions match the old 4-beat run (repeat 3 + yoyo).
+                const gallop = { p: 0 };
+                tl.to(
+                    gallop,
+                    {
+                        p: Math.PI * 4,
+                        duration: 1.5,
+                        ease: 'none',
+                        onUpdate: () => {
+                            const squash = 1 - 0.07 * (0.5 - 0.5 * Math.cos(gallop.p));
+                            elephantBob.style.transform = `scaleY(${squash})`;
+                        },
+                    },
+                    2.3,
+                );
+
+                tl.set(elephant, { autoAlpha: 0 }, 3.85);
+            }
+
+            const scheduleAlign = () => {
+                requestAnimationFrame(alignElephantFeet);
+            };
+            elephantImg?.addEventListener('load', scheduleAlign);
+            window.addEventListener('resize', scheduleAlign, { passive: true });
+
+            // Recalculate ScrollTrigger measurements, then plant the feet.
+            // Resize alignment is deferred to the next frame so it runs after
+            // ScrollTrigger.refresh() and sees the settled layout.
+            setTimeout(() => {
+                ScrollTrigger.refresh();
+                alignElephantFeet();
+            }, 100);
+            alignElephantFeet();
         },
     }"
-    class="z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-hidden md:min-h-screen"
+    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-hidden md:min-h-screen"
     {{ $attributes }}
 >
     <div
         x-ref="imgContainer"
-        class="relative h-[60vh] w-[94%] max-w-7xl overflow-hidden bg-pale-night-white will-change-transform dark:bg-pale-night-black md:h-[80vh]"
+        class="ship-it-frame relative h-[60vh] w-[94%] max-w-7xl overflow-hidden bg-pale-night-white will-change-transform dark:bg-pale-night-black md:h-[80vh]"
     >
         <div class="absolute inset-px overflow-hidden">
             <img
@@ -244,6 +313,32 @@
                     mask="url(#{{ $maskId }})"
                     class="text-pale-night-white dark:text-pale-night-black"
                 />
+                {{-- Same glyphs as the mask, unscaled, for measuring the final foot line. Hidden from paint. --}}
+                <g x-ref="maskMeasure" opacity="0" pointer-events="none" aria-hidden="true">
+                    <text
+                        x="1000"
+                        y="500"
+                        text-anchor="middle"
+                        dy=".35em"
+                        font-size="300"
+                        class="text-[120px] md:text-[300px]"
+                        font-weight="900"
+                        style="
+                            font-family:
+                                ui-sans-serif,
+                                system-ui,
+                                -apple-system,
+                                BlinkMacSystemFont,
+                                'Segoe UI',
+                                Roboto,
+                                'Helvetica Neue',
+                                Arial,
+                                sans-serif;
+                        "
+                    >
+                        SHIP IT!
+                    </text>
+                </g>
             </svg>
         </div>
 
@@ -252,9 +347,9 @@
     </div>
 
     {{-- Fast PHP Elephant (Runs Right to Left across the screen as mask reaches final scale) --}}
-    <div x-ref="elephant" class="pointer-events-none absolute top-1/2 z-30 flex items-center will-change-transform opacity-0">
-        {{-- Bobbing wrapper to isolate Y transforms from X translation --}}
-        <div x-ref="elephantBob" class="relative flex items-center will-change-transform">
+    <div x-ref="elephant" class="pointer-events-none absolute left-0 z-30 opacity-0">
+        {{-- Gallop wrapper. Transform origin is the sole line, set from JS. --}}
+        <div x-ref="elephantBob" class="relative flex items-center">
             {{-- Fast, lightweight badge without backdrop-filter or continuous CSS animation overhead --}}
             <div class="absolute -top-10 -left-6 md:-top-12 md:-left-8 bg-white/95 dark:bg-pale-night-darker/95 border border-zinc-200/80 dark:border-zinc-700/80 shadow-lg font-brand text-pale-night-black dark:text-pale-night-white text-xs md:text-sm font-extrabold px-3.5 py-1.5 md:px-4 md:py-2 rounded-2xl whitespace-nowrap">
                 🐘 WITH PHP!

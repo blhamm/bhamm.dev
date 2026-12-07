@@ -25,6 +25,12 @@ it('returns a welcome page', function () {
     $response->assertSee('sizes="(min-width: 768px) 208px, 128px"', false);
     expect(file_exists(public_path('images/fast_elephant-768.webp')))->toBeTrue();
     $response->assertSee('const maskScale = { value: 16 };', false);
+    $response->assertSee('const FOOT_Y_RATIO = 1963 / 1964;', false);
+    $response->assertSee('alignElephantFeet', false);
+    $response->assertSee('x-ref="maskMeasure"', false);
+    $response->assertSee("transformOrigin: '50% 100%'", false);
+    $response->assertDontSee('y: -28', false);
+    $response->assertDontSee('will-change-transform opacity-0', false);
     $response->assertSee('maskText.setAttribute(', false);
     $response->assertSee("'transform'", false);
     $response->assertSee('dy=".35em"', false);

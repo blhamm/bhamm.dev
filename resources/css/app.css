@@ -141,6 +141,13 @@ html.dark, html.dark body {
   position: relative;
 }
 
+/* Paint-contain the masked frame so the elephant's transform doesn't
+   invalidate the SVG mask (and the mask doesn't repaint the elephant).
+   The frame already clips with overflow:hidden. */
+.ship-it-frame {
+  contain: paint;
+}
+
 canvas#particles {
   position: absolute;
   top: 0;
