@@ -156,12 +156,14 @@ canvas#particles {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  background-color: transparent;
-  /* One compositing layer so particle paints don't invalidate the
-     hero's background-clip text. perspective/backface/will-change
-     stayed off: that stack was costing memory without isolating paint. */
+  background-color: var(--color-pale-night-white);
+  /* One layer so a particle clear does not repaint the hero text with it.
+     The old perspective / backface / will-change stack stays off. */
   transform: translateZ(0);
-  contain: paint;
+}
+
+html.dark canvas#particles {
+  background-color: var(--color-pale-night-black);
 }
 
 #hero-typing {

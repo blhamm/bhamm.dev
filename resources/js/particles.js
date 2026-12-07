@@ -1,14 +1,6 @@
 const canvas = document.getElementById('particles');
-// Opaque buffer: Safari can skip blending the canvas with the page.
-// clearRect would punch black through an alpha:false canvas, so frames are filled.
-const ctx = canvas ? canvas.getContext('2d', { alpha: false }) : null;
+const ctx = canvas ? canvas.getContext('2d') : null;
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
-const IS_WEBKIT = (() => {
-	const ua = navigator.userAgent || '';
-	// Desktop Chromium also carries AppleWebKit. CriOS is WebKit and shares Safari's bitmap bugs.
-	const desktopChromium = /Chrome|Chromium|Edg|OPR/i.test(ua) && !/CriOS/i.test(ua);
-	return /AppleWebKit/i.test(ua) && !desktopChromium;
-})();
 const BASE_SPEED = 1 * DPR;
 const SPEED_MULTIPLIER = 60;
 const SPEED_VARIATION = 1.25 * DPR;
@@ -56,18 +48,7 @@ const PARTICLE_CHARS = [
 let traces = [];
 let logTimer = 0;
 let physicsAccumulator = 0;
-const PHYSICS_STEP = 1000 / 60; // 60Hz physics step. Collisions were tuned at this rate.
-const MAX_FRAME_DT = 48;
-const MAX_STEPS = 3;
-const MOBILE_CAP = 96;
-let activeCap = window.matchMedia?.('(max-width: 767px)').matches ? MOBILE_CAP : PARTICLE_MAX;
-let frameCostEma = 0;
-let lastDrawAt = 0;
-let drawInterval = 0;
-let capAdjustedAt = 0;
-let reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-let canvasOffsetLeft = 0;
-let canvasOffsetTop = 0;
+const PHYSICS_STEP = 1000 / 60; // 60Hz physics step matching render frame rate
 let gridCols = 0;
 let gridRows = 0;
 let grid = [];
@@ -76,6 +57,7 @@ let particles = new Array(PARTICLE_MAX * 2);
 let particleCount = 0;
 let needsClear = true;
 let mouse = { x: null, y: null };
+let lastTime = 16.66;
 let cw = 0;
 let ch = 0;
 let isHeroVisible = true;
@@ -96,25 +78,6 @@ if (heroEl && typeof IntersectionObserver !== 'undefined') {
 	heroObserver.observe(heroEl);
 }
 
-const reducedQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-reducedQuery?.addEventListener?.('change', (event) => {
-	reducedMotion = event.matches;
-	needsClear = true;
-	physicsAccumulator = 0;
-});
-
-function syncCanvasOffset() {
-	if (!canvas) return;
-	const rect = canvas.getBoundingClientRect();
-	canvasOffsetLeft = rect.left;
-	canvasOffsetTop = rect.top;
-}
-
-function syncActiveCap() {
-	const ceiling = window.matchMedia?.('(max-width: 767px)').matches ? MOBILE_CAP : PARTICLE_MAX;
-	activeCap = Math.min(Math.max(activeCap, 40), ceiling);
-}
-
 //Listeners
 window.addEventListener('resize', resizeCanvas);
 
@@ -131,8 +94,8 @@ export function emitFromElement(el, e = null) {
 		const clientY = e.clientY !== undefined ? e.clientY : (touch ? touch.clientY : null);
 
 		if (clientX !== null && clientY !== null) {
-			x = (clientX - canvasOffsetLeft) * DPR;
-			y = (clientY - canvasOffsetTop) * DPR;
+			x = (clientX - canvasRect.left) * DPR;
+			y = (clientY - canvasRect.top) * DPR;
 		}
 	}
 
@@ -157,26 +120,29 @@ if (canvas) {
 		mouse.y = null;
 	});
 
-	const trackPointer = (clientX, clientY) => {
-		mouse.x = (clientX - canvasOffsetLeft) * DPR;
-		mouse.y = (clientY - canvasOffsetTop) * DPR;
-	};
-
 	document.addEventListener('mousemove', (e) => {
-		trackPointer(e.clientX, e.clientY);
+		const rect = canvas.getBoundingClientRect();
+		mouse.x = (e.clientX - rect.left) * DPR;
+		mouse.y = (e.clientY - rect.top) * DPR;
 	});
 
 	document.addEventListener('touchstart', (e) => {
 		const touch = e.touches[0];
-		if (touch && canvas) trackPointer(touch.clientX, touch.clientY);
+		if (touch && canvas) {
+			const rect = canvas.getBoundingClientRect();
+			mouse.x = (touch.clientX - rect.left) * DPR;
+			mouse.y = (touch.clientY - rect.top) * DPR;
+		}
 	}, { passive: true });
 
 	document.addEventListener('touchmove', (e) => {
 		const touch = e.touches[0];
-		if (touch && canvas) trackPointer(touch.clientX, touch.clientY);
+		if (touch && canvas) {
+			const rect = canvas.getBoundingClientRect();
+			mouse.x = (touch.clientX - rect.left) * DPR;
+			mouse.y = (touch.clientY - rect.top) * DPR;
+		}
 	}, { passive: true });
-
-	window.addEventListener('scroll', syncCanvasOffset, { passive: true });
 
 	document.addEventListener('touchend', () => {
 		mouse.x = null;
@@ -198,24 +164,29 @@ const outOfBounds = (p) => {
 
 function resizeCanvas() {
 	if (!canvas || !ctx) return;
-	// Size the buffer from the CSS box, not window.innerHeight. On iOS Safari
-	// 100vh and innerHeight disagree (URL bar), and the mismatch stretches the
-	// bitmap. Glyph bitmaps do not depend on canvas size, so keep that cache:
-	// rebuilding it on every toolbar resize was a hitch during scroll.
+	// Match the CSS box. On iOS, window.innerHeight and 100vh are not the same
+	// size, and sizing the buffer from innerHeight stretches the bitmap.
 	const cssW = canvas.clientWidth || window.innerWidth;
 	const cssH = canvas.clientHeight || window.innerHeight;
 	const nextW = Math.max(1, Math.floor(cssW * DPR));
 	const nextH = Math.max(1, Math.floor(cssH * DPR));
-	syncCanvasOffset();
-	syncActiveCap();
-	if (nextW === cw && nextH === ch && canvas.width === cw && canvas.height === ch) return;
+	if (nextW === cw && nextH === ch && canvas.width === nextW && canvas.height === nextH) return;
 
 	cw = nextW;
 	ch = nextH;
 	canvas.width = cw;
 	canvas.height = ch;
 	ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+	particleBitmapCache.clear();
+	for (let i = 0; i < particleCount; i++) {
+		const p = particles[i];
+		p.bitmap = getParticleBitmap(p.char);
+	}
+
 	initGrid();
+	resetBitmapWarmup();
+	scheduleBitmapWarmup();
 }
 
 resizeCanvas();
@@ -319,7 +290,7 @@ function generate(deltaTime) {
 	let added = 0;
 	while (
 		particleSpawnAccumulator >= PARTICLE_SPAWN_RATE &&
-		particleCount < activeCap &&
+		particleCount < PARTICLE_MAX &&
 		added < 3
 		) {
 		addParticle(createParticle());
@@ -352,52 +323,8 @@ function handleMovement(p, dt) {
 	p.vy *= damping;
 }
 
-function drawParticles(alpha) {
-	for (let i = 0; i < particleCount; i++) drawParticle(particles[i], alpha);
-}
-
-function clearFrame() {
-	const dark = document.documentElement.classList.contains('dark');
-	ctx.fillStyle = dark ? '#292D3E' : '#FEFEFE';
-	ctx.fillRect(0, 0, cw, ch);
-}
-
-function stepSimulation(step) {
-	if (particleCount > activeCap) particleCount = activeCap;
-
-	let write = 0;
-	for (let i = 0; i < particleCount; i++) {
-		const p = particles[i];
-		if (outOfBounds(p)) continue;
-		p.px = p.x;
-		p.py = p.y;
-		handleMovement(p, step);
-		particles[write++] = p;
-	}
-	particleCount = write;
-	updatePhysics(step);
-}
-
-function adaptQuality(drawCost) {
-	frameCostEma = frameCostEma === 0 ? drawCost : frameCostEma * 0.9 + drawCost * 0.1;
-	const now = performance.now();
-	if (now - capAdjustedAt < 400) return;
-
-	const ceiling = window.matchMedia?.('(max-width: 767px)').matches ? MOBILE_CAP : PARTICLE_MAX;
-	// A paint that misses an 8ms ProMotion slot looks worse than a steady 60Hz present.
-	if (frameCostEma > 8) {
-		drawInterval = 16.5;
-		if (activeCap > 40) {
-			activeCap = Math.max(40, Math.floor(activeCap * 0.85));
-			capAdjustedAt = now;
-		}
-	} else if (frameCostEma < 5) {
-		drawInterval = 0;
-		if (frameCostEma < 3.5 && activeCap < ceiling) {
-			activeCap = Math.min(ceiling, activeCap + 8);
-			capAdjustedAt = now;
-		}
-	}
+function drawParticles() {
+	for (let i = 0; i < particleCount; i++) drawParticle(particles[i]);
 }
 
 function updatePhysics(dt) {
@@ -423,16 +350,13 @@ function tracePerformance(end, start) {
 }
 
 export function particleUp(deltaTime = 0, trace = false) {
-	if (!ctx || !isHeroVisible) {
-		physicsAccumulator = 0;
-		return;
-	}
+	if (!ctx || !isHeroVisible) return;
 
-	if (reducedMotion) {
+	if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
 		physicsAccumulator = 0;
-		particleCount = 0;
-		if (needsClear) {
-			clearFrame();
+		if (particleCount !== 0 || needsClear) {
+			particleCount = 0;
+			ctx.clearRect(0, 0, cw, ch);
 			needsClear = false;
 		}
 		return;
@@ -440,57 +364,56 @@ export function particleUp(deltaTime = 0, trace = false) {
 	
 	if (particleCount === 0) {
 		if (needsClear) {
-			clearFrame();
+			ctx.clearRect(0, 0, cw, ch);
 			needsClear = false;
 		}
 		physicsAccumulator = 0;
 		return;
 	}
-	
-	// Raw frame time only. A 4ms floor made Safari's duplicate/short ProMotion
-	// callbacks move particles that had not actually had time to move, which
-	// is the judder that disappears when the display is locked to 60Hz.
-	const dt = Math.min(Math.max(deltaTime || 0, 0), MAX_FRAME_DT);
-	if (dt === 0) return;
+
+	// ProMotion delivers duplicate and sub-frame timestamps. Flooring those
+	// at 4ms made this loop move and collide on time that never elapsed,
+	// which is why locking the phone at 60Hz fixed it instantly. PHYSICS_STEP
+	// is the 60Hz step this sim was tuned for. Short callbacks wait.
+	const frameDt = Math.min(Math.max(deltaTime || 0, 0), 50);
+	if (frameDt === 0) return;
+	physicsAccumulator += frameDt;
+	if (physicsAccumulator < PHYSICS_STEP) return;
 
 	needsClear = true;
 	const start = trace ? performance.now() : null;
 
-	physicsAccumulator += dt;
 	let steps = 0;
-	while (physicsAccumulator >= PHYSICS_STEP && steps < MAX_STEPS) {
-		stepSimulation(PHYSICS_STEP);
+	while (physicsAccumulator >= PHYSICS_STEP && steps < 2) {
 		physicsAccumulator -= PHYSICS_STEP;
 		steps++;
-	}
-	if (steps === MAX_STEPS && physicsAccumulator > PHYSICS_STEP) {
-		physicsAccumulator %= PHYSICS_STEP;
-	}
 
-	const now = performance.now();
-	if (drawInterval > 0 && now - lastDrawAt < drawInterval) {
-		if (trace && start !== null) tracePerformance(now, start);
-		return;
-	}
+		let write = 0;
+		for (let i = 0; i < particleCount; i++) {
+			const p = particles[i];
+			if (outOfBounds(p)) continue;
+			handleMovement(p, PHYSICS_STEP);
+			particles[write++] = p;
+		}
+		particleCount = write;
 
-	const drawStart = performance.now();
-	const alpha = physicsAccumulator / PHYSICS_STEP;
-	clearFrame();
-	drawParticles(alpha);
-	lastDrawAt = performance.now();
-	adaptQuality(lastDrawAt - drawStart);
+		updatePhysics(PHYSICS_STEP);
+	}
+	if (physicsAccumulator > PHYSICS_STEP) physicsAccumulator = PHYSICS_STEP;
 	
-	if (trace && start !== null) tracePerformance(lastDrawAt, start);
+	ctx.clearRect(0, 0, cw, ch);
+	drawParticles();
+	
+	if (trace) tracePerformance(performance.now(), start);
 }
 
 
 export function emitParticles(x = null, y = null) {
 	if (!ctx) return;
-	const burstLimit = Math.min(burstMax, activeCap * 2);
-	if (particleCount < burstLimit) {
+	if (particleCount < burstMax) {
 		const originX = x ?? (mouse.x !== null ? mouse.x : cw / 2);
 		const originY = y ?? (mouse.y !== null ? mouse.y : ch / 2);
-		const count = Math.max(8, Math.floor(activeCap / 2));
+		const count = Math.floor(PARTICLE_MAX / 2);
 		const speed = 9 * DPR;
 		
 		for (let i = 0; i < count; i++) {
@@ -500,7 +423,7 @@ export function emitParticles(x = null, y = null) {
 			
 			addParticle(
 				createParticle(originX, originY, vx, vy),
-				burstLimit
+				burstMax
 			);
 		}
 	}
@@ -520,11 +443,9 @@ function createParticle(
 	vy = 0,
 ) {
 	const char = getRandomChar();
-	const spawnX = x ?? Math.random() * cw;
-	const spawnY = y ?? ch + 20 * DPR;
 	return {
-		x: spawnX,
-		y: spawnY,
+		x: x ?? Math.random() * cw,
+		y: y ?? ch + 20 * DPR,
 		radius: Math.random() * 8 * DPR,
 		speed: BASE_SPEED + (Math.random() * SPEED_VARIATION),
 		alpha: Math.random(),
@@ -532,20 +453,16 @@ function createParticle(
 		vy,
 		color: getRandomColor(),
 		char,
-		bitmap: getParticleBitmap(char),
-		px: spawnX,
-		py: spawnY,
+		bitmap: getParticleBitmap(char)
 	};
 }
 
-function drawParticle(p, alpha = 1) {
+function drawParticle(p) {
 	if (!ctx || !p.bitmap) return;
-	const x = p.px + (p.x - p.px) * alpha;
-	const y = p.py + (p.y - p.py) * alpha;
 	ctx.drawImage(
 		p.bitmap,
-		x - p.bitmap.width / 2,
-		y - p.bitmap.height / 2
+		p.x - p.bitmap.width / 2,
+		p.y - p.bitmap.height / 2
 	);
 }
 
@@ -562,9 +479,7 @@ function getParticleBitmap(txt) {
 	const height = scale.height * factor;
 	let bitmap = null;
 
-	// WebKit's OffscreenCanvas → ImageBitmap path has drawn blank or very
-	// expensive glyphs. HTML canvases are the path that matches Chrome's look.
-	if (!IS_WEBKIT && typeof OffscreenCanvas !== 'undefined') {
+	if (typeof OffscreenCanvas !== 'undefined') {
 		try {
 			const off = new OffscreenCanvas(width, height);
 			if (typeof off.transferToImageBitmap === 'function' && renderParticleBitmap(off, txt, factor, height)) {
@@ -588,7 +503,7 @@ function getParticleBitmap(txt) {
 		}
 	}
 
-	if (bitmap && bitmapFontsReady) particleBitmapCache.set(txt, bitmap);
+	if (bitmap) particleBitmapCache.set(txt, bitmap);
 	return bitmap;
 }
 
@@ -622,20 +537,15 @@ function scheduleBitmapWarmup() {
 		const fontsReady = document.fonts?.ready;
 		if (fontsReady && typeof fontsReady.then === 'function') {
 			bitmapFontsWaiting = true;
-			const onFonts = () => {
+			fontsReady.then(() => {
 				bitmapFontsReady = true;
 				bitmapFontsWaiting = false;
-				// Glyphs rasterized against the fallback face must be thrown out
-				// or Safari keeps the pre-swap bitmaps for the rest of the session.
-				particleBitmapCache.clear();
-				for (let i = 0; i < particleCount; i++) {
-					const p = particles[i];
-					p.bitmap = getParticleBitmap(p.char);
-				}
-				resetBitmapWarmup();
 				scheduleBitmapWarmup();
-			};
-			fontsReady.then(onFonts, onFonts);
+			}, () => {
+				bitmapFontsReady = true;
+				bitmapFontsWaiting = false;
+				scheduleBitmapWarmup();
+			});
 			return;
 		}
 
