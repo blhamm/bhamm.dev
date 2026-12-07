@@ -2,7 +2,7 @@
     x-data="{ mobileMenuOpen: false }"
     class="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800"
 >
-    <div class="bg-pale-night-white/80 dark:bg-pale-night-black/80 absolute inset-0 -z-10 backdrop-blur-md"></div>
+    <div class="header-blur bg-pale-night-white/80 dark:bg-pale-night-black/80 absolute inset-0 -z-10 backdrop-blur-md"></div>
     <div class="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div class="relative z-30 flex items-center gap-4">
             <a href="/" class="font-brand text-xl font-bold text-zinc-900 dark:text-white"

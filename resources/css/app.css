@@ -179,6 +179,33 @@ canvas#particles {
   }
 }
 
+/* Own layer so the .dev color cycle does not re-blur the sticky header. */
+.header-blur {
+  transform: translateZ(0);
+}
+
+.header-dev {
+  animation: header-dev-cycle 12s linear infinite;
+}
+
+@keyframes header-dev-cycle {
+  0% { color: #82aaff; }
+  16% { color: #c3e88d; }
+  33% { color: #ffcb6b; }
+  50% { color: #f07178; }
+  66% { color: #c792ea; }
+  83% { color: #89ddff; }
+  100% { color: #82aaff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-dev,
+  .typing-animation::after,
+  .slow-spin {
+    animation: none;
+  }
+}
+
 .panel-content {
   position: relative;
 }
