@@ -156,11 +156,27 @@ canvas#particles {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  background-color: var(--color-pale-night-white);
+  background-color: transparent;
+  /* One compositing layer so particle paints don't invalidate the
+     hero's background-clip text. perspective/backface/will-change
+     stayed off: that stack was costing memory without isolating paint. */
+  transform: translateZ(0);
+  contain: paint;
 }
 
-html.dark canvas#particles {
-  background-color: var(--color-pale-night-black);
+#hero-typing {
+  animation: hero-gradient-shift 10s linear infinite;
+}
+
+@keyframes hero-gradient-shift {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-typing {
+    animation: none;
+  }
 }
 
 .panel-content {

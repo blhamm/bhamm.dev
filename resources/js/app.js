@@ -260,15 +260,9 @@ if (headerDev) {
   });
 }
 
-// Color theme gradient tween for hero typing text
-if (heroText) {
-  gsap.to(heroText, {
-    backgroundPosition: '200% center',
-    duration: 10,
-    repeat: -1,
-    ease: "none"
-  });
-}
+// Hero gradient rides a CSS animation (see app.css). Driving background-position
+// from the GSAP ticker repainted background-clip text on every ProMotion frame
+// and shared that ticker with Lenis and the particles.
 
 // Hero Terminal Parallax
 if (terminalWrapper) {
