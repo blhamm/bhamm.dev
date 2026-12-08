@@ -127,7 +127,7 @@ test('guestbook form displays optional name input for anonymous signee and allow
     Auth::guard('signee')->login($signee);
 
     Livewire::test('guestbook-form', ['userId' => $signee->alt_id])
-        ->assertSee('Your Name (Optional)')
+        ->assertSee('Name (optional)')
         ->set('message', 'Hello from anonymous user!')
         ->set('name', 'John Doe')
         ->call('save')

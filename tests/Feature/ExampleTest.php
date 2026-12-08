@@ -58,6 +58,20 @@ it('returns a welcome page', function () {
     $response->assertSee('Livewire');
     $response->assertSee('updateConnector()', false);
     $response->assertSee('Also in the toolbox');
+    $response->assertSee('Say Hi, Stranger');
+    $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'PhpStorm', 'Zed', 'AI Companions', 'Junie', 'Claude', 'Cursor', 'Paraframe', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
+    $response->assertSee('/images/kit/phpstorm-icon.svg', false);
+    $response->assertDontSee('GPU-accelerated terminal experience');
+    $response->assertDontSee('peak velocity');
+    $response->assertDontSee('natual');
+    $response->assertSee('M3 14h3a2 2 0 0 1 2 2v3', false);
+    $response->assertDontSee('airpods-max-midnight.svg', false);
+    $response->assertDontSee('text-purple-600 dark:text-pale-night-purple size-10', false);
+    expect(file_exists(public_path('images/kit/phpstorm-icon.svg')))->toBeTrue();
+    expect(file_exists(public_path('images/kit/claude.svg')))->toBeTrue()
+        ->and(file_exists(public_path('images/kit/paraframe.svg')))->toBeTrue();
+    $response->assertSee('Leave a note and a pin on the map');
+    $response->assertDontSee('human connections');
     $response->assertSee('var(--color-pale-night-red)', false);
     $response->assertSee('Databases &amp; Data Layer', false);
     $response->assertDontSee('Database Mastery');

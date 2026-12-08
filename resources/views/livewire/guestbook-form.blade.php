@@ -63,13 +63,13 @@ new class extends Component {
     <div class="space-y-2">
         <flux:heading size="lg">Hello, {{ $user->first_name }}!</flux:heading>
         <p class="text-zinc-500 dark:text-zinc-400 text-sm">
-            We've detected your location as <span class="text-pale-night-blue font-bold">
+            Your pin goes in <span class="text-pale-night-blue font-bold">
                 @if($user->city && $user->state)
                     {{ $user->city }}, {{ $user->state }}
                 @elseif($user->city)
                     {{ $user->city }}
                 @else
-                    {{ $user->place_id ?? 'our global community' }}
+                    {{ $user->place_id ?? 'your general area' }}
                 @endif
             </span>.
         </p>
@@ -78,9 +78,9 @@ new class extends Component {
     @if(empty($user->name) || $user->name === 'Anonymous')
         <flux:input
             wire:model="name"
-            label="Your Name (Optional)"
-            placeholder="Enter your name if you'd like to share it"
-            description="Since your login didn't provide a name, you're listed as Anonymous by default."
+            label="Name (optional)"
+            placeholder="How should I list you?"
+            description="Your sign-in didn't share a name, so you'll show as Anonymous unless you add one."
         />
     @endif
 
@@ -89,13 +89,13 @@ new class extends Component {
         label="Message"
         placeholder="What's on your mind?"
         rows="4"
-        description="Share a thought, a greeting, or just say hi!"
+        description="A thought, a greeting, or just a hello."
     />
 
     <flux:checkbox
         wire:model="private"
         label="Keep this message private"
-        description="Only public messages are displayed on the global map."
+        description="Private notes stay off the map entirely, pin included."
     />
 
     <div class="flex flex-col sm:flex-row sm:justify-end gap-3 mt-8">

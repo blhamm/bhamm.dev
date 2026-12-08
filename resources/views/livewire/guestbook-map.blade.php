@@ -76,17 +76,19 @@ new class extends Component {
                 @if($authenticated)
                     Thanks, {{ $signee->first_name }}
                 @else
-                    Say Hi Stranger
+                    Say Hi, Stranger
                 @endif
             </h2>
             <p class="text-zinc-500 dark:text-zinc-400 mt-2 max-w-xl text-lg leading-relaxed">
                 @if($authenticated)
-                    I appreciate your support! If you’re enjoying this showcase, you can help me grow by starring the
-                    repository on GitHub. I’m always looking to connect with fellow developers in the PHP, Laravel, and
-                    Symfony communities!
+                    Your pin is on the map, so thanks for stopping by. If you build with PHP or Laravel, I'm always up
+                    for talking shop.
+                    @if($signee->social_auth_type === 'github')
+                        And if you liked poking around, a star on the repo goes a long way.
+                    @endif
                 @else
-                    Drop a pin, say hello, and leave your mark on the map. A technical showcase of human connections
-                    powered by batch geocoding and interactive mapping.
+                    Leave a note and a pin on the map, next to everyone who's stopped by so far. Locations are
+                    batch-geocoded on the server, so it doubles as a small working demo.
                 @endif
             </p>
         </div>
@@ -106,7 +108,7 @@ new class extends Component {
                     <flux:modal.trigger name="guestbook-modal">
                         <x-button
                             class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">
-                            Update Message
+                            Edit Message
                         </x-button>
                     </flux:modal.trigger>
                 </div>
@@ -194,7 +196,7 @@ new class extends Component {
             <div
                 class="bg-pale-night-white/90 dark:bg-pale-night-black/90 px-6 py-3 rounded-full border border-pale-night-black/10 dark:border-white/10 shadow-2xl flex items-center gap-3 transform group-hover:scale-105 transition-all duration-300">
                 <flux:icon.hand-raised class="size-5 text-pale-night-blue animate-pulse"/>
-                <span class="text-sm font-medium text-pale-night-black dark:text-pale-night-white">Click to interact with map</span>
+                <span class="text-sm font-medium text-pale-night-black dark:text-pale-night-white">Click to explore the map</span>
             </div>
         </div>
 
