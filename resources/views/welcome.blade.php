@@ -483,21 +483,43 @@
 				<x-gsap-wrapper animation="scale-up" :scrub="true">
 					<section
 						id="about"
-						class="bg-zinc-100 dark:bg-pale-night-darker/20 ring-pale-night-black/10 rounded-4xl border border-zinc-200 px-6 py-12 sm:p-12 ring-1 ring-inset dark:border-zinc-800"
+						class="relative overflow-hidden bg-zinc-100 dark:bg-pale-night-darker/20 ring-pale-night-black/10 rounded-4xl border border-zinc-200 ring-1 ring-inset dark:border-white/10 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)]"
 					>
-						<div class="grid items-center gap-12 md:grid-cols-2">
-							<div>
-								<flux:heading level="2" size="xl" class="typing-animation mb-4">About Me</flux:heading>
-								<p class="text-pale-night-black/75 dark:text-pale-night-white/40 text-lg leading-relaxed">
-									I’ve been building for the web since 2008—long enough to remember when Flash was the
-									future and IE6 was the final boss. I specialize in turning messy business
-									requirements into clean, high-performance digital products. I'm the developer who
-									cares about typography and the designer who writes their own migrations.
+						<div class="grid gap-10 md:h-148 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:pl-14">
+							<div class="flex flex-col justify-center px-6 pt-12 sm:px-12 md:px-0 md:py-12">
+								<h2 class="typing-animation self-start text-pale-night-black dark:text-pale-night-white mb-5 text-2xl font-bold md:text-4xl">About Me</h2>
+								<p class="text-pale-night-black dark:text-pale-night-white mb-4 text-xl leading-snug font-medium text-balance md:text-2xl">
+									I design it, build it, and keep it running.
 								</p>
+								<p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7 text-pretty">
+									Building for the web since 2008. Today I build enterprise Laravel platforms for clients:
+									OAuth done right, queues that never go cold, and tests under everything.
+								</p>
+								<dl class="mt-7 flex flex-wrap gap-x-10 gap-y-6 border-t border-zinc-200 pt-6 dark:border-white/10">
+									@foreach ([
+										['value' => '2008', 'label' => 'Shipping for the web'],
+										['value' => 'Laravel', 'label' => 'Home stack'],
+										['value' => 'Enterprise', 'label' => 'Client platforms'],
+									] as $stat)
+										<div class="flex flex-col-reverse gap-0.5">
+											<dt class="text-pale-night-black/60 dark:text-pale-night-white/60 text-sm">{{ $stat['label'] }}</dt>
+											<dd class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl leading-7 font-semibold">{{ $stat['value'] }}</dd>
+										</div>
+									@endforeach
+								</dl>
+								<div class="mt-8 flex flex-wrap items-center gap-5">
+									<x-button href="#guestbook" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 gap-2">
+										Say Hi
+										<flux:icon.arrow-right variant="micro" class="size-4"/>
+									</x-button>
+									<a href="#kit" class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white font-medium transition-colors">
+										See My Tool Kit
+									</a>
+								</div>
 							</div>
-							<div
-								class="bg-pale-night-white/70 dark:bg-pale-night-darker aspect-square rounded-2xl">
-								<img class="rounded-3xl" src="images/me2.webp" alt="Me">
+							<div class="relative flex items-end justify-end overflow-hidden">
+								<div class="pointer-events-none absolute bottom-[18%] left-1/2 aspect-square w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),rgba(255,255,255,0.03)_45%,transparent_70%)]" aria-hidden="true"></div>
+								<img class="relative h-80 w-auto max-w-none md:h-135" src="/images/me2-1024.webp" srcset="/images/me2-1024.webp 1024w, /images/me2.webp 2030w" sizes="(min-width: 768px) 502px, 298px" width="1024" height="1102" loading="lazy" decoding="async" alt="Brandon Hamm">
 							</div>
 						</div>
 					</section>
