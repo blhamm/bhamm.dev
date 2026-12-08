@@ -1,36 +1,34 @@
-@props(['framed' => false])
+{{-- Craft: a feature branch gets its commits and green checks, then merges cleanly back into main. --}}
+<div class="expertise-animation-container absolute inset-0 text-purple-600 dark:text-pale-night-purple" data-type="engineering">
+    <svg viewBox="0 0 160 160" class="size-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="48" y1="14" x2="48" y2="146" stroke="currentColor" stroke-width="1.5" class="opacity-20"/>
+        <line class="eng-main" x1="48" y1="14" x2="48" y2="146" stroke="currentColor" stroke-width="2" pathLength="1"/>
 
-<div class="{{ $framed ? 'expertise-animation-container absolute inset-0' : 'expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-125 origin-bottom-right translate-x-12 translate-y-6 md:translate-x-20 md:translate-y-10' }}" data-type="engineering">
-    <svg viewBox="{{ $framed ? '195 135 210 210' : '0 0 400 300' }}" class="h-full w-full" preserveAspectRatio="{{ $framed ? 'xMidYMid meet' : 'xMaxYMax slice' }}">
-        <defs>
-            <filter id="eng-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="2" result="blur" />
-                <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                </feMerge>
-            </filter>
-        </defs>
-
-        <!-- Blueprint grid in lower right -->
-        <g class="eng-grid">
-            <line class="eng-line stroke-pale-night-blue/40 stroke-1" x1="200" y1="200" x2="400" y2="200" />
-            <line class="eng-line stroke-pale-night-blue/40 stroke-1" x1="200" y1="240" x2="400" y2="240" />
-            <line class="eng-line stroke-pale-night-blue/40 stroke-1" x1="200" y1="280" x2="400" y2="280" />
-            <line class="eng-line stroke-pale-night-blue/40 stroke-1" x1="240" y1="180" x2="240" y2="300" />
-            <line class="eng-line stroke-pale-night-blue/40 stroke-1" x1="280" y1="180" x2="280" y2="300" />
-            <line class="eng-line stroke-pale-night-blue/40 stroke-1" x1="320" y1="180" x2="320" y2="300" />
-            <line class="eng-line stroke-pale-night-blue/40 stroke-1" x1="360" y1="180" x2="360" y2="300" />
+        <g class="text-cyan-600 dark:text-pale-night-teal">
+            <path d="M48 42 C48 62 104 52 104 72 V100 C104 120 48 110 48 130" stroke="currentColor" stroke-width="1.5" class="opacity-20"/>
+            <path class="eng-branch" d="M48 42 C48 62 104 52 104 72 V100 C104 120 48 110 48 130" stroke="currentColor" stroke-width="2" pathLength="1"/>
         </g>
 
-        <!-- Engineering nodes -->
-        <circle class="eng-node fill-pale-night-blue" cx="240" cy="200" r="3" filter="url(#eng-glow)" />
-        <circle class="eng-node fill-pale-night-blue" cx="320" cy="240" r="4" filter="url(#eng-glow)" />
-        <circle class="eng-node fill-pale-night-blue" cx="280" cy="280" r="3" filter="url(#eng-glow)" />
-        <circle class="eng-node fill-pale-night-blue" cx="360" cy="200" r="3" filter="url(#eng-glow)" />
+        @foreach ([[48, 22, 'main'], [48, 42, 'main'], [104, 76, 'branch'], [104, 96, 'branch'], [48, 130, 'merge']] as [$cx, $cy, $kind])
+            <g class="eng-commit {{ $kind === 'branch' ? 'text-cyan-600 dark:text-pale-night-teal' : '' }}">
+                @if ($kind === 'merge')
+                    <circle class="eng-merge-ring" cx="{{ $cx }}" cy="{{ $cy }}" r="7" stroke="currentColor" stroke-width="1.25" opacity="0"/>
+                @endif
+                <circle cx="{{ $cx }}" cy="{{ $cy }}" r="{{ $kind === 'merge' ? 6 : 5 }}" stroke="currentColor" stroke-width="2" fill="var(--color-pale-night-white)" class="dark:fill-pale-night-black"/>
+                @if ($kind === 'merge')
+                    <circle cx="{{ $cx }}" cy="{{ $cy }}" r="2.5" fill="currentColor"/>
+                @endif
+                @if ($kind !== 'branch')
+                    <rect x="{{ $cx + 12 }}" y="{{ $cy - 2.5 }}" width="{{ $kind === 'merge' ? 44 : ($cy === 22 ? 30 : 38) }}" height="5" rx="2.5" fill="currentColor" class="opacity-25"/>
+                @endif
+            </g>
+        @endforeach
 
-        <!-- Glow LEDs -->
-        <circle class="eng-led fill-white" cx="240" cy="200" r="1" />
-        <circle class="eng-led fill-white" cx="320" cy="240" r="1.5" />
+        @foreach ([76, 96] as $cy)
+            <g class="eng-check text-[#5a8a1f] dark:text-pale-night-green">
+                <circle cx="126" cy="{{ $cy }}" r="7" fill="currentColor" fill-opacity="0.15"/>
+                <path class="eng-check-mark" d="M122.75 {{ $cy + 0.25 }}l2.25 2.25 4-4.5" stroke="currentColor" stroke-width="1.75" pathLength="1"/>
+            </g>
+        @endforeach
     </svg>
 </div>

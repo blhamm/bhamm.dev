@@ -1,44 +1,32 @@
-@props(['framed' => false])
+{{-- Delivery: the pipeline checks off each stage, then a rolling deploy swaps pods one at a time. --}}
+<div class="expertise-animation-container absolute inset-0 text-[#5a8a1f] dark:text-pale-night-green" data-type="devops">
+    <svg viewBox="0 0 160 160" class="size-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="24" y1="30" x2="136" y2="30" stroke="currentColor" stroke-width="1.5" class="opacity-20"/>
+        <line class="ops-progress" x1="24" y1="30" x2="136" y2="30" stroke="currentColor" stroke-width="1.75" pathLength="1"/>
 
-<div class="{{ $framed ? 'expertise-animation-container absolute inset-0' : 'expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-80 md:scale-100 origin-bottom-right translate-x-12 translate-y-6 md:translate-x-20 md:translate-y-10' }}" data-type="devops">
-    <svg viewBox="{{ $framed ? '210 158 180 180' : '0 0 400 300' }}" class="h-full w-full" preserveAspectRatio="{{ $framed ? 'xMidYMid meet' : 'xMaxYMax slice' }}">
-        <defs>
-            <filter id="devops-glow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                </feMerge>
-            </filter>
-        </defs>
+        @foreach ([24, 61.33, 98.67, 136] as $x)
+            <g class="ops-stage">
+                <circle cx="{{ $x }}" cy="30" r="7" stroke="currentColor" stroke-width="1.5" fill="var(--color-pale-night-white)" class="dark:fill-pale-night-black"/>
+                <circle class="ops-stage-fill" cx="{{ $x }}" cy="30" r="7" fill="currentColor"/>
+                <path class="ops-check text-white dark:text-pale-night-black" d="M{{ $x - 3 }} 30.25l2 2 4-4.5" stroke="currentColor" stroke-width="1.75" pathLength="1"/>
+            </g>
+        @endforeach
 
-        <!-- Pipeline paths in lower right -->
-        <path class="devops-pipeline fill-none stroke-pale-night-green/40 stroke-1" d="M 250 250 C 250 200 350 200 350 250 S 250 300 250 250" />
-        <path class="devops-pipeline fill-none stroke-pale-night-green/20 stroke-1" d="M 220 250 C 220 180 380 180 380 250 S 220 320 220 250" />
-        
-        <path class="devops-pipeline-active fill-none stroke-pale-night-green/40 stroke-2" d="M 250 250 C 250 200 350 200 350 250 S 250 300 250 250" stroke-dasharray="10,200" />
-        <path class="devops-pipeline-active-2 fill-none stroke-pale-night-green/30 stroke-1" d="M 220 250 C 220 180 380 180 380 250 S 220 320 220 250" stroke-dasharray="5,150" />
-        
-        <circle class="devops-node fill-pale-night-green" cx="250" cy="250" r="4" filter="url(#devops-glow)" />
-        <circle class="devops-node fill-pale-night-green" cx="350" cy="250" r="4" filter="url(#devops-glow)" />
-        <circle class="devops-node fill-pale-night-green" cx="300" cy="212.5" r="3" filter="url(#devops-glow)" />
-        <circle class="devops-node fill-pale-night-green" cx="300" cy="287.5" r="3" filter="url(#devops-glow)" />
-        <circle class="devops-node fill-pale-night-green" cx="220" cy="250" r="2" filter="url(#devops-glow)" />
-        <circle class="devops-node fill-pale-night-green" cx="380" cy="250" r="2" filter="url(#devops-glow)" />
+        <rect x="14" y="52" width="132" height="98" rx="14" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 4" class="opacity-35"/>
 
-        <!-- Glow LEDs -->
-        <circle class="devops-led fill-white" cx="250" cy="250" r="1.5" />
-        <circle class="devops-led fill-white" cx="350" cy="250" r="1.5" />
-
-        <!-- Status Indicator / Failure Signal -->
-        <circle class="devops-status fill-pale-night-green" cx="300" cy="200" r="6" filter="url(#devops-glow)" />
-        <circle class="devops-status-led fill-white" cx="300" cy="200" r="2" />
-
-        <!-- Replicas / Auto-scaling -->
-        <g class="devops-replicas">
-            <rect class="devops-replica fill-pale-night-green/20 stroke-pale-night-green/40 stroke-1" x="270" y="260" width="15" height="15" rx="2" opacity="0" />
-            <rect class="devops-replica fill-pale-night-green/20 stroke-pale-night-green/40 stroke-1" x="292" y="260" width="15" height="15" rx="2" opacity="0" />
-            <rect class="devops-replica fill-pale-night-green/20 stroke-pale-night-green/40 stroke-1" x="315" y="260" width="15" height="15" rx="2" opacity="0" />
-        </g>
+        @foreach ([70, 108] as $y)
+            @foreach ([26, 66, 106] as $x)
+                <g class="ops-pod" data-x="{{ $x + 14 }}" data-y="{{ $y + 13 }}">
+                    <g class="ops-pod-old text-pale-night-black/35 dark:text-white/30" opacity="0">
+                        <rect x="{{ $x }}" y="{{ $y }}" width="28" height="26" rx="7" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="{{ $x + 14 }}" cy="{{ $y + 13 }}" r="2.5" fill="currentColor"/>
+                    </g>
+                    <g class="ops-pod-new">
+                        <rect x="{{ $x }}" y="{{ $y }}" width="28" height="26" rx="7" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M{{ $x + 14 }} {{ $y + 7.5 }}l4.75 2.75v5.5L{{ $x + 14 }} {{ $y + 18.5 }}l-4.75-2.75v-5.5z" stroke="currentColor" stroke-width="1.5"/>
+                    </g>
+                </g>
+            @endforeach
+        @endforeach
     </svg>
 </div>

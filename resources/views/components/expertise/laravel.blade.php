@@ -1,38 +1,49 @@
-@props(['framed' => false])
-
-<div class="{{ $framed ? 'expertise-animation-container absolute inset-0' : 'expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-125 origin-bottom-right translate-x-12 translate-y-6 md:translate-x-20 md:translate-y-10' }}" data-type="laravel">
-    <svg viewBox="{{ $framed ? '255 175 135 135' : '0 0 400 300' }}" class="h-full w-full" preserveAspectRatio="{{ $framed ? 'xMidYMid meet' : 'xMaxYMax slice' }}">
+{{-- Laravel: the mark assembles edge by edge, then a warm glint sweeps through it. --}}
+<div class="expertise-animation-container absolute inset-0 text-blh-orange" data-type="laravel">
+    <svg viewBox="0 0 160 160" class="size-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <defs>
-            <filter id="laravel-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                </feMerge>
-            </filter>
+            <pattern id="lv-dots" width="13.5" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="6.75" cy="6" r="0.9" fill="currentColor"/>
+            </pattern>
+            <radialGradient id="lv-fade">
+                <stop offset="0.2" stop-color="white" stop-opacity="0.5"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+            </radialGradient>
+            <mask id="lv-mask"><rect width="160" height="160" fill="url(#lv-fade)"/></mask>
         </defs>
 
-        <!-- Laravel logo in lower right -->
-        <g class="laravel-logo-group" filter="url(#laravel-glow)">
-            <!-- Main Logo from public/images/laravel.svg -->
-            <g transform="translate(280, 200) scale(2)">
-                <path class="laravel-path stroke-pale-night-red stroke-[1.5]" d="M41 9.88889L33 5.44444L25 9.88889M41 9.88889L33 14.3333M41 9.88889V18.7778L33 23.2222M25 9.88889V18.7778M25 9.88889L33 14.3333M25 18.7778L33 23.2222M25 18.7778L9 27.6667M33 23.2222V32.1111L17 41M33 23.2222V14.3333M33 23.2222L17 32.1111M9 27.6667L17 32.1111M9 27.6667V9.88889M1 5.44444L9 1L17 5.44444M1 5.44444V32.1111L17 41M1 5.44444L9 9.88889M17 41V32.1111M9 9.88889L17 5.44444M17 5.44444V23.2222" fill="none" />
-            </g>
-        </g>
-        
-        <!-- Pulsing nodes around -->
-        <circle class="laravel-node fill-pale-night-red" cx="280" cy="220" r="3" filter="url(#laravel-glow)" />
-        <circle class="laravel-node fill-pale-night-red" cx="370" cy="220" r="3" filter="url(#laravel-glow)" />
-        <circle class="laravel-node fill-pale-night-red" cx="370" cy="280" r="3" filter="url(#laravel-glow)" />
-        <circle class="laravel-node fill-pale-night-red" cx="280" cy="280" r="3" filter="url(#laravel-glow)" />
-        <circle class="laravel-node fill-pale-night-red" cx="325" cy="200" r="2" filter="url(#laravel-glow)" />
-        <circle class="laravel-node fill-pale-night-red" cx="325" cy="300" r="2" filter="url(#laravel-glow)" />
+        <rect width="160" height="160" fill="url(#lv-dots)" mask="url(#lv-mask)" class="opacity-60"/>
 
-        <!-- Floating floating dots -->
-        <circle class="laravel-float-dot fill-pale-night-red/40" cx="300" cy="240" r="1.5" />
-        <circle class="laravel-float-dot fill-pale-night-red/40" cx="350" cy="260" r="2" />
-        <circle class="laravel-float-dot fill-pale-night-red/40" cx="320" cy="270" r="1" />
-        <circle class="laravel-float-dot fill-pale-night-red/40" cx="340" cy="230" r="1.5" />
-        <circle class="laravel-float-dot fill-pale-night-red/40" cx="290" cy="260" r="2" />
+        @php
+            /** @var array<int, array{0: float, 1: float, 2: float, 3: float}> $edges */
+            $edges = [
+                [27.0, 39.0, 48.6, 27.0], [27.0, 39.0, 27.0, 111.0], [27.0, 39.0, 48.6, 51.0], [27.0, 111.0, 70.2, 135.0],
+                [48.6, 27.0, 70.2, 39.0], [48.6, 51.0, 70.2, 39.0], [48.6, 99.0, 48.6, 51.0], [91.8, 75.0, 48.6, 99.0],
+                [48.6, 99.0, 70.2, 111.0], [70.2, 39.0, 70.2, 87.0], [113.4, 87.0, 70.2, 111.0], [113.4, 111.0, 70.2, 135.0],
+                [70.2, 135.0, 70.2, 111.0], [113.4, 39.0, 91.8, 51.0], [91.8, 51.0, 91.8, 75.0], [91.8, 51.0, 113.4, 63.0],
+                [91.8, 75.0, 113.4, 87.0], [135.0, 51.0, 113.4, 39.0], [135.0, 51.0, 113.4, 63.0], [113.4, 87.0, 113.4, 63.0],
+                [135.0, 75.0, 113.4, 87.0], [113.4, 87.0, 113.4, 111.0], [135.0, 51.0, 135.0, 75.0],
+            ];
+        @endphp
+
+        <g class="opacity-20" stroke="currentColor" stroke-width="1.5">
+            @foreach ($edges as [$x1, $y1, $x2, $y2])
+                <line x1="{{ $x1 }}" y1="{{ $y1 }}" x2="{{ $x2 }}" y2="{{ $y2 }}"/>
+            @endforeach
+        </g>
+        <g stroke="currentColor" stroke-width="1.75">
+            @foreach ($edges as [$x1, $y1, $x2, $y2])
+                <line class="lv-edge" x1="{{ $x1 }}" y1="{{ $y1 }}" x2="{{ $x2 }}" y2="{{ $y2 }}" pathLength="1"/>
+            @endforeach
+        </g>
+        <g class="text-amber-500 dark:text-pale-night-yellow" stroke="currentColor" stroke-width="2.25">
+            @foreach ($edges as [$x1, $y1, $x2, $y2])
+                <line class="lv-glint" x1="{{ $x1 }}" y1="{{ $y1 }}" x2="{{ $x2 }}" y2="{{ $y2 }}" opacity="0"/>
+            @endforeach
+        </g>
+
+        @foreach ([[27, 39], [27, 111], [70.2, 135], [135, 51], [113.4, 111]] as [$cx, $cy])
+            <circle class="lv-vertex" cx="{{ $cx }}" cy="{{ $cy }}" r="2.5" fill="currentColor"/>
+        @endforeach
     </svg>
 </div>

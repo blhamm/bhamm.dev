@@ -1,41 +1,40 @@
-@props(['framed' => false])
+{{-- API: requests travel client → gateway → service, the gateway authorizes, responses ride back. --}}
+<div class="expertise-animation-container absolute inset-0 text-blue-600 dark:text-pale-night-blue" data-type="api">
+    <svg viewBox="0 0 160 160" class="size-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="opacity-25" stroke="currentColor" stroke-width="1.25">
+            @foreach ([40, 80, 120] as $y)
+                <path class="api-in" d="M25 {{ $y }} C46 {{ $y }} 42 80 62 80"/>
+            @endforeach
+        </g>
+        <g class="text-cyan-600 opacity-30 dark:text-pale-night-teal" stroke="currentColor" stroke-width="1.25">
+            @foreach ([40, 80, 120] as $y)
+                <path class="api-out" d="M98 80 C118 80 112 {{ $y }} 130 {{ $y }}"/>
+            @endforeach
+        </g>
 
-<div class="{{ $framed ? 'expertise-animation-container absolute inset-0' : 'expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-90 md:scale-115 origin-bottom-right translate-x-12 translate-y-8 md:translate-x-20 md:translate-y-12' }}" data-type="api">
-    <svg viewBox="{{ $framed ? '210 125 190 190' : '0 0 400 300' }}" class="h-full w-full" preserveAspectRatio="{{ $framed ? 'xMidYMid meet' : 'xMaxYMax slice' }}">
-        <defs>
-            <filter id="api-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="2.5" result="blur" />
-                <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                </feMerge>
-            </filter>
-        </defs>
-        
-        <!-- Connection Paths focused on lower-right -->
-        <path class="api-path fill-none stroke-pale-night-blue/40 stroke-1" d="M 220 250 L 320 190 L 380 230" />
-        <path class="api-path fill-none stroke-pale-night-purple/40 stroke-1" d="M 280 260 L 350 210 L 390 180" />
-        <path class="api-path fill-none stroke-pale-night-teal/40 stroke-1" d="M 240 190 L 300 220 L 360 180" />
-        <path class="api-path fill-none stroke-pale-night-blue/40 stroke-1" d="M 330 250 L 260 210 L 220 250" />
-        <path class="api-path fill-none stroke-pale-night-purple/40 stroke-1" d="M 370 215 L 320 190 L 240 190" />
-        
-        <!-- Nodes/LEDs (More nodes added) -->
-        <circle class="api-node fill-pale-night-blue" cx="220" cy="250" r="3" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-purple" cx="320" cy="190" r="4" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-teal" cx="380" cy="230" r="3" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-blue" cx="280" cy="260" r="2" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-purple" cx="350" cy="210" r="3" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-teal" cx="390" cy="180" r="5" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-blue" cx="240" cy="190" r="3" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-purple" cx="300" cy="220" r="2" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-teal" cx="360" cy="180" r="4" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-blue" cx="330" cy="250" r="2.5" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-purple" cx="260" cy="210" r="3" filter="url(#api-glow)" />
-        <circle class="api-node fill-pale-night-teal" cx="370" cy="215" r="2" filter="url(#api-glow)" />
+        @foreach ([40, 80, 120] as $y)
+            <g class="api-client">
+                <circle cx="20" cy="{{ $y }}" r="5.5" stroke="currentColor" stroke-width="1.5" fill="var(--color-pale-night-white)" class="dark:fill-pale-night-black"/>
+                <circle cx="20" cy="{{ $y }}" r="1.75" fill="currentColor"/>
+            </g>
+        @endforeach
 
-        <!-- Data packets (will be animated) -->
-        <circle class="packet fill-pale-night-teal opacity-0" r="2.5" />
-        <circle class="packet fill-pale-night-blue opacity-0" r="2.5" />
-        <circle class="packet fill-pale-night-purple opacity-0" r="2.5" />
+        @foreach ([40, 80, 120] as $y)
+            <g class="api-service text-cyan-600 dark:text-pale-night-teal">
+                <rect x="130" y="{{ $y - 8 }}" width="20" height="16" rx="4.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.08"/>
+                <line x1="135" y1="{{ $y }}" x2="145" y2="{{ $y }}" stroke="currentColor" stroke-width="1.5" class="opacity-60"/>
+            </g>
+        @endforeach
+
+        <g class="text-purple-600 dark:text-pale-night-purple">
+            <rect class="api-gateway-ring" x="58" y="58" width="44" height="44" rx="13" stroke="currentColor" stroke-width="1.25" opacity="0"/>
+            <rect x="62" y="62" width="36" height="36" rx="10" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.1"/>
+            <path class="api-lock" d="M74 80h12v9a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2zM76.5 80v-3.5a3.5 3.5 0 0 1 7 0V80" stroke="currentColor" stroke-width="1.5"/>
+        </g>
+
+        <circle class="api-packet" r="3" fill="currentColor" opacity="0"/>
+        <circle class="api-packet" r="3" fill="currentColor" opacity="0"/>
+        <circle class="api-response text-cyan-600 dark:text-pale-night-teal" r="3" fill="currentColor" opacity="0"/>
+        <circle class="api-response text-cyan-600 dark:text-pale-night-teal" r="3" fill="currentColor" opacity="0"/>
     </svg>
 </div>

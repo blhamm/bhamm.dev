@@ -311,8 +311,8 @@
                         <h3 class="text-pale-night-black dark:text-pale-night-white mb-3 text-3xl leading-tight font-bold text-balance">{{ $area['headline'] }}</h3>
                         <p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7">{{ $area['description'] }}</p>
                     </div>
-                    <div class="relative hidden h-40 self-center overflow-hidden opacity-80 sm:block" aria-hidden="true">
-                        <x-dynamic-component :component="'expertise.'.$area['key']" :framed="true"/>
+                    <div class="relative hidden size-40 self-center justify-self-end sm:block" aria-hidden="true" data-expertise-art>
+                        <x-dynamic-component :component="'expertise.'.$area['key']"/>
                     </div>
                 </div>
 

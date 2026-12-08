@@ -94,6 +94,9 @@ it('returns a welcome page', function () {
     $response->assertSee('md:my-auto', false);
     $response->assertDontSee('packages I\'ve open-sourced');
     $response->assertSee('Go, Kubernetes and Rust');
+    $response->assertSee('data-expertise-art', false);
+    $response->assertSeeInOrder(['class="lv-edge"', 'api-gateway-ring', 'db-cache-ring', 'obs-span', 'ops-pod', 'eng-branch', 'fe-block'], false);
+    $response->assertDontSee('filter="url(#api-glow)"', false);
     expect(file_exists(public_path('images/brands/American_Express_logo-knockout.webp')))->toBeTrue()
         ->and(file_exists(public_path('images/brands/Starbucks_Coffee_Logo-knockout.webp')))->toBeTrue()
         ->and(file_exists(public_path('images/brands/United_logo-flat.svg')))->toBeTrue();
@@ -112,7 +115,8 @@ it('returns a welcome page', function () {
     }
     $response->assertDontSee('border-pale-night-purple', false);
     $response->assertSee('text-blh-orange mb-3 text-xs font-bold tracking-[0.2em] uppercase', false);
-    $response->assertSee('viewBox="255 175 135 135"', false);
+    $response->assertSee('viewBox="0 0 160 160"', false);
+    $response->assertDontSee('viewBox="255 175 135 135"', false);
     $response->assertDontSee('snap-start shrink-0', false);
 
     $response->assertSeeInOrder([
