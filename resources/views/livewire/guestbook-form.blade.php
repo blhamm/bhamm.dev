@@ -61,9 +61,9 @@ new class extends Component {
 
 <form wire:submit="save" class="space-y-6">
     <div class="space-y-2">
-        <flux:heading size="lg">Hello, {{ $user->first_name }}!</flux:heading>
+        <flux:heading size="lg">Hey, {{ $user->first_name }}!</flux:heading>
         <p class="text-zinc-500 dark:text-zinc-400 text-sm">
-            Your pin goes in <span class="text-pale-night-blue font-bold">
+            You'll show up in <span class="text-pale-night-blue font-bold">
                 @if($user->city && $user->state)
                     {{ $user->city }}, {{ $user->state }}
                 @elseif($user->city)
@@ -79,8 +79,8 @@ new class extends Component {
         <flux:input
             wire:model="name"
             label="Name (optional)"
-            placeholder="How should I list you?"
-            description="Your sign-in didn't share a name, so you'll show as Anonymous unless you add one."
+            placeholder="What should I call you?"
+            description="Your sign-in didn't share a name. Add one, or you'll show up as Anonymous."
         />
     @endif
 
@@ -89,13 +89,13 @@ new class extends Component {
         label="Message"
         placeholder="What's on your mind?"
         rows="4"
-        description="A thought, a greeting, or just a hello."
+        description="Say hey, share a thought, whatever you like."
     />
 
     <flux:checkbox
         wire:model="private"
         label="Keep this message private"
-        description="Private notes stay off the map entirely, pin included."
+        description="Private notes are just for me and stay off the map."
     />
 
     <div class="flex flex-col sm:flex-row sm:justify-end gap-3 mt-8">

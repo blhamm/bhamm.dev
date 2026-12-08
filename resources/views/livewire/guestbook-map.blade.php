@@ -81,14 +81,13 @@ new class extends Component {
             </h2>
             <p class="text-zinc-500 dark:text-zinc-400 mt-2 max-w-xl text-lg leading-relaxed">
                 @if($authenticated)
-                    Your pin is on the map, so thanks for stopping by. If you build with PHP or Laravel, I'm always up
-                    for talking shop.
+                    You're on the map! If you're into PHP or Laravel, hit me up. I'm always happy to talk shop.
                     @if($signee->social_auth_type === 'github')
-                        And if you liked poking around, a star on the repo goes a long way.
+                        And if you dug the build, a star on the repo would make my day.
                     @endif
                 @else
-                    Leave a note and a pin on the map, next to everyone who's stopped by so far. Locations are
-                    batch-geocoded on the server, so it doubles as a small working demo.
+                    Drop a pin and say hey! I love seeing where everyone's stopping by from. It's a little Laravel
+                    demo too, so poke around.
                 @endif
             </p>
         </div>

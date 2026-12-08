@@ -76,8 +76,8 @@
 				</div>
 			</div>
 			<div class="hero-identity opacity-0">
-				<p class="text-pale-night-black dark:text-pale-night-white text-lg font-semibold md:text-xl">Brandon Hamm</p>
-				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-0.5 text-sm font-medium md:text-base">Full-Stack Product Engineer</p>
+				<p class="text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl md:tracking-tight">Brandon Hamm</p>
+				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-2 text-sm font-medium md:text-base">Full-Stack Product Engineer</p>
 			</div>
 			<a href="#expertise" aria-label="Scroll to learn more" class="scroll-helper-text motion-reduce:animate-none border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-9 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
 				<flux:icon.chevron-down variant="mini" class="size-5"/>
@@ -123,63 +123,36 @@
 
 					<x-expertise-explorer/>
 
-					<section id="experience" class="py-12" aria-label="Brand Partnerships">
-						<x-marquee>
-							<img
-								src="/images/brands/American_Express_logo.svg.webp"
-								alt="American Express"
-								class="h-8 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-12 dark:invert"
-							/>
-							<img
-								src="/images/brands/Starbucks_Coffee_Logo.svg.webp"
-								alt="Starbucks"
-								class="h-8 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-12 dark:invert"
-							/>
-							<img
-								src="/images/brands/Uber_logo_2018.svg.webp"
-								alt="Uber"
-								class="h-4 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-6 dark:invert"
-							/>
-							<img
-								src="/images/brands/Chase_logo_2007.svg.webp"
-								alt="Chase"
-								class="h-4 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-6 dark:invert"
-							/>
-							<img
-								src="/images/brands/United Logo_Rebrand_Large.svg"
-								alt="United Airlines"
-								class="h-4 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-6 dark:invert"
-							/>
-							<img
-								src="/images/brands/Emirates_Logo.svg.webp"
-								alt="Emirates"
-								class="h-8 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-12 dark:invert"
-							/>
-							<img
-								src="/images/brands/Marriott_hotels_logo14.svg.webp"
-								alt="Marriott"
-								class="h-8 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-12 dark:invert"
-							/>
-							<img
-								src="/images/brands/Lufthansa_Logo_2018.svg.webp"
-								alt="Lufthansa"
-								class="h-4 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-6 dark:invert"
-							/>
-							<img
-								src="/images/brands/Air_Canada_2017.svg.webp"
-								alt="Air Canada"
-								class="h-4 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-6 dark:invert"
-							/>
-							<img
-								src="/images/brands/Singapore_Airlines_Logo.svg.webp"
-								alt="Singapore Airlines"
-								class="h-4 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-6 dark:invert"
-							/>
-							<img
-								src="/images/brands/Cathay_Pacific_logo.svg.webp"
-								alt="Cathay Pacific"
-								class="h-4 w-auto opacity-50 grayscale transition-opacity hover:opacity-100 md:h-6 dark:invert"
-							/>
+					@php
+						/*
+						 * Heights are optically balanced: h = 48 * aspect^-0.4, so a square mark
+						 * and a long wordmark carry similar visual weight. Phones scale by 2/3.
+						 */
+						$brands = [
+							['src' => 'American_Express_logo-knockout.webp', 'alt' => 'American Express', 'height' => 46],
+							['src' => 'Starbucks_Coffee_Logo-knockout.webp', 'alt' => 'Starbucks', 'height' => 46],
+							['src' => 'Uber_logo_2018.svg.webp', 'alt' => 'Uber', 'height' => 31],
+							['src' => 'Chase_logo_2007.svg.webp', 'alt' => 'Chase', 'height' => 25],
+							['src' => 'United_logo-flat.svg', 'alt' => 'United Airlines', 'height' => 28],
+							['src' => 'Emirates_Logo.svg.webp', 'alt' => 'Emirates', 'height' => 42],
+							['src' => 'Marriott_hotels_logo14.svg.webp', 'alt' => 'Marriott', 'height' => 44],
+							['src' => 'Lufthansa_Logo_2018.svg.webp', 'alt' => 'Lufthansa', 'height' => 24],
+							['src' => 'Air_Canada_2017.svg.webp', 'alt' => 'Air Canada', 'height' => 21],
+							['src' => 'Singapore_Airlines_Logo.svg.webp', 'alt' => 'Singapore Airlines', 'height' => 19],
+							['src' => 'Cathay_Pacific_logo.svg.webp', 'alt' => 'Cathay Pacific', 'height' => 22],
+						];
+					@endphp
+					<section id="experience" class="py-12" aria-labelledby="experience-label">
+						<p id="experience-label" class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-8 text-center text-xs tracking-[0.2em] uppercase">Brands I've Shipped For</p>
+						<x-marquee class="[--logo-scale:0.66] md:[--logo-scale:1]">
+							@foreach ($brands as $brand)
+								<img
+									src="/images/brands/{{ $brand['src'] }}"
+									alt="{{ $brand['alt'] }}"
+									style="height: calc({{ $brand['height'] }}px * var(--logo-scale))"
+									class="w-auto brightness-0 opacity-50 transition-opacity hover:opacity-90 dark:invert dark:opacity-55"
+								/>
+							@endforeach
 						</x-marquee>
 					</section>
 				</div>

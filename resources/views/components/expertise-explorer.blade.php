@@ -16,7 +16,7 @@
                 ['title' => 'Eloquent & Query Tuning', 'body' => 'Lean models, eager loading and the right indexes, so pages stay fast as tables grow.'],
                 ['title' => 'Queues & Horizon', 'body' => 'Batched, retry-safe jobs that move millions of records a day without waking anyone up.'],
                 ['title' => 'Testing with Pest', 'body' => 'Feature tests on every endpoint, so refactors and upgrades ship with confidence.'],
-                ['title' => 'Upgrades & Open Source', 'body' => 'Apps carried from Laravel 5 to the latest release without downtime, and a few packages I\'ve open-sourced.'],
+                ['title' => 'Upgrades & Packages', 'body' => 'Apps carried from Laravel 5 to the latest release without downtime, plus a couple of packages being battle-tested in real apps ahead of release.'],
             ],
             'tags' => ['Livewire', 'Volt', 'Flux', 'Reverb', 'Tenancy'],
             'accentClass' => 'text-blh-orange',
@@ -199,13 +199,13 @@
             <div class="h-3 w-3 rounded-full bg-[#27c93f]"></div>
             <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-auto text-xs md:hidden">{{ count($areas) }} areas</span>
             <div class="ml-auto hidden items-center gap-1 md:flex" aria-hidden="true" data-keyboard-hint>
-                <button type="button" tabindex="-1" x-on:click="focusArea(-1)" :class="pressed === -1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/55 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/60 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
+                <button type="button" tabindex="-1" x-on:click="focusArea(-1)" :class="pressed === -1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
                     <flux:icon.arrow-up variant="micro" class="size-3"/>
                 </button>
-                <button type="button" tabindex="-1" x-on:click="focusArea(1)" :class="pressed === 1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/55 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/60 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
+                <button type="button" tabindex="-1" x-on:click="focusArea(1)" :class="pressed === 1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
                     <flux:icon.arrow-down variant="micro" class="size-3"/>
                 </button>
-                <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-1 text-xs">to browse</span>
+                <span class="text-pale-night-black/60 dark:text-pale-night-white/60 ml-1 text-xs">to browse</span>
             </div>
         </div>
 
@@ -244,7 +244,7 @@
                                 :class="selected === '{{ $area['key'] }}' ? 'font-semibold text-pale-night-black dark:text-pale-night-white' : 'font-medium text-pale-night-black/90 dark:text-pale-night-white/90'"
                             >{{ $area['title'] }}</span>
                             <span class="text-pale-night-black/60 dark:text-pale-night-white/60 text-sm leading-5">
-                                <span class="text-pale-night-black/35 dark:text-pale-night-white/35">//</span> {{ $area['summary'] }}
+                                <span class="text-pale-night-black/45 dark:text-pale-night-white/45">//</span> {{ $area['summary'] }}
                             </span>
                         </span>
                         <flux:icon.chevron-right
@@ -262,7 +262,7 @@
             <div>
                 <p class="text-[#5a8a1f] dark:text-pale-night-green mb-1 text-xs tracking-[0.2em] uppercase opacity-80">Currently Exploring</p>
                 <p class="text-pale-night-black/70 dark:text-pale-night-white/70 text-sm">
-                    Go and Kubernetes, plus <a href="https://pkg.go.dev/go.laravel.com" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white underline decoration-pale-night-black/30 underline-offset-2 transition-colors hover:decoration-current dark:decoration-white/30">Laravel for Go</a>, the new official Go framework.
+                    Go, Kubernetes and Rust, plus <a href="https://pkg.go.dev/go.laravel.com" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white underline decoration-pale-night-black/30 underline-offset-2 transition-colors hover:decoration-current dark:decoration-white/30">Laravel for Go</a>, the new official Go framework.
                 </p>
             </div>
         </div>
@@ -316,7 +316,7 @@
                     </div>
                 </div>
 
-                <dl class="mt-8 grid gap-x-10 gap-y-6 border-t border-pale-night-black/10 pt-7 sm:grid-cols-2 dark:border-white/6">
+                <dl class="mt-8 grid gap-x-10 gap-y-6 border-t border-pale-night-black/10 pt-7 sm:grid-cols-2 md:my-auto md:gap-y-8 md:pt-8 dark:border-white/6">
                     @foreach ($area['specs'] as $spec)
                         <div>
                             <dt class="text-pale-night-black dark:text-pale-night-white mb-1 text-base font-semibold">{{ $spec['title'] }}</dt>
@@ -325,7 +325,7 @@
                     @endforeach
                 </dl>
 
-                <div class="mt-8 md:-mx-10 md:mt-auto md:-mb-10 md:border-t md:border-pale-night-black/5 md:bg-pale-night-black/[2.5%] md:min-h-24 md:px-10 md:pt-4 md:pb-4.5 dark:md:border-white/10 dark:md:bg-black/10" data-toolbox>
+                <div class="mt-8 md:-mx-10 md:mt-0 md:-mb-10 md:border-t md:border-pale-night-black/5 md:bg-pale-night-black/[2.5%] md:min-h-24 md:px-10 md:pt-4 md:pb-4.5 dark:md:border-white/10 dark:md:bg-black/10" data-toolbox>
                     <p class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-2.5 text-xs tracking-[0.2em] uppercase">Also in the toolbox</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($area['tags'] as $tag)

@@ -56,7 +56,7 @@ it('returns a welcome page', function () {
         'Eloquent &amp; Query Tuning',
         'Queues &amp; Horizon',
         'Testing with Pest',
-        'Upgrades &amp; Open Source',
+        'Upgrades &amp; Packages',
         'Tenancy',
     ], false);
     $response->assertSee('Currently Exploring');
@@ -89,7 +89,15 @@ it('returns a welcome page', function () {
     $response->assertDontSee('text-purple-600 dark:text-pale-night-purple size-10', false);
     expect(file_exists(public_path('images/kit/claude.svg')))->toBeTrue()
         ->and(file_exists(public_path('images/kit/paraframe.svg')))->toBeTrue();
-    $response->assertSee('Leave a note and a pin on the map');
+    $response->assertSee('Drop a pin and say hey!');
+    $response->assertSeeInOrder(['Also in the toolbox', 'Brands I&#039;ve Shipped For', 'American_Express_logo-knockout.webp', 'United_logo-flat.svg'], false);
+    $response->assertSee('md:my-auto', false);
+    $response->assertDontSee('packages I\'ve open-sourced');
+    $response->assertSee('Go, Kubernetes and Rust');
+    expect(file_exists(public_path('images/brands/American_Express_logo-knockout.webp')))->toBeTrue()
+        ->and(file_exists(public_path('images/brands/Starbucks_Coffee_Logo-knockout.webp')))->toBeTrue()
+        ->and(file_exists(public_path('images/brands/United_logo-flat.svg')))->toBeTrue();
+    $response->assertDontSee('batch-geocoded on the server');
     $response->assertDontSee('human connections');
     $response->assertSee('var(--color-pale-night-red)', false);
     $response->assertSee('Databases &amp; Data Layer', false);
