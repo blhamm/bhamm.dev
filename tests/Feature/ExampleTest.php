@@ -32,6 +32,32 @@ it('returns a welcome page', function () {
     $response->assertDontSee('svgOrigin:', false);
     $response->assertDontSee('rounded-[2.5rem]', false);
 
+    $response->assertSee('aria-label="Expertise areas"', false);
+    $response->assertSee('7 areas');
+    foreach (['laravel', 'api', 'database', 'observability', 'devops', 'engineering', 'frontend'] as $area) {
+        $response->assertSee('id="expertise-tab-'.$area.'"', false);
+        $response->assertSee('id="expertise-panel-'.$area.'"', false);
+    }
+    $response->assertSeeInOrder([
+        'Primary Stack · 10+ Years',
+        'Laravel &amp; PHP Expertise',
+        'Eloquent &amp; Query Tuning',
+        'Queues &amp; Horizon',
+        'Testing with Pest',
+        'Upgrades &amp; Open Source',
+        'How I build with Laravel',
+    ], false);
+    $response->assertSee('Currently Exploring');
+    $response->assertSee('Go and Kubernetes, and the new laravel-go.');
+    $response->assertSee('x-on:click="showList()"', false);
+    $response->assertSee('back to all areas');
+    $response->assertSee('x-on:keydown.down.prevent="focusArea(1)"', false);
+    $response->assertDontSee('Laravel 5 to 11');
+    $response->assertDontSee('border-pale-night-purple', false);
+    $response->assertSee('text-blh-orange mb-3 text-xs font-bold tracking-[0.2em] uppercase', false);
+    $response->assertSee('viewBox="255 175 135 135"', false);
+    $response->assertDontSee('snap-start shrink-0', false);
+
     $response->assertSeeInOrder([
         'id="about"',
         'About Me',
