@@ -79,7 +79,7 @@
 				<p class="text-pale-night-black dark:text-pale-night-white text-lg font-semibold md:text-xl">Brandon Hamm</p>
 				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-0.5 text-sm font-medium md:text-base">Full-Stack Product Engineer</p>
 			</div>
-			<a href="#expertise" aria-label="Scroll to learn more" class="scroll-helper-text border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-9 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
+			<a href="#expertise" aria-label="Scroll to learn more" class="scroll-helper-text motion-reduce:animate-none border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-9 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
 				<flux:icon.chevron-down variant="mini" class="size-5"/>
 			</a>
 		</div>

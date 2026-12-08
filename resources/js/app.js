@@ -14,16 +14,17 @@ window.Draggable = Draggable;
 window.MotionPathPlugin = MotionPathPlugin;
 window.Lenis = Lenis;
 
-import { emitParticles, particleUp, emitFromElement } from '@/particles.js';
+import { emitParticles, particleUp, emitFromElement, heroInView } from '@/particles.js';
 import { initExpertiseAnimations } from '@/expertise-animations.js';
 import { initDotMatrix } from '@/dot-matrix.js';
 import '@/guestbook-map.js';
 
-const targetFPS = 60;
-const frameInterval = 1000 / targetFPS;
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const lenis = new Lenis({
+    // Lenis 1.3 damps with delta time (lerp * 60 as the decay), so this 0.1
+    // already matches a 60Hz feel at 120Hz. Do not also scale it per frame.
     lerp: 0.1,
-    smoothWheel: true,
+    smoothWheel: !reduceMotionQuery.matches,
     syncTouch: false,
     autoRaf: false,
 });
@@ -31,7 +32,6 @@ window.lenis = lenis;
 window.initExpertiseAnimations = initExpertiseAnimations;
 
 const trace = false;
-let lastTime = performance.now();
 let particlesOn = true;
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Draggable, MotionPathPlugin);
@@ -39,13 +39,33 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Draggable, MotionPathPlugin);
 // Disable lag smoothing in GSAP to prevent lag/stutter in scroll animations with Lenis
 gsap.ticker.lagSmoothing(0);
 
-// Sync Lenis with ScrollTrigger
-lenis.on('scroll', ScrollTrigger.update);
+// iOS Safari resizes when the URL bar shows or hides. That does not change
+// layout width, but ScrollTrigger.refresh() rebuilds the pinned elephant
+// timeline mid-gesture. ProMotion animates the toolbar, so it fires more.
+// Real rotations and desktop resizes still refresh.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
-// Use GSAP ticker for synchronized updates
-gsap.ticker.add((time, deltaTime, frame) => {
+// Native touch scroll (syncTouch: false) emits once per scroll event, which
+// on ProMotion can be several times a frame and out of phase with paint.
+// Coalesce those to the ticker, before the particle work, so the pin and the
+// mask update once per frame. Wheel scrolling is already inside lenis.raf.
+let nativeScrollDirty = false;
+lenis.on('scroll', () => {
+  if (lenis.isScrolling === 'native') {
+    nativeScrollDirty = true;
+    return;
+  }
+  ScrollTrigger.update();
+});
+
+gsap.ticker.add((time, deltaTime) => {
+  if (nativeScrollDirty) {
+    nativeScrollDirty = false;
+    ScrollTrigger.update();
+  }
+
   lenis.raf(time * 1000);
-  
+
   if (particlesOn) {
     particleUp(deltaTime, trace);
   }
@@ -163,7 +183,6 @@ const heroStrings = [
   "Thanks for stopping by!",
 ];
 let heroIndex = 0;
-let isHeroVisible = true;
 let heroTypingTimer = null;
 
 function cycleHeroText(firstDelay = null) {
@@ -174,7 +193,7 @@ function cycleHeroText(firstDelay = null) {
     heroTypingTimer = null;
   }
   
-  if (!isHeroVisible && heroIndex !== 0) {
+  if (!heroInView() && heroIndex !== 0) {
     // If not visible and not the first text, just wait
     heroTypingTimer = gsap.delayedCall(1, () => cycleHeroText());
     return;
@@ -236,44 +255,15 @@ function startHeroIntro() {
 }
 
 if (heroText) {
-  const heroSection = document.querySelector('#hero');
-  if (heroSection) {
-      const observer = new IntersectionObserver((entries) => {
-          isHeroVisible = entries[0].isIntersecting;
-      }, { threshold: 0 });
-      observer.observe(heroSection);
-  }
   startHeroIntro();
 }
 
-// Header .dev color tween
-const headerDev = document.querySelector('.header-dev');
-if (headerDev) {
-  gsap.to(headerDev, {
-    keyframes: {
-      "0%": { color: '#82aaff' },    // blue (start)
-      "16%": { color: '#c3e88d' },   // green
-      "33%": { color: '#ffcb6b' },   // yellow
-      "50%": { color: '#f07178' },   // red
-      "66%": { color: '#c792ea' },   // purple
-      "83%": { color: '#89ddff' },   // teal
-      "100%": { color: '#82aaff' }   // back to blue
-    },
-    duration: 12,
-    repeat: -1,
-    ease: "none"
-  });
-}
+// Header .dev color is a CSS animation. A GSAP color tween on the sticky
+// header repainted the backdrop-blur layer on every ticker frame.
 
-// Color theme gradient tween for hero typing text
-if (heroText) {
-  gsap.to(heroText, {
-    backgroundPosition: '200% center',
-    duration: 10,
-    repeat: -1,
-    ease: "none"
-  });
-}
+// Hero gradient rides a CSS animation (see app.css). Driving background-position
+// from the GSAP ticker repainted background-clip text on every ProMotion frame
+// and shared that ticker with Lenis and the particles.
 
 // Hero Terminal Parallax
 if (terminalWrapper) {

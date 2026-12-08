@@ -61,6 +61,7 @@ let lastTime = 16.66;
 let cw = 0;
 let ch = 0;
 let isHeroVisible = true;
+const reduceMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 let bitmapWarmupFrame = null;
 let bitmapWarmupIndex = 0;
 let bitmapWarmupComplete = false;
@@ -76,6 +77,11 @@ if (heroEl && typeof IntersectionObserver !== 'undefined') {
 		});
 	}, { threshold: 0 });
 	heroObserver.observe(heroEl);
+}
+
+/** Whether the hero is on screen, shared so app.js needs no second observer. */
+export function heroInView() {
+	return isHeroVisible;
 }
 
 //Listeners
@@ -164,8 +170,16 @@ const outOfBounds = (p) => {
 
 function resizeCanvas() {
 	if (!canvas || !ctx) return;
-	cw = Math.floor(window.innerWidth * DPR);
-	ch = Math.floor(window.innerHeight * DPR);
+	// Match the CSS box. On iOS, window.innerHeight and 100vh are not the same
+	// size, and sizing the buffer from innerHeight stretches the bitmap.
+	const cssW = canvas.clientWidth || window.innerWidth;
+	const cssH = canvas.clientHeight || window.innerHeight;
+	const nextW = Math.max(1, Math.floor(cssW * DPR));
+	const nextH = Math.max(1, Math.floor(cssH * DPR));
+	if (nextW === cw && nextH === ch && canvas.width === nextW && canvas.height === nextH) return;
+
+	cw = nextW;
+	ch = nextH;
 	canvas.width = cw;
 	canvas.height = ch;
 	ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -343,33 +357,57 @@ function tracePerformance(end, start) {
 
 export function particleUp(deltaTime = 0, trace = false) {
 	if (!ctx || !isHeroVisible) return;
-	
-	if (particleCount === 0) {
-		if (needsClear) {
+
+	if (reduceMotionQuery?.matches) {
+		physicsAccumulator = 0;
+		if (particleCount !== 0 || needsClear) {
+			particleCount = 0;
 			ctx.clearRect(0, 0, cw, ch);
 			needsClear = false;
 		}
 		return;
 	}
 	
+	if (particleCount === 0) {
+		if (needsClear) {
+			ctx.clearRect(0, 0, cw, ch);
+			needsClear = false;
+		}
+		physicsAccumulator = 0;
+		return;
+	}
+
+	// ProMotion delivers duplicate and sub-frame timestamps. Flooring those
+	// at 4ms made this loop move and collide on time that never elapsed,
+	// which is why locking the phone at 60Hz fixed it instantly. PHYSICS_STEP
+	// is the 60Hz step this sim was tuned for. Short callbacks wait.
+	const frameDt = Math.min(Math.max(deltaTime || 0, 0), 50);
+	if (frameDt === 0) return;
+	physicsAccumulator += frameDt;
+	if (physicsAccumulator < PHYSICS_STEP) return;
+
 	needsClear = true;
 	const start = trace ? performance.now() : null;
-	
-	// Smooth delta time clamped between 4ms (~240Hz) and 33.33ms (~30Hz)
-	const dt = Math.max(4, Math.min(deltaTime, 33.33));
+
+	let steps = 0;
+	while (physicsAccumulator >= PHYSICS_STEP && steps < 2) {
+		physicsAccumulator -= PHYSICS_STEP;
+		steps++;
+
+		let write = 0;
+		for (let i = 0; i < particleCount; i++) {
+			const p = particles[i];
+			if (outOfBounds(p)) continue;
+			handleMovement(p, PHYSICS_STEP);
+			particles[write++] = p;
+		}
+		particleCount = write;
+
+		updatePhysics(PHYSICS_STEP);
+	}
+	if (physicsAccumulator > PHYSICS_STEP) physicsAccumulator = PHYSICS_STEP;
 	
 	ctx.clearRect(0, 0, cw, ch);
-	
-	let write = 0;
-	for (let i = 0; i < particleCount; i++) {
-		const p = particles[i];
-		if (outOfBounds(p)) continue;
-		handleMovement(p, dt);
-		particles[write++] = p;
-	}
-	particleCount = write;
-	
-	updatePhysics(dt);
 	drawParticles();
 	
 	if (trace) tracePerformance(performance.now(), start);

@@ -141,6 +141,13 @@ html.dark, html.dark body {
   position: relative;
 }
 
+/* Paint-contain the masked frame so the elephant's transform doesn't
+   invalidate the SVG mask (and the mask doesn't repaint the elephant).
+   The frame already clips with overflow:hidden. */
+.ship-it-frame {
+  contain: paint;
+}
+
 canvas#particles {
   position: absolute;
   top: 0;
@@ -150,10 +157,55 @@ canvas#particles {
   z-index: 0;
   pointer-events: none;
   background-color: var(--color-pale-night-white);
+  /* One layer so a particle clear does not repaint the hero text with it.
+     The old perspective / backface / will-change stack stays off. */
+  transform: translateZ(0);
 }
 
 html.dark canvas#particles {
   background-color: var(--color-pale-night-black);
+}
+
+#hero-typing {
+  animation: hero-gradient-shift 10s linear infinite;
+}
+
+@keyframes hero-gradient-shift {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-typing {
+    animation: none;
+  }
+}
+
+/* Own layer so the .dev color cycle does not re-blur the sticky header. */
+.header-blur {
+  transform: translateZ(0);
+}
+
+.header-dev {
+  animation: header-dev-cycle 12s linear infinite;
+}
+
+@keyframes header-dev-cycle {
+  0% { color: #82aaff; }
+  16% { color: #c3e88d; }
+  33% { color: #ffcb6b; }
+  50% { color: #f07178; }
+  66% { color: #c792ea; }
+  83% { color: #89ddff; }
+  100% { color: #82aaff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-dev,
+  .typing-animation::after,
+  .slow-spin {
+    animation: none;
+  }
 }
 
 .panel-content {
