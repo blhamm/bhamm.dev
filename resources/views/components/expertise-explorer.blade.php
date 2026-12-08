@@ -305,13 +305,13 @@
                         cd ..
                     </button>
                 </div>
-                <div class="grid gap-10 sm:grid-cols-[minmax(0,1fr)_11rem]">
+                <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-10">
                     <div>
                         <p class="{{ $area['accentClass'] }} mb-3 text-xs font-bold tracking-[0.2em] uppercase">{{ $area['eyebrow'] }}</p>
                         <h3 class="text-pale-night-black dark:text-pale-night-white mb-3 text-3xl leading-tight font-bold text-balance">{{ $area['headline'] }}</h3>
                         <p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7">{{ $area['description'] }}</p>
                     </div>
-                    <div class="relative hidden size-40 self-center justify-self-end sm:block" aria-hidden="true" data-expertise-art>
+                    <div class="relative order-first mx-auto size-32 self-center sm:order-none sm:mx-0 sm:size-40 sm:justify-self-end" aria-hidden="true" data-expertise-art>
                         <x-dynamic-component :component="'expertise.'.$area['key']"/>
                     </div>
                 </div>
