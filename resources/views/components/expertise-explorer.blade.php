@@ -2,7 +2,7 @@
     /**
      * Expertise areas shown in the terminal list and the detail panel.
      *
-     * @var array<int, array{key: string, title: string, summary: string, eyebrow: string, headline: string, description: string, specs: array<int, array{title: string, body: string}>, tags: array<int, string>, accentClass: string, markerClass: string, accentColor: string}> $areas
+     * @var array<int, array{key: string, title: string, summary: string, eyebrow: string, headline: string, description: string, specs: array<int, array{title: string, body: string}>, tags: array<int, string>, accentClass: string, accentColor: string}> $areas
      */
     $areas = [
         [
@@ -20,7 +20,6 @@
             ],
             'tags' => ['Livewire', 'Volt', 'Flux', 'Reverb', 'Tenancy'],
             'accentClass' => 'text-blh-orange',
-            'markerClass' => 'shadow-[inset_2px_0_0_var(--color-blh-orange)]',
             'accentColor' => 'var(--color-blh-orange)',
         ],
         [
@@ -38,7 +37,6 @@
             ],
             'tags' => ['REST', 'OAuth', 'Redis', 'Event-Driven', 'JSON:API', 'Webhooks'],
             'accentClass' => 'text-blue-600 dark:text-pale-night-blue',
-            'markerClass' => 'shadow-[inset_2px_0_0_var(--color-pale-night-blue)]',
             'accentColor' => 'var(--color-pale-night-blue)',
         ],
         [
@@ -56,7 +54,6 @@
             ],
             'tags' => ['PostgreSQL', 'MySQL', 'Redis', 'SQLite', 'Data Modeling', 'Optimization'],
             'accentClass' => 'text-amber-600 dark:text-pale-night-yellow',
-            'markerClass' => 'shadow-[inset_2px_0_0_var(--color-pale-night-yellow)]',
             'accentColor' => 'var(--color-pale-night-yellow)',
         ],
         [
@@ -74,7 +71,6 @@
             ],
             'tags' => ['Grafana', 'OTLP', 'Prometheus', 'Logging', 'Tracing'],
             'accentClass' => 'text-blh-red dark:text-pale-night-red',
-            'markerClass' => 'shadow-[inset_2px_0_0_var(--color-pale-night-red)]',
             'accentColor' => 'var(--color-pale-night-red)',
         ],
         [
@@ -92,7 +88,6 @@
             ],
             'tags' => ['Docker', 'AWS', 'GitHub Actions', 'Ansible', 'Terraform', 'CI/CD'],
             'accentClass' => 'text-[#5a8a1f] dark:text-pale-night-green',
-            'markerClass' => 'shadow-[inset_2px_0_0_var(--color-pale-night-green)]',
             'accentColor' => 'var(--color-pale-night-green)',
         ],
         [
@@ -110,7 +105,6 @@
             ],
             'tags' => ['Testing', 'SOLID', 'PHPStan', 'TypeScript', 'Clean Code', 'Refactoring'],
             'accentClass' => 'text-purple-600 dark:text-pale-night-purple',
-            'markerClass' => 'shadow-[inset_2px_0_0_var(--color-pale-night-purple)]',
             'accentColor' => 'var(--color-pale-night-purple)',
         ],
         [
@@ -128,7 +122,6 @@
             ],
             'tags' => ['Vue', 'React', 'TypeScript', 'Tailwind', 'Figma', 'GSAP'],
             'accentClass' => 'text-cyan-700 dark:text-pale-night-teal',
-            'markerClass' => 'shadow-[inset_2px_0_0_var(--color-pale-night-teal)]',
             'accentColor' => 'var(--color-pale-night-teal)',
         ],
     ];
@@ -243,7 +236,7 @@
                         :tabindex="selected === '{{ $area['key'] }}' ? 0 : -1"
                         x-on:click="showArea('{{ $area['key'] }}')"
                         class="grid cursor-pointer grid-cols-[minmax(0,1fr)_1rem] items-start gap-x-3 rounded-lg px-3 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-pale-night-black/20 dark:focus-visible:ring-white/20 hover:bg-pale-night-black/5 dark:hover:bg-white/5"
-                        :class="selected === '{{ $area['key'] }}' && 'rounded-l bg-pale-night-black/5 dark:bg-white/6 {{ $area['markerClass'] }}'"
+                        :class="selected === '{{ $area['key'] }}' && 'bg-pale-night-black/5 dark:bg-white/6'"
                     >
                         <span class="flex min-w-0 flex-col gap-0.5">
                             <span

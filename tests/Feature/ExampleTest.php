@@ -64,8 +64,9 @@ it('returns a welcome page', function () {
     $response->assertDontSee('GPU-accelerated terminal experience');
     $response->assertDontSee('peak velocity');
     $response->assertDontSee('natual');
+    $response->assertDontSee('shadow-[inset_2px_0_0', false);
     $response->assertSeeInOrder(['data-keyboard-hint', 'focusArea(-1)', 'focusArea(1)', 'to browse'], false);
-    $response->assertSeeInOrder(['class="avatar-container', 'Brandon Hamm', 'Full-Stack Product Engineer', 'scroll to learn more'], false);
+    $response->assertSeeInOrder(['class="avatar-container', 'Brandon Hamm', 'Full-Stack Product Engineer', 'aria-label="Scroll to learn more"'], false);
     $response->assertSee('<title>Brandon Hamm | Full-Stack Product Engineer</title>', false);
     $response->assertSee('<meta name="description"', false);
     $response->assertSee('<link rel="canonical"', false);
