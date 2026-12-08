@@ -250,7 +250,7 @@
             </div>
         </div>
 
-        <div data-exploring class="flex items-start gap-3 md:min-h-24 border-t border-pale-night-black/5 bg-pale-night-black/5 px-6 pt-4 pb-4.5 dark:border-white/10 dark:bg-black/10">
+        <div data-exploring class="flex items-start gap-3 md:min-h-24 border-t border-pale-night-black/5 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 dark:border-white/10 dark:bg-black/10">
             <span class="bg-pale-night-green mt-1.5 size-2 shrink-0 rounded-full ring-4 ring-pale-night-green/15"></span>
             <div>
                 <p class="text-[#5a8a1f] dark:text-pale-night-green mb-1 text-xs tracking-[0.2em] uppercase opacity-80">Currently Exploring</p>
@@ -318,7 +318,7 @@
                     @endforeach
                 </dl>
 
-                <div class="mt-8 md:-mx-10 md:mt-auto md:-mb-10 md:border-t md:border-pale-night-black/5 md:bg-pale-night-black/5 md:min-h-24 md:px-10 md:pt-4 md:pb-4.5 dark:md:border-white/10 dark:md:bg-black/10" data-toolbox>
+                <div class="mt-8 md:-mx-10 md:mt-auto md:-mb-10 md:border-t md:border-pale-night-black/5 md:bg-pale-night-black/[2.5%] md:min-h-24 md:px-10 md:pt-4 md:pb-4.5 dark:md:border-white/10 dark:md:bg-black/10" data-toolbox>
                     <p class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-2.5 text-xs tracking-[0.2em] uppercase">Also in the toolbox</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($area['tags'] as $tag)
@@ -327,7 +327,7 @@
                     </div>
                 </div>
 
-                <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-pale-night-black/5 bg-pale-night-black/5 px-6 py-4 sm:-mx-10 sm:-mb-10 md:hidden dark:border-white/10 dark:bg-black/10">
+                <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-pale-night-black/5 bg-pale-night-black/[2.5%] px-6 py-4 sm:-mx-10 sm:-mb-10 md:hidden dark:border-white/10 dark:bg-black/10">
                     <button
                         type="button"
                         x-on:click="showList()"
