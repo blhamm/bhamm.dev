@@ -17,7 +17,6 @@
             const img = this.$refs.img;
             const maskText = this.$refs.maskText;
             const elephant = this.$refs.elephant;
-            const elephantBob = this.$refs.elephantBob;
             const elephantImg = this.$refs.elephantImg;
             const maskScale = { value: 16 };
             // Soles sit on the last opaque row of fast_elephant.webp (1963 / 1964).
@@ -80,8 +79,16 @@
                 scrollTrigger: {
                     trigger: wrapper,
                     start: 'top top',
-                    end: '+=350%', // Extended to accommodate sequential mask reveal + elephant run
-                    scrub: true, // Direct 1:1 sync with Lenis smooth scroll (avoids compound lag)
+                    // Phones get half the pinned scroll: the same beats, without
+                    // ~3000px of thumb-scrolling through a flat gradient. clamp()
+                    // ends the pin at the page bottom, since this is the last
+                    // section and a short phone layout can run out of scroll first.
+                    end: () => (window.innerWidth < 768 ? 'clamp(+=175%)' : 'clamp(+=350%)'),
+                    // A short catch-up instead of 1:1. Safari moves scroll in whole
+                    // pixels, and each pixel moves the elephant 2-3px, so a 1:1 scrub
+                    // steps visibly as Lenis eases to a stop. 0.2s hides the steps
+                    // without adding noticeable lag on top of Lenis.
+                    scrub: 0.2,
                     pin: true,
                     pinSpacing: true,
                     invalidateOnRefresh: true,
@@ -103,13 +110,22 @@
             setMaskTransform();
             gsap.set(elephant, {
                 autoAlpha: 0,
-                x: '120vw',
                 transformOrigin: '50% 100%',
             });
-            gsap.set(elephantBob, {
-                transformOrigin: '50% 100%',
-                scaleY: 1,
-            });
+
+            // The whole run is one transform on one element: x, scale and the
+            // gallop squash. Safari repainted the image every frame when the
+            // squash lived on the inner wrapper, which is not its own layer.
+            const runEase = gsap.parseEase('power1.inOut');
+            const renderRun = (progress) => {
+                const eased = runEase(progress);
+                const x = window.innerWidth * (1.2 - 2.4 * eased);
+                const scale = 0.9 + 0.25 * eased;
+                // Two full compressions over the run, matching the old 4-beat bob.
+                const squash = 1 - 0.07 * (0.5 - 0.5 * Math.cos(progress * Math.PI * 4));
+                elephant.style.transform = `translate3d(${x}px, 0, 0) scale(${scale}, ${scale * squash})`;
+            };
+            renderRun(0);
 
             // Phase 1: Framing zoom out (0.0 -> 0.8)
             tl.fromTo(
@@ -186,37 +202,16 @@
             if (!reduceMotion) {
                 tl.set(elephant, { autoAlpha: 1 }, 2.3);
 
-                // X translation and scale live on the outer element. No nested
-                // will-change: Safari desyncs nested composited layers inside a
-                // pinned/fixed element when ProMotion delivers uneven frames.
-                tl.fromTo(
-                    elephant,
-                    { x: '120vw', scale: 0.9 },
-                    {
-                        x: '-120vw',
-                        scale: 1.15,
-                        force3D: true,
-                        ease: 'power1.inOut',
-                        duration: 1.5,
-                    },
-                    2.3,
-                );
-
-                // Gallop is a scaleY about the feet, not a yoyo translate.
-                // Scrubbed yoyo/repeat seeks snap when the playhead crosses a
-                // cycle boundary, which ProMotion hits much more often than 60Hz.
-                // Two full compressions match the old 4-beat run (repeat 3 + yoyo).
-                const gallop = { p: 0 };
+                // A linear proxy drives renderRun; the ease is applied inside so
+                // x, scale and the gallop share one progress value per frame.
+                const run = { p: 0 };
                 tl.to(
-                    gallop,
+                    run,
                     {
-                        p: Math.PI * 4,
+                        p: 1,
                         duration: 1.5,
                         ease: 'none',
-                        onUpdate: () => {
-                            const squash = 1 - 0.07 * (0.5 - 0.5 * Math.cos(gallop.p));
-                            elephantBob.style.transform = `scaleY(${squash})`;
-                        },
+                        onUpdate: () => renderRun(run.p),
                     },
                     2.3,
                 );
@@ -240,7 +235,7 @@
             alignElephantFeet();
         },
     }"
-    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-hidden md:min-h-screen"
+    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-x-clip md:min-h-screen"
     {{ $attributes }}
 >
     <div
@@ -348,7 +343,7 @@
 
     {{-- Fast PHP Elephant (Runs Right to Left across the screen as mask reaches final scale) --}}
     <div x-ref="elephant" class="pointer-events-none absolute left-0 z-30 opacity-0">
-        {{-- Gallop wrapper. Transform origin is the sole line, set from JS. --}}
+        {{-- Holds the badge and image. The run transform lives on the parent only. --}}
         <div x-ref="elephantBob" class="relative flex items-center">
             {{-- Fast, lightweight badge without backdrop-filter or continuous CSS animation overhead --}}
             <div class="absolute -top-10 -left-6 md:-top-12 md:-left-8 bg-white/95 dark:bg-pale-night-darker/95 border border-zinc-200/80 dark:border-zinc-700/80 shadow-lg font-brand text-pale-night-black dark:text-pale-night-white text-xs md:text-sm font-extrabold px-3.5 py-1.5 md:px-4 md:py-2 rounded-2xl whitespace-nowrap">

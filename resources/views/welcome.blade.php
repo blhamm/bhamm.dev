@@ -111,7 +111,7 @@
 	<x-header/>
 
 	<x-content>
-		<div class="relative z-20 space-y-24 pb-24">
+		<div class="relative z-20 space-y-24 md:pb-24">
 			<section id="expertise" class="relative">
 				<div class="relative overflow-hidden pt-24 md:pt-36">
 					<x-dot-matrix/>
@@ -189,14 +189,6 @@
 			<section id="guestbook" class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 				<livewire:guestbook-map />
 			</section>
-
-			{{-- Scroll Scaled Image Section --}}
-			<x-scroll-scaled-image
-				src="/images/gradial.webp"
-				srcset="/images/gradial-2048.webp 2048w, /images/gradial.webp 3024w"
-				sizes="94vw"
-				alt="Ship It!"
-			/>
 
 			<div class="relative mx-auto w-full max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
 				<section id="kit" class="space-y-8">
@@ -374,6 +366,14 @@
 					</section>
 				</x-gsap-wrapper>
 			</div>
+
+			{{-- Ship It closer, the last beat before the footer --}}
+			<x-scroll-scaled-image
+				src="/images/gradial.webp"
+				srcset="/images/gradial-2048.webp 2048w, /images/gradial.webp 3024w"
+				sizes="94vw"
+				alt="Ship It!"
+			/>
 
 			{{-- Example of Video Component --}}
 			{{-- <x-video-component src="/videos/scroll-bg.mp4">

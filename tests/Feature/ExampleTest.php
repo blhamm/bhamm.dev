@@ -25,6 +25,12 @@ it('returns a welcome page', function () {
     $response->assertSee('sizes="(min-width: 768px) 208px, 128px"', false);
     expect(file_exists(public_path('images/fast_elephant-768.webp')))->toBeTrue();
     $response->assertSee('const maskScale = { value: 16 };', false);
+    $response->assertSee('scrub: 0.2,', false);
+    $response->assertSee("'clamp(+=175%)' : 'clamp(+=350%)'", false);
+    $response->assertSee('overflow-x-clip md:min-h-screen', false);
+    $response->assertSeeInOrder(['id="guestbook"', 'id="kit"', 'id="about"', 'alt="Ship It!"', '<footer'], false);
+    $response->assertSee('const renderRun = (progress) =>', false);
+    $response->assertDontSee('elephantBob.style.transform', false);
     $response->assertSee('const FOOT_Y_RATIO = 1963 / 1964;', false);
     $response->assertSee('alignElephantFeet', false);
     $response->assertSee('x-ref="maskMeasure"', false);
