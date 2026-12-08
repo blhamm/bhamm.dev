@@ -39,20 +39,36 @@ it('returns a welcome page', function () {
         $response->assertSee('id="expertise-panel-'.$area.'"', false);
     }
     $response->assertSeeInOrder([
-        'Primary Stack · 10+ Years',
-        'Laravel &amp; PHP Expertise',
+        'Primary Stack · Since Laravel 3.2',
+        'A decade deep in Laravel',
         'Eloquent &amp; Query Tuning',
         'Queues &amp; Horizon',
         'Testing with Pest',
         'Upgrades &amp; Open Source',
-        'How I build with Laravel',
+        'Tenancy',
     ], false);
     $response->assertSee('Currently Exploring');
-    $response->assertSee('Go and Kubernetes, and the new laravel-go.');
+    $response->assertSee('https://pkg.go.dev/go.laravel.com');
     $response->assertSee('x-on:click="showList()"', false);
     $response->assertSee('back to all areas');
     $response->assertSee('x-on:keydown.down.prevent="focusArea(1)"', false);
     $response->assertDontSee('Laravel 5 to 11');
+    $response->assertSee('JSON:API');
+    $response->assertDontSee('10+ years');
+    $response->assertSee('Livewire');
+    $response->assertSee('updateConnector()', false);
+    $response->assertSee('Also in the toolbox');
+    $response->assertSee('var(--color-pale-night-red)', false);
+    $response->assertSee('Databases &amp; Data Layer', false);
+    $response->assertDontSee('Database Mastery');
+    $response->assertDontSee('Laravel &amp; PHP Expertise', false);
+    $response->assertSee('Catching issues before users do');
+    $response->assertSee('Deploy-Aware Dashboards');
+    $response->assertSee('x-bind:data-current="currentSection === \'expertise\'"', false);
+    $response->assertSee('GitHub Actions');
+    foreach (['laravel', 'api', 'database', 'observability', 'devops', 'engineering', 'frontend'] as $area) {
+        $response->assertDontSee('data-modal="'.$area.'-modal"', false);
+    }
     $response->assertDontSee('border-pale-night-purple', false);
     $response->assertSee('text-blh-orange mb-3 text-xs font-bold tracking-[0.2em] uppercase', false);
     $response->assertSee('viewBox="255 175 135 135"', false);

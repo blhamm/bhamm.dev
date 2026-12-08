@@ -77,7 +77,7 @@
 				<div class="relative overflow-hidden pt-24 md:pt-36">
 					<x-dot-matrix/>
 					<div class="mx-auto mb-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-						<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white relative z-10 text-2xl font-bold md:mb-6 md:text-4xl">
+						<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white relative z-10 text-2xl font-bold md:text-4xl">
 							Core Expertise & Systems
 						</h2>
 					</div>
@@ -446,128 +446,6 @@
 
 	<x-footer/>
 </main>
-
-<x-modal name="frontend-modal" title="Frontend Architecture & Design Systems" titleClass="text-gradient-fe" :tags="['Vue', 'React', 'TypeScript', 'Tailwind', 'Figma', 'GSAP']">
-	<x-slot name="animation">
-		<x-expertise.frontend/>
-	</x-slot>
-	<p>
-		Building UIs that aren't just pretty, but genuinely pleasant to work in and maintain over years. I build around solid design systems—reusable components, tokens, and accessible patterns that give engineering teams real leverage.
-	</p>
-	<p>
-		Comfortable wherever the stack takes me. <strong>Vue</strong> for clean, reactive SPAs. <strong>React</strong> when product complexity demands it. <strong>TypeScript</strong> across the board because chasing runtime bugs gets old fast. And <strong>Tailwind CSS</strong> to keep styling modular without the headache of naming things.
-	</p>
-	<p>
-		Because my background includes deep work in <strong>Figma</strong> and the Adobe ecosystem, I treat the design-to-code handoff as a smooth continuum rather than throwing specs over a wall. Pixel-perfect delivery is built into the architecture from day one.
-	</p>
-	<p>
-		Solid foundations in vanilla JavaScript and modern CSS mean I'm not trapped in framework churn. Good accessibility and responsive layouts come naturally when you design with constraints rather than fighting CSS.
-	</p>
-</x-modal>
-
-<x-modal name="api-modal" title="API & Backend System Design" titleClass="text-gradient-api" :tags="['REST', 'OAuth', 'Redis', 'Event-Driven', 'JSON:API', 'Webhooks']">
-	<x-slot name="animation">
-		<x-expertise.api/>
-	</x-slot>
-	<p>
-		Good APIs should feel obvious and self-documenting. If a developer has to dig through messy docs just to make a basic request, something's broken. I focus on clean endpoints, semantic HTTP, and predictable behavior.
-	</p>
-	<p>
-		<strong>REST & Security</strong>: Thoughtful endpoint design combined with robust auth flows (PKCE for SPAs, client credentials for microservices) that keep data locked down without making developer onboarding painful.
-	</p>
-	<p>
-		<strong>Asynchronous Workflows</strong>: Offloading heavy lifting from web requests into background queues using Redis and workers. Smart retry logic and job structuring ensure nothing drops when traffic spikes.
-	</p>
-	<p>
-		Pragmatic system architecture: knowing when to cache, how systems degrade under pressure, and keeping things as simple as possible while scaling smoothly.
-	</p>
-</x-modal>
-
-<x-modal name="database-modal" title="Database Mastery & Data Layer" titleClass="text-gradient-db" :tags="['PostgreSQL', 'MySQL', 'Redis', 'SQLite', 'Data Modeling', 'Optimization']">
-	<x-slot name="animation">
-		<x-expertise.database/>
-	</x-slot>
-	<p>
-		Data persistence is the backbone of any real-world app. Picking the right storage strategy for the access pattern saves endless headaches down the road.
-	</p>
-	<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-		<div class="rounded-xl border border-zinc-100 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/50">
-			<p class="mb-1 font-bold">Relational Stores</p>
-			<p class="text-sm opacity-80">
-				PostgreSQL, MySQL, and SQLite for rock-solid ACID compliance and relational integrity.
-			</p>
-		</div>
-		<div class="rounded-xl border border-zinc-100 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/50">
-			<p class="mb-1 font-bold">Caching & In-Memory</p>
-			<p class="text-sm opacity-80">
-				Redis for lightning-fast sessions, queues, rate limiting, and real-time state.
-			</p>
-		</div>
-	</div>
-	<p>
-		<strong>Data Layer Craft</strong>: Designing schemas that scale naturally without premature over-engineering. Indexing intelligently to balance reads and writes, and profiling slow queries before they turn into production fires.
-	</p>
-</x-modal>
-
-<x-modal name="devops-modal" title="DevOps, Deployment & Infrastructure" titleClass="text-gradient-devops" :tags="['Docker', 'AWS', 'GitHub Actions', 'Ansible', 'CI/CD']">
-	<x-slot name="animation">
-		<x-expertise.devops/>
-	</x-slot>
-	<p>
-		Deploying code shouldn't require crossing your fingers. I set up automated pipelines and containerized environments so releasing updates is routine, safe, and completely boring.
-	</p>
-	<p>
-		<strong>Docker & CI/CD</strong>: Clean multi-stage container builds, artifact caching, and GitHub Actions workflows that catch bugs before code ever hits staging.
-	</p>
-	<p>
-		<strong>Infrastructure as Code</strong>: Managing servers and cloud resources with Ansible and Terraform so dev and production stay in lockstep, eliminating drift and deployment surprises.
-	</p>
-</x-modal>
-
-<x-modal name="observability-modal" title="Observability & System Reliability" titleClass="text-gradient-obs" :tags="['Grafana', 'OTLP', 'Observability', 'SRE', 'Prometheus', 'Logging']">
-	<x-slot name="animation">
-		<x-expertise.observability/>
-	</x-slot>
-	<p>
-		You can't fix what you can't see. Proper observability means having clear visibility into how your system behaves under real-world traffic, not just guessing when alerts go off.
-	</p>
-	<p>
-		<strong>Metrics & Tracing</strong>: Setting up Grafana dashboards and OTLP telemetry to trace requests across services.
-	</p>
-	<p>
-		Alerting on actual user pain points (error rates, latency spikes) rather than drowning in noisy CPU warnings.
-	</p>
-</x-modal>
-
-<x-modal name="engineering-modal" title="Engineering Standards & Craft" titleClass="text-gradient-eng" :tags="['Testing', 'SOLID', 'PHPStan', 'TypeScript', 'Clean Code', 'Refactoring']">
-	<x-slot name="animation">
-		<x-expertise.engineering/>
-	</x-slot>
-	<p>
-		Great code is about professional pride and maintainability—writing code that you and your teammates actually enjoy coming back to.
-	</p>
-	<p>
-		<strong>Type Safety</strong>: TypeScript on the frontend and strict PHPStan levels on the backend. The compiler catches mistakes so users don't have to.
-	</p>
-	<p>
-		<strong>Testing as Design</strong>: Using Pest and PHPUnit to specify behavior and lock down code so refactoring is fast and fearless.
-	</p>
-	<p>
-		Pragmatic SOLID principles, clean Git history that explains the <em>why</em>, and careful dependency management to keep the supply chain secure.
-	</p>
-</x-modal>
-
-<x-modal name="laravel-modal" title="Laravel & PHP Expertise" titleClass="text-gradient-laravel" :tags="['Laravel', 'PHP', 'Eloquent', 'Pest', 'Tenancy']">
-	<x-slot name="animation">
-		<x-expertise.laravel/>
-	</x-slot>
-	<p>
-		I've been building with Laravel since version 3.2. Over a decade in the ecosystem means I've seen it grow from a neat Rails-inspired toolkit into a true enterprise powerhouse.
-	</p>
-	<p>
-		I know how to work with the grain of the framework—from complex enterprise Eloquent optimizations to high throughput redis queues—extending it cleanly when needed without fighting its architecture.
-	</p>
-</x-modal>
 
 	@if(Auth::guard('signee')->check() || (request()->has('guestbook') && (request()->has('user_id') || request()->has('alt_id'))))
 		@php

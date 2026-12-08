@@ -1,5 +1,17 @@
 <header
-    x-data="{ mobileMenuOpen: false }"
+    x-data="{
+        mobileMenuOpen: false,
+        currentSection: null,
+        init() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => { if (entry.isIntersecting) this.currentSection = entry.target.id; });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            ['hero', 'expertise', 'guestbook', 'kit', 'about'].forEach((id) => {
+                const section = document.getElementById(id);
+                if (section) observer.observe(section);
+            });
+        },
+    }"
     class="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800"
 >
     <div class="bg-pale-night-white/80 dark:bg-pale-night-black/80 absolute inset-0 -z-10 backdrop-blur-md"></div>
@@ -11,11 +23,11 @@
 
         <nav class="hidden items-center gap-8 text-pale-night-black md:flex dark:text-zinc-400">
             <flux:navlist variant="pills" class="flex-row items-center">
-                <flux:navlist.item href="#hero">Home</flux:navlist.item>
-                <flux:navlist.item href="#expertise">Expertise</flux:navlist.item>
-                <flux:navlist.item href="#guestbook">Guestbook</flux:navlist.item>
-                <flux:navlist.item href="#kit">My Tools</flux:navlist.item>
-                <flux:navlist.item href="#about">About</flux:navlist.item>
+                <flux:navlist.item href="#hero" x-bind:data-current="currentSection === 'hero'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Home</flux:navlist.item>
+                <flux:navlist.item href="#expertise" x-bind:data-current="currentSection === 'expertise'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Expertise</flux:navlist.item>
+                <flux:navlist.item href="#guestbook" x-bind:data-current="currentSection === 'guestbook'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Guestbook</flux:navlist.item>
+                <flux:navlist.item href="#kit" x-bind:data-current="currentSection === 'kit'" class="data-current:text-pale-night-black! dark:data-current:text-white!">My Tools</flux:navlist.item>
+                <flux:navlist.item href="#about" x-bind:data-current="currentSection === 'about'" class="data-current:text-pale-night-black! dark:data-current:text-white!">About</flux:navlist.item>
             </flux:navlist>
         </nav>
 

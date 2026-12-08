@@ -232,12 +232,12 @@ html.dark .avatar-container {
   content: "";
   background: linear-gradient(180deg, #ba62fc, #f2416b, #FA4616, #ba62fc);
   background-size: 100% 400%;
-  width: 0.5em;
-  height: 1.2em;
-  top: 0.05em;
+  width: 0.08em;
+  height: 1.1em;
+  top: 0.1em;
   animation: pulse 1s infinite, caret-gradient 4s linear infinite;
   position: absolute;
-  right: -0.6em;
+  right: -0.3em;
   opacity: 0;
 }
 
