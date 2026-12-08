@@ -1,5 +1,7 @@
-<div class="expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-80 md:scale-100 origin-bottom-right translate-x-12 translate-y-6 md:translate-x-20 md:translate-y-10" data-type="observability">
-    <svg viewBox="0 0 400 300" class="h-full w-full" preserveAspectRatio="xMaxYMax slice">
+@props(['framed' => false])
+
+<div class="{{ $framed ? 'expertise-animation-container absolute inset-0' : 'expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-80 md:scale-100 origin-bottom-right translate-x-12 translate-y-6 md:translate-x-20 md:translate-y-10' }}" data-type="observability">
+    <svg viewBox="{{ $framed ? '250 130 160 160' : '0 0 400 300' }}" class="h-full w-full" preserveAspectRatio="{{ $framed ? 'xMidYMid meet' : 'xMaxYMax slice' }}">
         <defs>
             <filter id="obs-glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="3" result="coloredBlur" />

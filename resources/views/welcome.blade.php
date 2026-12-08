@@ -76,104 +76,13 @@
 			<section id="expertise" class="relative">
 				<div class="relative overflow-hidden pt-24 md:pt-36">
 					<x-dot-matrix/>
-					<x-carousel>
-						<x-slot name="header">
-							<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white relative z-10 text-2xl font-bold md:mb-6 md:text-4xl">
-								Core Expertise & Systems
-							</h2>
-						</x-slot>
+					<div class="mx-auto mb-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+						<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white relative z-10 text-2xl font-bold md:mb-6 md:text-4xl">
+							Core Expertise & Systems
+						</h2>
+					</div>
 
-						<x-project-card
-							title="Laravel & PHP Expertise"
-							description="Building with Laravel for over a decade. From robust Eloquent models to high throughput queues, I know the framework inside and out."
-							size="w-80 md:w-xl"
-							modal="laravel-modal"
-							titleClass="text-gradient-laravel"
-							buttonClass="hover-theme-laravel"
-						>
-							<x-slot name="animation">
-								<x-expertise.laravel/>
-							</x-slot>
-						</x-project-card>
-
-						<x-project-card
-							title="API & Backend System Design"
-							description="Building clean, reliable APIs that just work. Deep experience with OAuth2, event-driven architecture, and backends designed to handle scale smoothly."
-							size="w-80 md:w-xl"
-							modal="api-modal"
-							titleClass="text-gradient-api"
-							buttonClass="hover-theme-api"
-						>
-							<x-slot name="animation">
-								<x-expertise.api/>
-							</x-slot>
-						</x-project-card>
-
-						<x-project-card
-							title="Database Mastery & Data Layer"
-							description="Getting databases to behave under load. From complex relational modeling in PostgreSQL to low-latency Redis caching, I focus on query efficiency and data integrity."
-							size="w-80 md:w-xl"
-							modal="database-modal"
-							titleClass="text-gradient-db"
-							buttonClass="hover-theme-db"
-						>
-							<x-slot name="animation">
-								<x-expertise.database/>
-							</x-slot>
-						</x-project-card>
-
-						<x-project-card
-							title="Observability & System Reliability"
-							description="Catching issues before users do. Setting up solid telemetry, structured logging, and distributed tracing so bottlenecks and production fires are diagnosed in seconds."
-							size="w-80 md:w-xl"
-							modal="observability-modal"
-							titleClass="text-gradient-obs"
-							buttonClass="hover-theme-obs"
-						>
-							<x-slot name="animation">
-								<x-expertise.observability/>
-							</x-slot>
-						</x-project-card>
-
-						<x-project-card
-							title="Deployment & Infrastructure"
-							description="Shipping code with zero downtime. Automating deployments, containerized environments, and cloud infrastructure so releases are boring, predictable, and reliable."
-							size="w-80 md:w-xl"
-							modal="devops-modal"
-							titleClass="text-gradient-devops"
-							buttonClass="hover-theme-devops"
-						>
-							<x-slot name="animation">
-								<x-expertise.devops/>
-							</x-slot>
-						</x-project-card>
-
-						<x-project-card
-							title="Engineering Standards & Craft"
-							description="Writing maintainable code you actually enjoy coming back to. Heavy focus on SOLID principles, static analysis, and treating Pest/PHPUnit tests as core design tools."
-							size="w-80 md:w-xl"
-							modal="engineering-modal"
-							titleClass="text-gradient-eng"
-							buttonClass="hover-theme-eng"
-						>
-							<x-slot name="animation">
-								<x-expertise.engineering/>
-							</x-slot>
-						</x-project-card>
-
-						<x-project-card
-							title="Frontend Architecture & Design Systems"
-							description="Bridging design and code. Translating Figma wireframes into pixel-perfect, accessible interfaces using Tailwind CSS and modern reactive components."
-							size="w-80 md:w-xl"
-							modal="frontend-modal"
-							titleClass="text-gradient-fe"
-							buttonClass="hover-theme-fe"
-						>
-							<x-slot name="animation">
-								<x-expertise.frontend/>
-							</x-slot>
-						</x-project-card>
-					</x-carousel>
+					<x-expertise-explorer/>
 
 					<section id="experience" class="py-12" aria-label="Brand Partnerships">
 						<x-marquee>

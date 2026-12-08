@@ -1,5 +1,7 @@
-<div class="expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-125 origin-bottom-right translate-x-12 translate-y-6 md:translate-x-20 md:translate-y-10" data-type="laravel">
-    <svg viewBox="0 0 400 300" class="h-full w-full" preserveAspectRatio="xMaxYMax slice">
+@props(['framed' => false])
+
+<div class="{{ $framed ? 'expertise-animation-container absolute inset-0' : 'expertise-animation-container absolute inset-0 z-0 opacity-70 dark:opacity-60 scale-125 origin-bottom-right translate-x-12 translate-y-6 md:translate-x-20 md:translate-y-10' }}" data-type="laravel">
+    <svg viewBox="{{ $framed ? '255 175 135 135' : '0 0 400 300' }}" class="h-full w-full" preserveAspectRatio="{{ $framed ? 'xMidYMid meet' : 'xMaxYMax slice' }}">
         <defs>
             <filter id="laravel-glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="3" result="blur" />
