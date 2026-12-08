@@ -135,9 +135,9 @@
         open: false,
         keys: @js(array_column($areas, 'key')),
         colors: @js(array_column($areas, 'accentColor', 'key')),
-        connector: { top: 0, left: 0, width: 0, visible: false },
+        connector: { left: 0, width: 0, height: 0, y1: 0, y2: 0, visible: false },
         init() {
-            this.$watch('selected', () => this.$nextTick(() => this.updateConnector()));
+            this.$watch('selected', () => this.$nextTick(() => requestAnimationFrame(() => this.updateConnector())));
             new ResizeObserver(() => this.updateConnector()).observe(this.$root);
             document.fonts?.ready.then(() => this.updateConnector());
         },
@@ -155,15 +155,37 @@
                 return { top, left };
             };
             const row = document.getElementById('expertise-tab-' + this.selected);
+            const title = document.querySelector('#expertise-panel-' + this.selected + ' h3');
             const rowOffset = offsetWithinRoot(row);
             const panelOffset = offsetWithinRoot(this.$refs.detail);
             const rowRight = rowOffset.left + row.offsetWidth;
-            this.connector = {
-                top: Math.round(rowOffset.top + row.offsetHeight / 2),
-                left: rowRight,
-                width: panelOffset.left - rowRight,
-                visible: true,
-            };
+            const y1 = Math.round(rowOffset.top + row.offsetHeight / 2);
+            const y2 = title
+                ? Math.round(offsetWithinRoot(title).top + parseFloat(getComputedStyle(title).lineHeight) / 2)
+                : y1;
+            const animate = this.connector.visible && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            Object.assign(this.connector, { left: rowRight, width: panelOffset.left - rowRight, height: this.$root.offsetHeight, visible: true });
+
+            if (animate) {
+                window.gsap.to(this.connector, { y1, y2, duration: 0.45, ease: 'power3.inOut', overwrite: true });
+            } else {
+                Object.assign(this.connector, { y1, y2 });
+            }
+        },
+        connectorPath() {
+            const { width, y1, y2 } = this.connector;
+            const lane = Math.round(width / 2);
+            const rise = y2 - y1;
+
+            if (Math.abs(rise) < 1) {
+                return `M0 ${y1} H${width}`;
+            }
+
+            const radius = Math.min(16, Math.abs(rise) / 2, lane - 2);
+            const direction = Math.sign(rise);
+
+            return `M0 ${y1} H${lane - radius} Q${lane} ${y1} ${lane} ${y1 + direction * radius} V${y2 - direction * radius} Q${lane} ${y2} ${lane + radius} ${y2} H${width}`;
         },
         focusArea(step) {
             const current = this.keys.indexOf(this.selected);
@@ -268,17 +290,28 @@
         </div>
     </div>
 
-    {{-- Connector from the selected row to the panel (desktop) --}}
-    <div
+    {{-- Connector from the selected row to the panel title, routed like a merge lane in a commit graph (desktop) --}}
+    <svg
         aria-hidden="true"
         x-show="connector.visible"
         x-cloak
-        class="pointer-events-none absolute z-20 hidden h-px transition-[top,background-color] duration-300 ease-out md:block"
-        :style="`top: ${connector.top}px; left: ${connector.left}px; width: ${connector.width}px; background-color: ${colors[selected]};`"
+        data-expertise-connector
+        class="pointer-events-none absolute top-0 z-20 hidden overflow-visible md:block"
+        :style="`left: ${connector.left}px; width: ${connector.width}px; height: ${connector.height}px; color: ${colors[selected]}; transition: color 300ms ease-out;`"
+        fill="none"
     >
-        <span class="absolute -top-0.75 -left-0.75 size-1.75 rounded-full transition-colors duration-300" :style="`background-color: ${colors[selected]}`"></span>
-        <span class="absolute -top-8 -right-px h-16 w-0.5 rounded-full" :style="`background: linear-gradient(to bottom, transparent, ${colors[selected]} 35%, ${colors[selected]} 65%, transparent)`"></span>
-    </div>
+        <defs>
+            <linearGradient id="expertise-connector-glow" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+                <stop offset="0.35" stop-color="currentColor"/>
+                <stop offset="0.65" stop-color="currentColor"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <path :d="connectorPath()" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="0" :cy="connector.y1" r="3.5" fill="currentColor"/>
+        <rect :x="connector.width - 1" :y="connector.y2 - 32" width="2" height="64" rx="1" fill="url(#expertise-connector-glow)"/>
+    </svg>
 
     {{-- Detail panel --}}
     <div x-ref="detail" id="expertise-detail" :class="open && 'max-md:flex!'" class="flex min-w-0 flex-col max-md:hidden">

@@ -96,6 +96,8 @@ it('returns a welcome page', function () {
     $response->assertSee('Go, Kubernetes and Rust');
     $response->assertSee('data-expertise-art', false);
     $response->assertSee('order-first mx-auto size-32', false);
+    $response->assertSee('data-expertise-connector', false);
+    $response->assertSee(':d="connectorPath()"', false);
     $response->assertDontSee('hidden size-40 self-center', false);
     $response->assertSeeInOrder(['class="lv-edge"', 'api-gateway-ring', 'db-cache-ring', 'obs-span', 'ops-pod', 'eng-branch', 'fe-block'], false);
     $response->assertDontSee('filter="url(#api-glow)"', false);
