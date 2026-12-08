@@ -81,6 +81,11 @@ function typingComplete() {
 }
 
 function showScrollHelperText() {
+  const heroIdentity = document.querySelector('.hero-identity');
+  if (heroIdentity) {
+    gsap.fromTo(heroIdentity, { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.15, ease: 'power2.out' });
+  }
+
   const scrollHelperText = document.querySelector('.scroll-helper-text');
   if (scrollHelperText) {
     gsap.fromTo(scrollHelperText, { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, ease: 'circ' });

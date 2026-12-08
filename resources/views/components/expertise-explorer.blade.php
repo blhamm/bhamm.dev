@@ -137,6 +137,8 @@
 <div
     x-data="{
         selected: '{{ $areas[0]['key'] }}',
+        pressed: null,
+        pressedTimer: null,
         open: false,
         keys: @js(array_column($areas, 'key')),
         colors: @js(array_column($areas, 'accentColor', 'key')),
@@ -175,6 +177,9 @@
             const next = step === 'first' ? 0 : step === 'last' ? this.keys.length - 1 : (current + step + this.keys.length) % this.keys.length;
             this.selected = this.keys[next];
             document.getElementById('expertise-tab-' + this.selected).focus();
+            this.pressed = step;
+            clearTimeout(this.pressedTimer);
+            this.pressedTimer = setTimeout(() => this.pressed = null, 160);
         },
         showArea(key) {
             this.selected = key;
@@ -199,7 +204,16 @@
             <div class="h-3 w-3 rounded-full bg-[#ff5f56]"></div>
             <div class="h-3 w-3 rounded-full bg-[#ffbd2e]"></div>
             <div class="h-3 w-3 rounded-full bg-[#27c93f]"></div>
-            <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-auto text-xs">{{ count($areas) }} areas</span>
+            <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-auto text-xs md:hidden">{{ count($areas) }} areas</span>
+            <div class="ml-auto hidden items-center gap-1 md:flex" aria-hidden="true" data-keyboard-hint>
+                <button type="button" tabindex="-1" x-on:click="focusArea(-1)" :class="pressed === -1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/55 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/60 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
+                    <flux:icon.arrow-up variant="micro" class="size-3"/>
+                </button>
+                <button type="button" tabindex="-1" x-on:click="focusArea(1)" :class="pressed === 1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/55 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/60 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
+                    <flux:icon.arrow-down variant="micro" class="size-3"/>
+                </button>
+                <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-1 text-xs">to browse</span>
+            </div>
         </div>
 
         <div class="flex flex-1 flex-col gap-1 px-3 pt-4 pb-3">

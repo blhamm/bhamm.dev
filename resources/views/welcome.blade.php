@@ -19,7 +19,41 @@
 	:class="{ dark: darkMode }"
 >
 <head>
-	@include('partials.head', ['title' => 'Brandon Hamm | ' . config('app.name')])
+	@php
+		$seoTitle = 'Brandon Hamm | Full-Stack Product Engineer';
+		$seoDescription = 'Brandon Hamm is a full-stack product engineer building enterprise Laravel platforms: APIs, queues, observability and the frontend that ties them together.';
+		$seoUrl = rtrim(config('app.url'), '/').'/';
+		$seoImage = $seoUrl.'images/me2-1024.webp';
+		$seoPerson = [
+			'@context' => 'https://schema.org',
+			'@type' => 'Person',
+			'name' => 'Brandon Hamm',
+			'jobTitle' => 'Full-Stack Product Engineer',
+			'url' => $seoUrl,
+			'image' => $seoImage,
+			'description' => $seoDescription,
+			'knowsAbout' => ['Laravel', 'PHP', 'API design', 'Databases', 'Observability', 'DevOps', 'Frontend engineering'],
+			'sameAs' => ['https://github.com/blhamm', 'https://www.linkedin.com/in/blhamm/'],
+		];
+	@endphp
+	@include('partials.head', ['title' => $seoTitle])
+	<meta name="description" content="{{ $seoDescription }}">
+	<meta name="author" content="Brandon Hamm">
+	<link rel="canonical" href="{{ $seoUrl }}">
+	<meta property="og:type" content="profile">
+	<meta property="og:site_name" content="{{ config('app.name') }}">
+	<meta property="og:title" content="{{ $seoTitle }}">
+	<meta property="og:description" content="{{ $seoDescription }}">
+	<meta property="og:url" content="{{ $seoUrl }}">
+	<meta property="og:image" content="{{ $seoImage }}">
+	<meta property="og:image:alt" content="Portrait of Brandon Hamm">
+	<meta property="profile:first_name" content="Brandon">
+	<meta property="profile:last_name" content="Hamm">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="{{ $seoTitle }}">
+	<meta name="twitter:description" content="{{ $seoDescription }}">
+	<meta name="twitter:image" content="{{ $seoImage }}">
+	<script type="application/ld+json">{!! json_encode($seoPerson, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 </head>
 <body class="min-h-screen antialiased">
 <canvas id="particles" class="pointer-events-none absolute top-0 left-0 h-screen w-full z-0" aria-hidden="true"></canvas>
@@ -33,12 +67,17 @@
 				<div class="gradient opacity-0"></div>
 				<div id="avatar" class="opacity-0">
 					<img
-						src="images/me2.webp"
+						src="/images/me2-1024.webp"
 						alt="Brandon Hamm"
-						width="auto"
-						height="auto"
+						width="1024"
+						height="1102"
+						fetchpriority="high"
 					/>
 				</div>
+			</div>
+			<div class="hero-identity opacity-0">
+				<p class="text-pale-night-black dark:text-pale-night-white text-lg font-semibold md:text-xl">Brandon Hamm</p>
+				<p class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 mt-0.5 text-sm tracking-wide">Full-Stack Product Engineer</p>
 			</div>
 			<p class="scroll-helper-text text-pale-night-black/70 dark:text-pale-night-white/70 text-xs font-bold uppercase tracking-widest opacity-0">
 				scroll to learn more
@@ -179,28 +218,26 @@
 							</div>
 						</a>
 
-						<x-kit-card href="https://www.jetbrains.com/phpstorm/" name="PhpStorm" line="Material Pale Night, tuned until it felt like mine." ring="hover:ring-pale-night-purple/50">
-							<x-slot:mark><img src="/images/kit/phpstorm-icon.svg" alt="" class="size-10"/></x-slot:mark>
-						</x-kit-card>
-
-						<x-kit-card href="https://zed.dev" name="Zed" line="The fast editor I reach for when a full IDE is overkill." ring="hover:ring-pale-night-blue/50">
+						<x-kit-card href="https://zed.dev" name="Zed" line="My daily editor by the new year. Nothing else feels this fast." ring="hover:ring-pale-night-blue/50">
 							<x-slot:mark>
 								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-blue-700 dark:text-pale-night-blue size-10"><path d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z"/></svg>
+							</x-slot:mark>
+						</x-kit-card>
+
+						<x-kit-card href="https://www.jetbrains.com/" name="JetBrains" line="PhpStorm and a few of their other IDEs, all in Material Pale Night." ring="hover:ring-pale-night-purple/50">
+							<x-slot:mark>
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M2.345 23.997A2.347 2.347 0 0 1 0 21.652V10.988C0 9.665.535 8.37 1.473 7.433l5.965-5.961A5.01 5.01 0 0 1 10.989 0h10.666A2.347 2.347 0 0 1 24 2.345v10.664a5.056 5.056 0 0 1-1.473 3.554l-5.965 5.965A5.017 5.017 0 0 1 13.007 24v-.003H2.345Zm8.969-6.854H5.486v1.371h5.828v-1.371ZM3.963 6.514h13.523v13.519l4.257-4.257a3.936 3.936 0 0 0 1.146-2.767V2.345c0-.678-.552-1.234-1.234-1.234H10.989a3.897 3.897 0 0 0-2.767 1.145L3.963 6.514Zm-.192.192L2.256 8.22a3.944 3.944 0 0 0-1.145 2.768v10.664c0 .678.552 1.234 1.234 1.234h10.666a3.9 3.9 0 0 0 2.767-1.146l1.512-1.511H3.771V6.706Z"/></svg>
 							</x-slot:mark>
 						</x-kit-card>
 
 						<div class="glass-pane rounded-3xl p-6 sm:p-8 md:col-span-12">
 							<h3 class="text-pale-night-black/50 dark:text-pale-night-white/50 mb-6 text-xs font-bold tracking-[0.2em] uppercase">AI Companions</h3>
 							<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-								<a href="https://junie.jetbrains.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
-									<div class="flex h-10 items-center" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" class="size-10">
-									<path fill="#48E054" d="M48 16.0127v2.667C48 37.3462 39.9968 47.9999 18.668 48H16V32h2.668c9.3303-.0001 13.3388-3.9935 13.3388-13.333L32 16.0127h16Z"/>
-									<path fill="#48E054" d="M16 32H0V16l16 .0127V32Z"/>
-									<path fill="#48E054" d="M32 16.0127H16V0h16v16.0127Z"/>
-								</svg></div>
+								<a href="https://cursor.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
+									<div class="flex h-10 items-center" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></div>
 									<div>
-										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Junie</h4>
-										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">My autonomous coding partner, helping me ship faster.</p>
+										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Cursor</h4>
+										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">For quick multi-file changes when I want AI right in the editor.</p>
 									</div>
 								</a>
 								<a href="https://claude.com/claude-code" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
@@ -210,18 +247,22 @@
 										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">Claude Code in my terminal, from refactors to copy edits.</p>
 									</div>
 								</a>
-								<a href="https://cursor.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
-									<div class="flex h-10 items-center" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></div>
-									<div>
-										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Cursor</h4>
-										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">For quick multi-file changes when I want AI right in the editor.</p>
-									</div>
-								</a>
 								<a href="https://paraframe.app" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
 									<div class="flex h-10 items-center" aria-hidden="true"><img src="/images/kit/paraframe.svg" alt="" class="size-10"/></div>
 									<div>
 										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Paraframe</h4>
 										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">Design frames I can hand straight to Claude to build.</p>
+									</div>
+								</a>
+								<a href="https://junie.jetbrains.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
+									<div class="flex h-10 items-center" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" class="size-10">
+									<path fill="#48E054" d="M48 16.0127v2.667C48 37.3462 39.9968 47.9999 18.668 48H16V32h2.668c9.3303-.0001 13.3388-3.9935 13.3388-13.333L32 16.0127h16Z"/>
+									<path fill="#48E054" d="M16 32H0V16l16 .0127V32Z"/>
+									<path fill="#48E054" d="M32 16.0127H16V0h16v16.0127Z"/>
+								</svg></div>
+									<div>
+										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Junie</h4>
+										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">My autonomous coding partner, helping me ship faster.</p>
 									</div>
 								</a>
 							</div>

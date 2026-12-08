@@ -59,15 +59,21 @@ it('returns a welcome page', function () {
     $response->assertSee('updateConnector()', false);
     $response->assertSee('Also in the toolbox');
     $response->assertSee('Say Hi, Stranger');
-    $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'PhpStorm', 'Zed', 'AI Companions', 'Junie', 'Claude', 'Cursor', 'Paraframe', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
-    $response->assertSee('/images/kit/phpstorm-icon.svg', false);
+    $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'Zed', 'My daily editor by the new year', 'JetBrains', 'AI Companions', 'Cursor', 'Claude', 'Paraframe', 'Junie', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
+    $response->assertDontSee('PhpStorm.svg', false);
     $response->assertDontSee('GPU-accelerated terminal experience');
     $response->assertDontSee('peak velocity');
     $response->assertDontSee('natual');
+    $response->assertSeeInOrder(['data-keyboard-hint', 'focusArea(-1)', 'focusArea(1)', 'to browse'], false);
+    $response->assertSeeInOrder(['class="avatar-container', 'Brandon Hamm', 'Full-Stack Product Engineer', 'scroll to learn more'], false);
+    $response->assertSee('<title>Brandon Hamm | Full-Stack Product Engineer</title>', false);
+    $response->assertSee('<meta name="description"', false);
+    $response->assertSee('<link rel="canonical"', false);
+    $response->assertSee('<meta property="og:image"', false);
+    $response->assertSee('"@context":"https://schema.org","@type":"Person"', false);
     $response->assertSee('M3 14h3a2 2 0 0 1 2 2v3', false);
     $response->assertDontSee('airpods-max-midnight.svg', false);
     $response->assertDontSee('text-purple-600 dark:text-pale-night-purple size-10', false);
-    expect(file_exists(public_path('images/kit/phpstorm-icon.svg')))->toBeTrue();
     expect(file_exists(public_path('images/kit/claude.svg')))->toBeTrue()
         ->and(file_exists(public_path('images/kit/paraframe.svg')))->toBeTrue();
     $response->assertSee('Leave a note and a pin on the map');
