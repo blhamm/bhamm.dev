@@ -95,6 +95,14 @@ export function heroInView() {
 	return isHeroVisible;
 }
 
+let drawEnabled = true;
+
+/** Runs the simulation without painting, for the ?debug=trace,nodraw check. */
+export function setParticleDrawing(enabled) {
+	drawEnabled = enabled;
+	if (!enabled && ctx) ctx.clearRect(0, 0, cw, ch);
+}
+
 /** Live particle count, for the ?debug=trace overlay. */
 export function particleTotal() {
 	return particleCount;
@@ -429,8 +437,10 @@ export function particleUp(deltaTime = 0, trace = false) {
 	}
 	if (physicsAccumulator > PHYSICS_STEP) physicsAccumulator = PHYSICS_STEP;
 	
-	ctx.clearRect(0, 0, cw, ch);
-	drawParticles();
+	if (drawEnabled) {
+		ctx.clearRect(0, 0, cw, ch);
+		drawParticles();
+	}
 	
 	if (trace) tracePerformance(performance.now(), start);
 }

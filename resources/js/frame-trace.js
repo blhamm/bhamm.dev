@@ -102,7 +102,7 @@ function render(spanMs) {
         `fps ${(windowFrames.length * 1000 / spanMs).toFixed(0)}  gap med ${gaps[Math.floor(gaps.length / 2)]?.toFixed(1)} max ${max(gaps).toFixed(1)}`,
         `loop avg ${average(loops).toFixed(2)} max ${max(loops).toFixed(2)}`,
         `particles avg ${average(particles).toFixed(2)} max ${max(particles).toFixed(2)} n=${stats.particles ?? '?'}`,
-        `tier ${stats.tier ?? '?'}  lenis ${stats.lenis ? 'on' : 'off'}`,
+        `tier ${stats.tier ?? '?'}  lenis ${stats.lenis ? 'on' : 'off'}  ${stats.debug ?? ''}`,
         `long frames (>= ${LONG_FRAME_MS}ms), newest first:`,
         ...longFrames.map((frame) => `${frame.at.toFixed(2)}s ${Math.round(frame.gap)}ms loop ${frame.loopMs.toFixed(1)} | ${frame.mark}`),
     ];

@@ -15,7 +15,7 @@ window.MotionPathPlugin = MotionPathPlugin;
 window.Lenis = Lenis;
 
 import { isSafari, motionTier, onMotionTier, sampleFrame } from '@/performance.js';
-import { emitParticles, particleUp, emitFromElement, heroInView, particleTotal } from '@/particles.js';
+import { emitParticles, particleUp, emitFromElement, heroInView, particleTotal, setParticleDrawing } from '@/particles.js';
 import { isTracing, startFrameTrace, traceFrame, traceMark } from '@/frame-trace.js';
 import { initExpertiseAnimations } from '@/expertise-animations.js';
 import { initDotMatrix } from '@/dot-matrix.js';
@@ -55,13 +55,22 @@ window.initExpertiseAnimations = initExpertiseAnimations;
 const trace = false;
 let particlesOn = true;
 
-// On-device frame overlay, see frame-trace.js: ?debug=trace
-if (new URLSearchParams(window.location.search).get('debug') === 'trace') {
+// On-device frame overlay, see frame-trace.js: ?debug=trace. Add
+// ,noparticles to skip the particle loop, or ,nodraw to simulate without
+// painting the canvas.
+const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') || '').split(','));
+
+if (debugFlags.has('trace')) {
   startFrameTrace(() => ({
     particles: particleTotal(),
     tier: motionTier(),
     lenis: Boolean(lenis),
+    debug: [...debugFlags].join(','),
   }));
+}
+
+if (debugFlags.has('nodraw')) {
+  setParticleDrawing(false);
 }
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Draggable, MotionPathPlugin);
@@ -100,7 +109,7 @@ gsap.ticker.add((time, deltaTime) => {
 
   lenis?.raf(time * 1000);
 
-  if (particlesOn) {
+  if (particlesOn && !debugFlags.has('noparticles')) {
     const particleStart = loopStart ? performance.now() : 0;
     particleUp(deltaTime, trace);
     particleMs = loopStart ? performance.now() - particleStart : 0;
