@@ -56,9 +56,11 @@ const trace = false;
 let particlesOn = true;
 
 // On-device frame overlay, see frame-trace.js: ?debug=trace. Add
-// ,noparticles to skip the particle loop, or ,nodraw to simulate without
-// painting the canvas.
+// ,noparticles to skip the particle loop, ,nodraw to simulate without
+// painting the canvas, ,nospin to stop the avatar ring, or ,nocss to remove
+// every CSS animation on the page.
 const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') || '').split(','));
+document.documentElement.dataset.debug = [...debugFlags].join(' ');
 
 if (debugFlags.has('trace')) {
   startFrameTrace(() => ({
