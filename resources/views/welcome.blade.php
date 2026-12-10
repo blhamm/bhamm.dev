@@ -98,11 +98,9 @@
 				</div>
 				<div class="terminal-body min-h-[320px] px-6 py-12 md:px-12 md:py-20">
 					<h1
-						class="typing-animation m-0 leading-tight bg-gradient-to-r from-pale-night-blue via-blh-purple via-blh-orange via-pale-night-purple to-pale-night-blue bg-clip-text text-transparent bg-[length:200%_auto] text-2xl font-bold md:text-6xl opacity-0"
+						class="typing-animation m-0 leading-tight text-2xl font-bold md:text-6xl opacity-0"
 						id="hero-typing"
-					>
-						Hey, I'm Brandon.
-					</h1>
+					><span class="typing-text bg-gradient-to-r from-pale-night-blue via-blh-purple via-blh-orange via-pale-night-purple to-pale-night-blue bg-clip-text text-transparent bg-[length:200%_auto]">Hey, I'm Brandon.</span></h1>
 				</div>
 			</div>
 		</div>

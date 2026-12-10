@@ -47,6 +47,7 @@ it('returns a welcome page', function () {
     $response->assertSee('glass-pane max-md:backdrop-blur-none', false);
     $response->assertSee("window.scrollTo({ top: this.\$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' })", false);
     $response->assertSee('style="--marquee-duration: 40s"', false);
+    $response->assertSeeInOrder(['id="hero-typing"', '<span class="typing-text bg-gradient-to-r', 'Brandon.</span></h1>'], false);
     $response->assertSee('alt="Laravel Cloud" class="inline-block h-6 w-auto invert dark:invert-0"', false);
     $response->assertSeeInOrder(['My Tool Kit', 'end: &#039;top 45%&#039;', 'end: &#039;top 45%&#039;', 'id="about"'], false);
     $response->assertSee('marquee-track', false);

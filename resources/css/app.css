@@ -166,7 +166,7 @@ html.dark canvas#particles {
   background-color: var(--color-pale-night-black);
 }
 
-#hero-typing {
+#hero-typing .typing-text {
   animation: hero-gradient-shift 10s linear infinite;
 }
 
@@ -176,7 +176,7 @@ html.dark canvas#particles {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #hero-typing {
+  #hero-typing .typing-text {
     animation: none;
   }
 }
@@ -302,6 +302,22 @@ html.dark .avatar-container {
     opacity: 1;
 }
 
+/* WebKit ignores clip-path on a plain inline box, which left the whole
+   line showing in Safari while the caret walked across it. */
+.typing-text {
+  display: inline-block;
+}
+
+/* While typing, the full line is in the DOM and typeText() clips the
+   .typing-text span to the typed characters. The caret follows on a
+   transform from the --line-start, --char-width and --typed it measures.
+   +0.22em matches where right: -0.3em puts it once the line is complete. */
+.typing-animation.is-typing::after {
+  right: auto;
+  left: 0;
+  transform: translateX(calc(var(--line-start, 0px) + var(--typed, 0) * var(--char-width, 1ch) + 0.22em));
+}
+
 @keyframes pulse {
   0%, 100% { opacity: 0; }
   50% { opacity: 1; }
@@ -378,6 +394,6 @@ html[data-motion="lite"] .glass-pane {
   backdrop-filter: none;
 }
 
-html[data-motion="lite"] #hero-typing {
+html[data-motion="lite"] #hero-typing .typing-text {
   animation-play-state: paused;
 }
