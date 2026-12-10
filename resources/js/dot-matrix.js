@@ -38,14 +38,22 @@ export function initDotMatrix() {
 
     function triggerWave() {
         if (isVisible && width > 0 && height > 0) {
+            const x = Math.random() * width;
+            const y = Math.random() * height;
+            const speed = 380;
+            const thickness = 180;
+            // Run until the ring's trailing edge clears the farthest corner,
+            // so a wave that starts near an edge still crosses the whole grid.
+            const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + thickness;
+
             waves.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
+                x,
+                y,
                 color: colors[Math.floor(Math.random() * colors.length)],
                 startTime: performance.now(),
-                duration: 2500,
-                speed: 380,
-                thickness: 180
+                duration: (reach / speed) * 1000,
+                speed,
+                thickness
             });
             startAnimationLoop();
         }
