@@ -181,12 +181,12 @@ html.dark canvas#particles {
   }
 }
 
-/* WebKit repaints this gradient text every frame. Changing the text's clip
-   on each typed character on top of that stalled the whole page for ~150ms
-   about once a second (measured with ?debug=trace on an iPhone). The
-   gradient holds while a line types and flows again between lines. */
-html[data-engine="webkit"] #hero-typing.is-typing .typing-text {
-  animation-play-state: paused;
+/* WebKit repaints this gradient text every frame while it drifts, and on an
+   iPhone that stalled the whole page for ~150ms about once a second whenever
+   anything else on the page changed (measured with ?debug=trace). Pausing it
+   only while a line typed was not enough. The colours stay, still. */
+html[data-engine="webkit"] #hero-typing .typing-text {
+  animation: none;
 }
 
 /* Own layer so the .dev color cycle does not re-blur the sticky header. */
