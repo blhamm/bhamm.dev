@@ -397,3 +397,17 @@ html[data-motion="lite"] .glass-pane {
 html[data-motion="lite"] #hero-typing .typing-text {
   animation-play-state: paused;
 }
+
+/* Temporary on-device bisect flags, see debugFlags in app.js. */
+html[data-debug~="nocaret"] .typing-animation::after {
+  animation: none;
+}
+
+html[data-debug~="nogradient"] #hero-typing .typing-text {
+  animation: none;
+}
+
+html[data-debug~="noblur"] .terminal-window {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

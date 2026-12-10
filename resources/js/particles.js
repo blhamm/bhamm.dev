@@ -95,6 +95,11 @@ export function heroInView() {
 	return isHeroVisible;
 }
 
+/** Live particle count, for the ?debug=trace overlay. */
+export function particleTotal() {
+	return particleCount;
+}
+
 //Listeners
 window.addEventListener('resize', resizeCanvas);
 

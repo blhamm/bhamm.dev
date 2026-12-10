@@ -14,8 +14,9 @@ window.Draggable = Draggable;
 window.MotionPathPlugin = MotionPathPlugin;
 window.Lenis = Lenis;
 
-import { isSafari, onMotionTier, sampleFrame } from '@/performance.js';
-import { emitParticles, particleUp, emitFromElement, heroInView } from '@/particles.js';
+import { isSafari, motionTier, onMotionTier, sampleFrame } from '@/performance.js';
+import { emitParticles, particleUp, emitFromElement, heroInView, particleTotal } from '@/particles.js';
+import { isTracing, startFrameTrace, traceFrame, traceMark } from '@/frame-trace.js';
 import { initExpertiseAnimations } from '@/expertise-animations.js';
 import { initDotMatrix } from '@/dot-matrix.js';
 import '@/guestbook-map.js';
@@ -54,6 +55,21 @@ window.initExpertiseAnimations = initExpertiseAnimations;
 const trace = false;
 let particlesOn = true;
 
+// Temporary on-device bisect for the hero stalls: ?debug=noparticles,nocaret
+// Flags: noparticles, notyping, nocaret, nogradient, noblur. CSS reads the
+// same list from html[data-debug].
+const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') || '').split(',').filter(Boolean));
+document.documentElement.dataset.debug = [...debugFlags].join(' ');
+
+if (debugFlags.has('trace')) {
+  startFrameTrace(() => ({
+    particles: particleTotal(),
+    tier: motionTier(),
+    lenis: Boolean(lenis),
+    debug: [...debugFlags].join(','),
+  }));
+}
+
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Draggable, MotionPathPlugin);
 
 // Disable lag smoothing in GSAP to prevent lag/stutter in scroll animations with Lenis
@@ -79,6 +95,8 @@ lenis?.on('scroll', () => {
 });
 
 gsap.ticker.add((time, deltaTime) => {
+  const loopStart = isTracing() ? performance.now() : 0;
+  let particleMs = 0;
   sampleFrame(time * 1000, deltaTime);
 
   if (nativeScrollDirty) {
@@ -88,8 +106,14 @@ gsap.ticker.add((time, deltaTime) => {
 
   lenis?.raf(time * 1000);
 
-  if (particlesOn) {
+  if (particlesOn && !debugFlags.has('noparticles')) {
+    const particleStart = loopStart ? performance.now() : 0;
     particleUp(deltaTime, trace);
+    particleMs = loopStart ? performance.now() - particleStart : 0;
+  }
+
+  if (loopStart) {
+    traceFrame(performance.now() - loopStart, particleMs);
   }
 });
 
@@ -207,16 +231,23 @@ function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = nul
   // child's clip-path when an inherited custom property changes, so a
   // var() driven clip fell behind the caret there.
   const reveal = (count) => {
+    const start = performance.now();
     el.style.setProperty('--typed', String(count));
     line.style.clipPath = `inset(-0.5em ${lineWidth - count * charWidth}px -0.5em -0.5em)`;
+    traceMark(`type ${count}/${text.length}`, performance.now() - start);
   };
   reveal(0);
 
   const tl = gsap.timeline({ delay: initialDelay });
   el._typingTimeline = tl;
 
-  for (let i = 1; i <= text.length; i++) {
-    tl.call(() => reveal(i), null, (i - 1) * 0.08);
+  if (debugFlags.has('notyping')) {
+    reveal(text.length);
+    tl.call(() => {}, null, Math.max(text.length - 1, 0) * 0.08);
+  } else {
+    for (let i = 1; i <= text.length; i++) {
+      tl.call(() => reveal(i), null, (i - 1) * 0.08);
+    }
   }
 
   // Drop the clip once typed, so a glyph wider than its cell is never cut off.
