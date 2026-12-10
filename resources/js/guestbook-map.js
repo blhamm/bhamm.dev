@@ -143,27 +143,9 @@ window.guestbookMap = function (points) {
                     );
                 }
 
-                // Handle resize and dynamic canvas clipping
-                const applyClipping = () => {
-                    el.querySelectorAll('canvas, .mk-map-view, .mk-container, div').forEach(node => {
-                        node.style.borderRadius = '1.5rem';
-                        node.style.overflow = 'hidden';
-                        node.style.clipPath = 'inset(0 round 1.5rem)';
-                        node.style.webkitClipPath = 'inset(0 round 1.5rem)';
-                    });
-                };
-
-                applyClipping();
-
-                const mutationObserver = new MutationObserver(() => {
-                    applyClipping();
-                });
-                mutationObserver.observe(el, { childList: true, subtree: true });
-
-                this.observer = new ResizeObserver(() => {
-                    applyClipping();
-                });
-                this.observer.observe(el);
+                // Rounded corners come from the container CSS clip-path. Clipping
+                // every MapKit div on each DOM mutation gave iOS dozens of
+                // masked layers to composite while scrolling past the map.
 
             } catch (error) {
                 console.error('Failed to initialize Apple MapKit:', error);

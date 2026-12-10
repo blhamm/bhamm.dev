@@ -294,7 +294,7 @@
 					</x-gsap-wrapper>
 				</section>
 
-				<x-gsap-wrapper animation="scale-up" :scrub="true">
+				<x-gsap-wrapper animation="scale-up" :scrub="true" end="top 45%">
 					<section
 						id="about"
 						class="relative overflow-hidden bg-zinc-100 dark:bg-pale-night-darker/20 ring-pale-night-black/10 rounded-4xl border border-zinc-200 ring-1 ring-inset dark:border-white/10 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)]"

@@ -359,3 +359,25 @@ html.dark ::backdrop {
     background-color: rgba(0, 0, 0, 0.8);
 }
 
+
+.marquee[data-running] > .marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Lite motion tier, set by resources/js/performance.js when the device cannot
+   hold its frame rate (Low Power Mode, slow hardware). Same design, less work
+   per frame: no blur over the repeated cards, and the hero gradient holds
+   still instead of repainting the clipped text every frame. */
+html[data-motion="lite"] .glass-pane {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-motion="lite"] #hero-typing {
+  animation-play-state: paused;
+}

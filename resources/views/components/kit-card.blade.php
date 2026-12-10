@@ -12,7 +12,7 @@
 
 <{{ $tag }}
     @if ($href) href="{{ $href }}" target="_blank" rel="noopener" @endif
-    {{ $attributes->class(['glass-pane flex min-h-52 flex-col gap-8 rounded-3xl p-6 transition-all hover:ring-2 sm:p-8 md:col-span-4', $ring]) }}
+    {{ $attributes->class(['glass-pane max-md:backdrop-blur-none flex min-h-52 flex-col gap-8 rounded-3xl p-6 transition-all hover:ring-2 sm:p-8 md:col-span-4', $ring]) }}
 >
     <div class="flex h-10 items-center gap-3" aria-hidden="true">
         {{ $mark }}

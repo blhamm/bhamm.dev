@@ -14,21 +14,41 @@ window.Draggable = Draggable;
 window.MotionPathPlugin = MotionPathPlugin;
 window.Lenis = Lenis;
 
+import { isSafari, onMotionTier, sampleFrame } from '@/performance.js';
 import { emitParticles, particleUp, emitFromElement, heroInView } from '@/particles.js';
 import { initExpertiseAnimations } from '@/expertise-animations.js';
 import { initDotMatrix } from '@/dot-matrix.js';
 import '@/guestbook-map.js';
 
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const lenis = new Lenis({
-    // Lenis 1.3 damps with delta time (lerp * 60 as the decay), so this 0.1
-    // already matches a 60Hz feel at 120Hz. Do not also scale it per frame.
-    lerp: 0.1,
-    smoothWheel: !reduceMotionQuery.matches,
-    syncTouch: false,
-    autoRaf: false,
-});
+
+// Lenis only earns its keep on wheel and trackpad scrolling. With syncTouch
+// off it passed touch scrolls straight through, so phones get native scroll
+// with no Lenis in the loop, and its scrollTo cannot fight a content swap.
+// Desktop Safari stutters under Lenis where Chrome and Firefox stay smooth,
+// so it gets native scrolling too. Every window.lenis caller already falls
+// back when it is missing.
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const lenis = hasFinePointer && !isSafari && !reduceMotionQuery.matches
+    ? new Lenis({
+        // Lenis 1.3 damps with delta time (lerp * 60 as the decay), so this
+        // already matches a 60Hz feel at 120Hz. Do not also scale it per frame.
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: false,
+    })
+    : null;
 window.lenis = lenis;
+
+// Smooth wheel scrolling runs on the main thread, so it stutters with every
+// missed frame. Native wheel scrolling runs on the compositor and stays smooth
+// on a device that cannot hold the frame rate. Lite hands it back.
+onMotionTier((tier) => {
+  if (lenis) {
+    lenis.options.smoothWheel = tier === 'full';
+  }
+});
 window.initExpertiseAnimations = initExpertiseAnimations;
 
 const trace = false;
@@ -45,12 +65,12 @@ gsap.ticker.lagSmoothing(0);
 // Real rotations and desktop resizes still refresh.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-// Native touch scroll (syncTouch: false) emits once per scroll event, which
-// on ProMotion can be several times a frame and out of phase with paint.
-// Coalesce those to the ticker, before the particle work, so the pin and the
-// mask update once per frame. Wheel scrolling is already inside lenis.raf.
+// Native scrolls Lenis does not drive (scrollbar drags, keys, and every wheel
+// in lite) emit once per scroll event, which on ProMotion can be several
+// times a frame and out of phase with paint. Coalesce those to the ticker,
+// before the particle work, so the pin and the mask update once per frame.
 let nativeScrollDirty = false;
-lenis.on('scroll', () => {
+lenis?.on('scroll', () => {
   if (lenis.isScrolling === 'native') {
     nativeScrollDirty = true;
     return;
@@ -59,12 +79,14 @@ lenis.on('scroll', () => {
 });
 
 gsap.ticker.add((time, deltaTime) => {
+  sampleFrame(time * 1000, deltaTime);
+
   if (nativeScrollDirty) {
     nativeScrollDirty = false;
     ScrollTrigger.update();
   }
 
-  lenis.raf(time * 1000);
+  lenis?.raf(time * 1000);
 
   if (particlesOn) {
     particleUp(deltaTime, trace);

@@ -208,7 +208,7 @@
         },
         scrollToTop() {
             if (this.$root.getBoundingClientRect().top >= 64) return;
-            window.lenis ? window.lenis.scrollTo(this.$root, { offset: -80 }) : this.$root.scrollIntoView({ behavior: 'smooth' });
+            window.lenis ? window.lenis.scrollTo(this.$root, { offset: -80, immediate: true }) : window.scrollTo({ top: this.$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
         },
     }"
     class="relative z-10 mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:px-8"

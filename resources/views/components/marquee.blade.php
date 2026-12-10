@@ -1,50 +1,37 @@
 @props(['speed' => 40])
 
+{{-- A CSS animation runs on the compositor, so the strip keeps moving through
+     main-thread work and costs nothing while it is off screen. It waits for
+     the logos so the loop does not start before the track has its width. --}}
 <div
     x-data="{
     init() {
         const content = this.$refs.content;
-        
-        const startMarquee = () => {
-            if (this.marqueeStarted) return;
-            this.marqueeStarted = true;
-
+        const start = () => {
+            if (this.$el.dataset.running) return;
             const clone = content.cloneNode(true);
+            clone.removeAttribute('x-ref');
+            clone.setAttribute('aria-hidden', 'true');
             this.$el.appendChild(clone);
-            
-            gsap.to([content, clone], {
-                xPercent: -100,
-                duration: {{ $speed }},
-                ease: 'none',
-                repeat: -1
-            });
+            this.$el.dataset.running = 'true';
         };
+        const pending = [...content.querySelectorAll('img')].filter((img) => !img.complete);
 
-        this.marqueeStarted = false;
-
-        const imgs = content.querySelectorAll('img');
-        if (imgs.length === 0) {
-            startMarquee();
-        } else {
-            let loaded = 0;
-            const checkDone = () => {
-                loaded++;
-                if (loaded >= imgs.length) startMarquee();
-            };
-            imgs.forEach(img => {
-                if (img.complete) {
-                    checkDone();
-                } else {
-                    img.addEventListener('load', checkDone);
-                    img.addEventListener('error', checkDone);
-                }
-            });
-            // Final check in case they all completed before we added listeners
-            if (loaded >= imgs.length) startMarquee();
+        if (pending.length === 0) {
+            start();
+            return;
         }
+
+        let loaded = 0;
+        pending.forEach((img) => {
+            const done = () => ++loaded >= pending.length && start();
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+        });
     }
 }"
-    {{ $attributes->merge(['class' => 'relative overflow-hidden w-full  flex flex-row flex-nowrap']) }}
+    style="--marquee-duration: {{ $speed }}s"
+    {{ $attributes->merge(['class' => 'marquee relative overflow-hidden w-full flex flex-row flex-nowrap']) }}
 >
-    <div x-ref="content" class="flex shrink-0 flex-row flex-nowrap items-center gap-24 px-12">{{ $slot }}</div>
+    <div x-ref="content" class="marquee-track flex shrink-0 flex-row flex-nowrap items-center gap-24 px-12">{{ $slot }}</div>
 </div>

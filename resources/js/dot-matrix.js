@@ -1,3 +1,5 @@
+import { isLite } from '@/performance.js';
+
 export function initDotMatrix() {
     const canvas = document.getElementById('dot-matrix-canvas');
     if (!canvas) return;
@@ -37,7 +39,8 @@ export function initDotMatrix() {
     }
 
     function triggerWave() {
-        if (isVisible && width > 0 && height > 0) {
+        // Each wave redraws every dot for 2.5s. Lite keeps the static grid.
+        if (isVisible && width > 0 && height > 0 && !isLite()) {
             const x = Math.random() * width;
             const y = Math.random() * height;
             const speed = 380;

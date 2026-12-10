@@ -1,3 +1,5 @@
+import { onMotionTier } from '@/performance.js';
+
 const canvas = document.getElementById('particles');
 const ctx = canvas ? canvas.getContext('2d') : null;
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -5,8 +7,12 @@ const BASE_SPEED = 1 * DPR;
 const SPEED_MULTIPLIER = 60;
 const SPEED_VARIATION = 1.25 * DPR;
 const PARTICLE_MAX = 184; // Optimized for reduced CPU/battery usage
+// Lite keeps the same feel with fewer bodies. Collisions scale with density,
+// so this trims more than a third of the physics as well as the draws.
+const PARTICLE_MAX_LITE = 120;
 const PARTICLE_SPAWN_RATE = (1000 / 60);
-const burstMax = (PARTICLE_MAX * 2);
+let particleMax = PARTICLE_MAX;
+let burstMax = particleMax * 2;
 const CELL_SIZE = 80 * DPR;
 const particleBitmapCache = new Map();
 const BITMAP_WARMUP_BATCH_SIZE = 2;
@@ -54,6 +60,11 @@ let gridRows = 0;
 let grid = [];
 let particleSpawnAccumulator = 0;
 let particles = new Array(PARTICLE_MAX * 2);
+
+onMotionTier((tier) => {
+	particleMax = tier === 'lite' ? PARTICLE_MAX_LITE : PARTICLE_MAX;
+	burstMax = particleMax * 2;
+});
 let particleCount = 0;
 let needsClear = true;
 let mouse = { x: null, y: null };
@@ -126,13 +137,18 @@ if (canvas) {
 		mouse.y = null;
 	});
 
+	// These listen on the whole document, so skip the layout read once the
+	// hero is off screen. A forced layout per pointer event mid-scroll is
+	// exactly the jitter Safari shows.
 	document.addEventListener('mousemove', (e) => {
+		if (!isHeroVisible) return;
 		const rect = canvas.getBoundingClientRect();
 		mouse.x = (e.clientX - rect.left) * DPR;
 		mouse.y = (e.clientY - rect.top) * DPR;
 	});
 
 	document.addEventListener('touchstart', (e) => {
+		if (!isHeroVisible) return;
 		const touch = e.touches[0];
 		if (touch && canvas) {
 			const rect = canvas.getBoundingClientRect();
@@ -142,6 +158,7 @@ if (canvas) {
 	}, { passive: true });
 
 	document.addEventListener('touchmove', (e) => {
+		if (!isHeroVisible) return;
 		const touch = e.touches[0];
 		if (touch && canvas) {
 			const rect = canvas.getBoundingClientRect();
@@ -296,7 +313,7 @@ function generate(deltaTime) {
 	let added = 0;
 	while (
 		particleSpawnAccumulator >= PARTICLE_SPAWN_RATE &&
-		particleCount < PARTICLE_MAX &&
+		particleCount < particleMax &&
 		added < 3
 		) {
 		addParticle(createParticle());
@@ -419,7 +436,7 @@ export function emitParticles(x = null, y = null) {
 	if (particleCount < burstMax) {
 		const originX = x ?? (mouse.x !== null ? mouse.x : cw / 2);
 		const originY = y ?? (mouse.y !== null ? mouse.y : ch / 2);
-		const count = Math.floor(PARTICLE_MAX / 2);
+		const count = Math.floor(particleMax / 2);
 		const speed = 9 * DPR;
 		
 		for (let i = 0; i < count; i++) {
@@ -436,7 +453,7 @@ export function emitParticles(x = null, y = null) {
 }
 
 function addParticle(p, burstMax = 0) {
-	const maxParticles = burstMax || PARTICLE_MAX;
+	const maxParticles = burstMax || particleMax;
 	if (particleCount < maxParticles) {
 		particles[particleCount++] = p;
 	}
@@ -465,10 +482,12 @@ function createParticle(
 
 function drawParticle(p) {
 	if (!ctx || !p.bitmap) return;
+	// Whole device pixels skip resampling, the costliest part of drawImage
+	// in Safari. At DPR 2 that is half a CSS pixel, too small to see.
 	ctx.drawImage(
 		p.bitmap,
-		p.x - p.bitmap.width / 2,
-		p.y - p.bitmap.height / 2
+		(p.x - p.bitmap.width / 2) | 0,
+		(p.y - p.bitmap.height / 2) | 0
 	);
 }
 

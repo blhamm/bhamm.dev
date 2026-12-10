@@ -44,6 +44,16 @@ it('returns a welcome page', function () {
     $response->assertDontSee('svgOrigin:', false);
     $response->assertDontSee('rounded-[2.5rem]', false);
 
+    $response->assertSee('glass-pane max-md:backdrop-blur-none', false);
+    $response->assertSee("window.scrollTo({ top: this.\$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' })", false);
+    $response->assertSee('style="--marquee-duration: 40s"', false);
+    $response->assertSee('alt="Laravel Cloud" class="inline-block h-6 w-auto invert dark:invert-0"', false);
+    $response->assertSeeInOrder(['My Tool Kit', 'end: &#039;top 45%&#039;', 'end: &#039;top 45%&#039;', 'id="about"'], false);
+    $response->assertSee('marquee-track', false);
+    $response->assertDontSee('xPercent: -100', false);
+    $response->assertSee('offset: -80, immediate: true', false);
+    $response->assertDontSee('offset: -80 })', false);
+
     $response->assertSee('aria-label="Expertise areas"', false);
     $response->assertSee('7 areas');
     foreach (['laravel', 'api', 'database', 'observability', 'devops', 'engineering', 'frontend'] as $area) {
