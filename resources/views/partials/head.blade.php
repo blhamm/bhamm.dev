@@ -10,7 +10,6 @@
     }
 </script>
 
-@fluxStyles
 @stack('styles')
 
 <title>{{ $title ?? config('app.name') }}</title>

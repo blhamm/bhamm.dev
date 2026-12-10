@@ -105,6 +105,7 @@ it('returns a welcome page', function () {
     $response->assertSee('md:my-auto', false);
     $response->assertDontSee('packages I\'ve open-sourced');
     $response->assertSee('Go, Kubernetes and Rust');
+    $response->assertDontSee('@fluxStyles', false);
     $response->assertSee('data-expertise-art', false);
     $response->assertSee('order-first mx-auto size-32', false);
     $response->assertSee('data-expertise-connector', false);
