@@ -11,7 +11,24 @@ window.guestbookMap = function (points) {
         points: points,
         isActivated: false,
 
-        async init() {
+        /**
+         * MapKit builds a WebGL map and keeps its own work running, so the
+         * map waits until the guestbook is about a screen away. Building it
+         * on page load stalled the hero on iPhone while the user was nowhere
+         * near the map.
+         */
+        init() {
+            this.visibilityObserver = new IntersectionObserver((entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+
+                this.visibilityObserver.disconnect();
+                this.visibilityObserver = null;
+                this.mountMap();
+            }, { rootMargin: '100% 0px' });
+            this.visibilityObserver.observe(this.$el);
+        },
+
+        async mountMap() {
             const el = this.$refs.map;
             const meta = document.querySelector('meta[name="apple-mapkit-token"]');
             const token = meta ? meta.content : null;
@@ -212,6 +229,7 @@ window.guestbookMap = function (points) {
         },
 
         destroy() {
+            if (this.visibilityObserver) this.visibilityObserver.disconnect();
             if (this.observer) this.observer.disconnect();
             if (this.map) {
                 this.map.destroy();
