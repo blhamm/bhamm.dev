@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Frame test</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #292d3e; color: #c3e88d; font: 12px/1.4 ui-monospace, monospace; }
+  #box { position: fixed; top: 50%; left: 0; width: 40px; height: 40px; background: #82aaff; border-radius: 8px; }
+  pre { margin: 0; padding: 70px 12px 0; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<!-- Bare frame timer with no site code at all. If the ~140ms stalls every
+     ~1.13s show up here too, they come from Safari or the device, not the
+     page. Temporary, for the hero stall investigation. -->
+<div id="box"></div>
+<pre id="out">measuring…</pre>
+<script>
+  const box = document.getElementById('box');
+  const out = document.getElementById('out');
+  const longFrames = [];
+  let previous = 0;
+  let windowStart = 0;
+  let frames = 0;
+  let maxGap = 0;
+
+  function frame(now) {
+    if (previous) {
+      const gap = now - previous;
+      frames++;
+      maxGap = Math.max(maxGap, gap);
+      if (gap >= 50) {
+        longFrames.unshift(`${(now / 1000).toFixed(2)}s ${Math.round(gap)}ms`);
+        longFrames.length = Math.min(longFrames.length, 12);
+      }
+    } else {
+      windowStart = now;
+    }
+    previous = now;
+
+    const width = window.innerWidth - 40;
+    const x = (now / 4) % (width * 2);
+    box.style.transform = `translateX(${x > width ? width * 2 - x : x}px)`;
+
+    if (now - windowStart >= 1000) {
+      out.textContent = `fps ${frames}  max gap ${maxGap.toFixed(1)}ms\nlong frames (>= 50ms), newest first:\n${longFrames.join('\n') || 'none'}`;
+      frames = 0;
+      maxGap = 0;
+      windowStart = now;
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
