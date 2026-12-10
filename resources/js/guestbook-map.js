@@ -1,4 +1,5 @@
 import { load } from '@apple/mapkit-loader';
+import { isSafari } from '@/performance.js';
 
 window.guestbookMap = function (points) {
     return {
@@ -130,14 +131,20 @@ window.guestbookMap = function (points) {
                     }
                 });
 
-                // An active map owns the wheel. Lenis used to swallow page
-                // scroll over it via lenis.stop(), but Safari runs without
-                // Lenis now, so the page scrolled and the map never zoomed.
+                // An active map owns the wheel, so the page never scrolls
+                // under it. MapKit zooms on the wheel in Chrome, but pans on
+                // it in Safari, so Safari zooms here instead, toward the
+                // cursor. Pinch (ctrlKey wheel) still goes to MapKit.
                 el.addEventListener('wheel', (event) => {
-                    if (this.isActivated) {
-                        event.preventDefault();
+                    if (!this.isActivated) return;
+
+                    event.preventDefault();
+
+                    if (isSafari && !event.ctrlKey) {
+                        event.stopPropagation();
+                        this.zoomToward(event);
                     }
-                }, { passive: false });
+                }, { passive: false, capture: true });
 
                 // Mobile: Ensure Lenis is stopped when interacting with activated map
                 el.addEventListener('touchstart', () => {
@@ -235,6 +242,34 @@ window.guestbookMap = function (points) {
             });
             
             this.map.addAnnotations(visible);
+        },
+
+        /**
+         * Zooms the map by the wheel delta, keeping the coordinate under the
+         * cursor in place. Line-mode deltas are scaled to pixels.
+         */
+        zoomToward(event) {
+            const mapkit = window.mapkit;
+            if (!this.map || !mapkit) return;
+
+            const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+            const factor = Math.exp(Math.max(-100, Math.min(100, delta)) * 0.005);
+            const range = this.map.cameraZoomRange;
+            const minDistance = range?.minCameraDistance || 500;
+            const maxDistance = Number.isFinite(range?.maxCameraDistance) ? range.maxCameraDistance : 40000000;
+            const distance = Math.min(maxDistance, Math.max(minDistance, this.map.cameraDistance * factor));
+            const applied = distance / this.map.cameraDistance;
+
+            if (applied === 1) return;
+
+            const anchor = this.map.convertPointOnPageToCoordinate(new DOMPoint(event.pageX, event.pageY));
+            const center = this.map.center;
+
+            this.map.cameraDistance = distance;
+            this.map.center = new mapkit.Coordinate(
+                anchor.latitude + (center.latitude - anchor.latitude) * applied,
+                anchor.longitude + (center.longitude - anchor.longitude) * applied,
+            );
         },
 
         destroy() {
