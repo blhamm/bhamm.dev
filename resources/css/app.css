@@ -405,14 +405,3 @@ html[data-motion="lite"] .glass-pane {
 html[data-motion="lite"] #hero-typing .typing-text {
   animation-play-state: paused;
 }
-
-/* ?debug=trace bisect switches, see debugFlags in app.js. */
-html[data-debug~="nospin"] .slow-spin {
-  animation: none !important;
-}
-
-html[data-debug~="nocss"] *,
-html[data-debug~="nocss"] *::before,
-html[data-debug~="nocss"] *::after {
-  animation: none !important;
-}

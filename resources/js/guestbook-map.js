@@ -130,6 +130,15 @@ window.guestbookMap = function (points) {
                     }
                 });
 
+                // An active map owns the wheel. Lenis used to swallow page
+                // scroll over it via lenis.stop(), but Safari runs without
+                // Lenis now, so the page scrolled and the map never zoomed.
+                el.addEventListener('wheel', (event) => {
+                    if (this.isActivated) {
+                        event.preventDefault();
+                    }
+                }, { passive: false });
+
                 // Mobile: Ensure Lenis is stopped when interacting with activated map
                 el.addEventListener('touchstart', () => {
                     if (this.isActivated) {
