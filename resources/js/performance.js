@@ -21,6 +21,10 @@
  */
 export const isSafari = /^((?!chrome|chromium|crios|fxios|edg|opr|android).)*safari/i.test(navigator.userAgent);
 
+if (isSafari) {
+    document.documentElement.dataset.engine = 'webkit';
+}
+
 const listeners = new Set();
 const GRACE_MS = 2000;
 const WINDOW_MS = 1000;

@@ -55,18 +55,12 @@ window.initExpertiseAnimations = initExpertiseAnimations;
 const trace = false;
 let particlesOn = true;
 
-// Temporary on-device bisect for the hero stalls: ?debug=noparticles,nocaret
-// Flags: noparticles, notyping, nocaret, nogradient, noblur. CSS reads the
-// same list from html[data-debug].
-const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') || '').split(',').filter(Boolean));
-document.documentElement.dataset.debug = [...debugFlags].join(' ');
-
-if (debugFlags.has('trace')) {
+// On-device frame overlay, see frame-trace.js: ?debug=trace
+if (new URLSearchParams(window.location.search).get('debug') === 'trace') {
   startFrameTrace(() => ({
     particles: particleTotal(),
     tier: motionTier(),
     lenis: Boolean(lenis),
-    debug: [...debugFlags].join(','),
   }));
 }
 
@@ -106,7 +100,7 @@ gsap.ticker.add((time, deltaTime) => {
 
   lenis?.raf(time * 1000);
 
-  if (particlesOn && !debugFlags.has('noparticles')) {
+  if (particlesOn) {
     const particleStart = loopStart ? performance.now() : 0;
     particleUp(deltaTime, trace);
     particleMs = loopStart ? performance.now() - particleStart : 0;
@@ -241,13 +235,8 @@ function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = nul
   const tl = gsap.timeline({ delay: initialDelay });
   el._typingTimeline = tl;
 
-  if (debugFlags.has('notyping')) {
-    reveal(text.length);
-    tl.call(() => {}, null, Math.max(text.length - 1, 0) * 0.08);
-  } else {
-    for (let i = 1; i <= text.length; i++) {
-      tl.call(() => reveal(i), null, (i - 1) * 0.08);
-    }
+  for (let i = 1; i <= text.length; i++) {
+    tl.call(() => reveal(i), null, (i - 1) * 0.08);
   }
 
   // Drop the clip once typed, so a glyph wider than its cell is never cut off.
