@@ -94,6 +94,8 @@ it('returns a welcome page', function () {
     $response->assertSee('Also in the toolbox');
     $response->assertSee('Say Hi, Stranger');
     $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'Zed', 'My daily editor by the new year', 'JetBrains', 'AI Companions', 'Cursor', 'Claude', 'Paraframe', 'Junie', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
+    $response->assertSee('md:[mask-image:linear-gradient(to_left,#000_58%,transparent)]', false);
+    $response->assertDontSee('md:w-3/5 dark:from-pale-night-purple/40', false);
     $response->assertDontSee('PhpStorm.svg', false);
     $response->assertDontSee('GPU-accelerated terminal experience');
     $response->assertDontSee('peak velocity');

@@ -241,8 +241,9 @@
 						{{-- Featured --}}
 						<a href="https://www.apple.com/macbook-pro/" target="_blank" rel="noopener"
 						   class="group relative flex min-h-[26rem] flex-col justify-end md:justify-center overflow-hidden bg-pale-night-white dark:bg-pale-night-black p-6 ring-pale-night-teal ring-inset transition-all hover:ring-2 sm:p-8 md:col-span-8 md:row-span-2 md:min-h-0 dark:ring-pale-night-purple">
-							<div class="absolute inset-x-0 top-0 h-3/5 bg-linear-to-b from-pale-night-teal/50 md:inset-y-0 md:bg-linear-to-l md:left-auto md:h-full md:w-3/5 dark:from-pale-night-purple/40" aria-hidden="true">
-								<img src="/images/kit/MacBook-Pro.webp" alt="" class="h-full w-full object-contain p-6 transition-transform duration-700 group-hover:scale-110 md:p-8"/>
+							<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+								<div class="absolute inset-0 bg-linear-to-b from-pale-night-teal/40 to-transparent to-70% md:bg-linear-to-l md:from-pale-night-teal/30 dark:from-pale-night-purple/30"></div>
+								<img src="/images/kit/MacBook-Pro.webp" alt="" class="absolute inset-x-0 top-0 h-3/5 w-full object-contain object-top p-6 [-webkit-mask-image:linear-gradient(to_bottom,#000_48%,transparent)] [mask-image:linear-gradient(to_bottom,#000_48%,transparent)] transition-transform duration-700 group-hover:scale-110 md:inset-y-0 md:left-auto md:h-full md:w-[68%] md:object-right md:p-8 md:[-webkit-mask-image:linear-gradient(to_left,#000_58%,transparent)] md:[mask-image:linear-gradient(to_left,#000_58%,transparent)]"/>
 							</div>
 							<div class="relative z-10 md:max-w-[38%]">
 								<p class="text-purple-600 dark:text-pale-night-purple mb-3 text-[13px] font-bold tracking-[0.2em] uppercase">Daily Driver</p>
