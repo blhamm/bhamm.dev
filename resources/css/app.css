@@ -152,6 +152,22 @@ html.lenis body {
   --color-blh-purple: #ba62fc;
   --color-blh-red: #f2416b;
 
+  /* Light-mode text accents. Same hues as the Pale Night chips, darkened
+     until they clear 4.5:1 on #fefefe and on the 2.5% ink wash (#f9f9f9).
+     The Pale Night chips themselves stay as-is for dark mode. */
+  --color-ink-blue: #145fff;
+  --color-ink-green: #4f7a1b;
+  --color-ink-yellow: #996300;
+  --color-ink-red: #db1722;
+  --color-ink-purple: #9c3fda;
+  --color-ink-teal: #0076a5;
+  --color-ink-orange: #d23004;
+  --color-ink-amber: #a75b05;
+  --color-ink-rose: #db0f3f;
+  /* #FA4616 is 3.86:1 on pale-night-black. This is the same orange, lifted
+     just enough for 4.5:1 on that background. */
+  --color-orange-on-dark: #fb6840;
+
   --font-sans: "Instrument Sans", "Sans Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-brand: "BrandDisplay", "Brand Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -220,17 +236,33 @@ html.dark canvas#particles {
 }
 
 .header-dev {
+  color: var(--color-ink-blue);
   animation: header-dev-cycle 12s linear infinite;
 }
 
+html.dark .header-dev {
+  color: var(--color-pale-night-blue);
+  animation-name: header-dev-cycle-dark;
+}
+
 @keyframes header-dev-cycle {
-  0% { color: #82aaff; }
-  16% { color: #c3e88d; }
-  33% { color: #ffcb6b; }
-  50% { color: #f07178; }
-  66% { color: #c792ea; }
-  83% { color: #89ddff; }
-  100% { color: #82aaff; }
+  0% { color: var(--color-ink-blue); }
+  16% { color: var(--color-ink-green); }
+  33% { color: var(--color-ink-yellow); }
+  50% { color: var(--color-ink-red); }
+  66% { color: var(--color-ink-purple); }
+  83% { color: var(--color-ink-teal); }
+  100% { color: var(--color-ink-blue); }
+}
+
+@keyframes header-dev-cycle-dark {
+  0% { color: var(--color-pale-night-blue); }
+  16% { color: var(--color-pale-night-green); }
+  33% { color: var(--color-pale-night-yellow); }
+  50% { color: var(--color-pale-night-red); }
+  66% { color: var(--color-pale-night-purple); }
+  83% { color: var(--color-pale-night-teal); }
+  100% { color: var(--color-pale-night-blue); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -450,4 +482,43 @@ html[data-motion="lite"] .glass-pane {
 
 html[data-motion="lite"] #hero-typing .typing-text {
   animation-play-state: paused;
+}
+
+/* Secondary ink below 70% misses WCAG AA on #fefefe. 65% is 4.48:1 there and
+   4.29:1 on the selected-row wash (#f3f4f4); 70% is 5.20:1 and 4.98:1.
+   Dark mode already clears 4.5:1 from 50% up (40% is 3.50:1, 45% is 4.02:1),
+   so only those two steps move, and only as far as the next passing step. */
+html:not(.dark) :is(
+  .text-pale-night-black\/40,
+  .text-pale-night-black\/45,
+  .text-pale-night-black\/50,
+  .text-pale-night-black\/60
+) {
+  color: #292d3eb3;
+  color: color-mix(in oklab, var(--color-pale-night-black) 70%, transparent);
+}
+
+html.dark .dark\:text-pale-night-white\/40 {
+  color: #fefefe80;
+  color: color-mix(in oklab, var(--color-pale-night-white) 50%, transparent);
+}
+
+html.dark .dark\:text-pale-night-white\/45 {
+  color: #fefefe8c;
+  color: color-mix(in oklab, var(--color-pale-night-white) 55%, transparent);
+}
+
+/* Pale Night blue is a dark-theme chip. On the light page it sits around 2.3:1. */
+html:not(.dark) :is(
+  .text-pale-night-blue,
+  .hover\:text-pale-night-blue:hover
+) {
+  color: var(--color-ink-blue);
+}
+
+/* Visible keyboard focus. Unlayered so it wins over utility outline resets.
+   currentColor tracks text that already clears 4.5:1, so the outline clears 3:1. */
+:focus-visible:not(dialog, [role="dialog"]) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }

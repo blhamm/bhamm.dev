@@ -14,7 +14,9 @@
     @if ($href) href="{{ $href }}" target="_blank" rel="noopener" @endif
     {{ $attributes->class(['bg-pale-night-white dark:bg-pale-night-black flex min-h-52 flex-col gap-8 p-6 ring-inset transition-all hover:ring-2 sm:p-8 md:col-span-4', $ring]) }}
 >
-    <div class="flex h-10 items-center gap-3" aria-hidden="true">
+    {{-- Decorative when the whole card is the link. Bear & Obsidian have no card
+         href, so their marks are the actual links and must stay focusable. --}}
+    <div class="flex h-10 items-center gap-3" @if ($href) aria-hidden="true" @endif>
         {{ $mark }}
     </div>
     <div>

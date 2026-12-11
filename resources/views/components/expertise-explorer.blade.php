@@ -19,7 +19,7 @@
                 ['title' => 'Upgrades & Packages', 'body' => 'Apps carried from Laravel 5 to the latest release without downtime, plus a couple of packages being battle-tested in real apps ahead of release.'],
             ],
             'tags' => ['Livewire', 'Volt', 'Flux', 'Reverb', 'Tenancy'],
-            'accentClass' => 'text-blh-orange',
+            'accentClass' => 'text-ink-orange dark:text-orange-on-dark',
             'accentColor' => 'var(--color-blh-orange)',
         ],
         [
@@ -53,7 +53,7 @@
                 ['title' => 'Query Profiling', 'body' => 'Indexes that balance reads and writes, and slow queries caught before they become production fires.'],
             ],
             'tags' => ['PostgreSQL', 'MySQL', 'Redis', 'SQLite', 'Data Modeling', 'Optimization'],
-            'accentClass' => 'text-amber-600 dark:text-pale-night-yellow',
+            'accentClass' => 'text-ink-amber dark:text-pale-night-yellow',
             'accentColor' => 'var(--color-pale-night-yellow)',
         ],
         [
@@ -70,7 +70,7 @@
                 ['title' => 'Deploy-Aware Dashboards', 'body' => 'Releases marked on every graph, so a regression is traced to the deploy that caused it within minutes.'],
             ],
             'tags' => ['Grafana', 'OTLP', 'Prometheus', 'Logging', 'Tracing'],
-            'accentClass' => 'text-blh-red dark:text-pale-night-red',
+            'accentClass' => 'text-ink-rose dark:text-pale-night-red',
             'accentColor' => 'var(--color-pale-night-red)',
         ],
         [
@@ -87,7 +87,7 @@
                 ['title' => 'Cloud Environments', 'body' => 'Containerized services on AWS that behave the same everywhere they run.'],
             ],
             'tags' => ['Docker', 'AWS', 'GitHub Actions', 'Ansible', 'Terraform', 'CI/CD'],
-            'accentClass' => 'text-[#5a8a1f] dark:text-pale-night-green',
+            'accentClass' => 'text-ink-green dark:text-pale-night-green',
             'accentColor' => 'var(--color-pale-night-green)',
         ],
         [
@@ -243,10 +243,10 @@
             <div class="h-3 w-3 rounded-full bg-[#27c93f]"></div>
             <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-auto text-[13px] lg:hidden">{{ count($areas) }} areas</span>
             <div class="ml-auto hidden items-center gap-1 lg:flex" aria-hidden="true" data-keyboard-hint>
-                <button type="button" tabindex="-1" x-on:click="focusArea(-1)" :class="pressed === -1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
+                <button type="button" tabindex="-1" aria-label="Previous area" x-on:click="focusArea(-1)" :class="pressed === -1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
                     <flux:icon.arrow-up variant="micro" class="size-3"/>
                 </button>
-                <button type="button" tabindex="-1" x-on:click="focusArea(1)" :class="pressed === 1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
+                <button type="button" tabindex="-1" aria-label="Next area" x-on:click="focusArea(1)" :class="pressed === 1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
                     <flux:icon.arrow-down variant="micro" class="size-3"/>
                 </button>
                 <span class="text-pale-night-black/60 dark:text-pale-night-white/60 ml-1 text-[13px]">to browse</span>
@@ -255,7 +255,7 @@
 
         <div class="flex flex-1 flex-col gap-1 pt-4 pb-3">
             <p class="text-pale-night-black/85 dark:text-pale-night-white/85 mx-6 mb-2.5 text-sm">
-                <span class="text-[#5a8a1f] dark:text-pale-night-green">~/expertise</span>
+                <span class="text-ink-green dark:text-pale-night-green">~/expertise</span>
                 <span class="text-pale-night-black/40 dark:text-pale-night-white/40">$</span>
                 ls areas/
             </p>
@@ -279,7 +279,7 @@
                         :aria-selected="selected === '{{ $area['key'] }}'"
                         :tabindex="selected === '{{ $area['key'] }}' ? 0 : -1"
                         x-on:click="showArea('{{ $area['key'] }}')"
-                        class="grid cursor-pointer grid-cols-[minmax(0,1fr)_1rem] items-start gap-x-3 px-6 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-pale-night-black/20 dark:focus-visible:ring-white/20 hover:bg-pale-night-black/5 dark:hover:bg-white/5"
+                        class="grid cursor-pointer grid-cols-[minmax(0,1fr)_1rem] items-start gap-x-3 px-6 py-2.5 text-left transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5"
                         :class="selected === '{{ $area['key'] }}' && 'bg-pale-night-black/5 dark:bg-white/6'"
                     >
                         <span class="flex min-w-0 flex-col gap-0.5">
@@ -304,7 +304,7 @@
         <div data-exploring class="flex items-start gap-3 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 lg:min-h-24 dark:border-frame dark:bg-black/10">
             <span class="bg-pale-night-green mt-1.5 size-2 shrink-0 rounded-full ring-4 ring-pale-night-green/15"></span>
             <div>
-                <p class="text-[#5a8a1f] dark:text-pale-night-green mb-1 text-[13px] tracking-[0.2em] uppercase opacity-80">Currently Exploring</p>
+                <p class="text-ink-green dark:text-pale-night-green mb-1 text-[13px] tracking-[0.2em] uppercase dark:opacity-80">Currently Exploring</p>
                 <p class="text-pale-night-black/70 dark:text-pale-night-white/70 text-sm">
                     Go, Kubernetes and Rust, plus <a href="https://pkg.go.dev/go.laravel.com" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center text-pale-night-black underline decoration-pale-night-black/30 underline-offset-2 transition-colors hover:decoration-current dark:text-pale-night-white dark:decoration-white/30">Laravel for Go</a>, the new official Go framework.
                 </p>
@@ -391,7 +391,7 @@
                         class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white flex cursor-pointer items-center gap-2 text-sm transition-colors"
                     >
                         <flux:icon.chevron-left variant="micro" class="size-4"/>
-                        <span><span class="text-[#5a8a1f] dark:text-pale-night-green">cd ..</span> back to all areas</span>
+                        <span><span class="text-ink-green dark:text-pale-night-green">cd ..</span> back to all areas</span>
                     </button>
                 </div>
             </div>

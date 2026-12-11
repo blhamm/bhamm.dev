@@ -210,6 +210,7 @@ new class extends Component {
         {{-- Deactivate Button --}}
         <button x-show="isActivated"
                 x-on:click.stop="isActivated = false"
+                aria-label="Close map"
                 class="absolute top-6 right-6 z-30 bg-pale-night-white/80 dark:bg-pale-night-black/80 backdrop-blur-md rounded-lg p-2 text-pale-night-black dark:text-white border border-pale-night-black/10 dark:border-white/10 shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
                 x-transition:enter="transition ease-out duration-300"
                 x-transition:enter-start="opacity-0"

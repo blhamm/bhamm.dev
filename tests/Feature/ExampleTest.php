@@ -157,7 +157,10 @@ it('returns a welcome page', function () {
     expect(substr_count($response->getContent(), 'text-xl font-bold md:text-3xl'))->toBe(3);
     $response->assertSee('justify-between gap-8 relative" id="guestbook-header"', false);
     $response->assertDontSee('border-zinc-200 min-[1360px]:block dark:border-white/10', false);
-    expect(file_get_contents(resource_path('css/app.css')))->toContain('--color-frame: #3E4251;');
+    expect(file_get_contents(resource_path('css/app.css')))->toContain('--color-frame: #3E4251;')
+        ->and(file_get_contents(resource_path('css/app.css')))->toContain('--color-ink-orange: #d23004;')
+        ->and(file_get_contents(resource_path('css/app.css')))->toContain('--color-orange-on-dark: #fb6840;')
+        ->and(file_get_contents(resource_path('css/app.css')))->toContain('color-mix(in oklab, var(--color-pale-night-black) 70%, transparent)');
     $response->assertDontSee('border-pale-night-black/5', false);
     $response->assertDontSee('dark:border-white/6"', false);
     $response->assertSee('<rect x="0" :y="connector.top" width="3" :height="connector.size" fill="currentColor"/>', false);
@@ -193,10 +196,10 @@ it('returns a welcome page', function () {
         $response->assertDontSee('data-modal="'.$area.'-modal"', false);
     }
     $response->assertDontSee('border-pale-night-purple', false);
-    $response->assertSee('text-blh-orange mb-3 text-[13px] font-bold tracking-[0.2em] uppercase', false);
+    $response->assertSee('text-ink-orange dark:text-orange-on-dark mb-3 text-[13px] font-bold tracking-[0.2em] uppercase', false);
     $response->assertSee('inline-flex h-11 items-center font-brand text-xl', false);
     $response->assertSee('flex size-11 items-center justify-center rounded-full', false);
-    $response->assertSee('inline-flex size-11 items-center justify-center text-zinc-400', false);
+    $response->assertSee('inline-flex size-11 items-center justify-center text-pale-night-black/70', false);
     $response->assertSee('inline-flex min-h-11 items-center text-pale-night-black', false);
     $response->assertSee('min-h-11 items-center gap-1.5 px-2 text-[13px]', false);
     $response->assertSee('viewBox="0 0 160 160"', false);
@@ -262,6 +265,11 @@ it('returns a welcome page', function () {
     $response->assertSee('absolute inset-0 -z-10 border-y border-zinc-200 backdrop-blur-md dark:border-frame', false);
     $response->assertSee('absolute inset-0 hidden border-x border-zinc-200 min-[1360px]:block', false);
     $response->assertDontSee('platforms for clients');
+    $response->assertSee('aria-label="Primary"', false);
+    $response->assertSee('aria-label="Mobile"', false);
+    $response->assertSee('x-bind:aria-pressed="darkMode"', false);
+    $response->assertSee('x-bind:aria-expanded="mobileMenuOpen"', false);
+    $response->assertSee('aria-label="Close map"', false);
     $response->assertSee('aria-label="Scroll to learn more"', false);
     $response->assertSee('<a href="#about" aria-label="Scroll to learn more"', false);
     $response->assertSee('srcset="/images/me2-1024.webp 1024w, /images/me2.webp 2030w"', false);
