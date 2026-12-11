@@ -136,10 +136,49 @@
         keys: @js(array_column($areas, 'key')),
         colors: @js(array_column($areas, 'accentColor', 'key')),
         connector: { left: 0, height: 0, top: 0, size: 0, visible: false },
+        hashSync: false,
+        areaFromHash() {
+            const match = (window.location.hash || '').match(/^#expertise\/([a-z0-9-]+)$/);
+            if (!match || !this.keys.includes(match[1])) return null;
+            return match[1];
+        },
+        applyAreaHash() {
+            const key = this.areaFromHash();
+            if (!key) return false;
+            this.hashSync = true;
+            this.selected = key;
+            if (window.innerWidth < 1024) this.open = true;
+            this.hashSync = false;
+            return true;
+        },
+        writeAreaHash(key) {
+            const next = '#expertise/' + key;
+            if (window.location.hash === next) return;
+            history.pushState({ expertise: key }, '', next);
+        },
         init() {
-            this.$watch('selected', () => this.$nextTick(() => requestAnimationFrame(() => this.updateConnector())));
+            this.$watch('selected', (key) => {
+                this.$nextTick(() => requestAnimationFrame(() => this.updateConnector()));
+                if (!this.hashSync) this.writeAreaHash(key);
+            });
             new ResizeObserver(() => this.updateConnector()).observe(this.$root);
             document.fonts?.ready.then(() => this.updateConnector());
+            if (this.applyAreaHash()) {
+                requestAnimationFrame(() => {
+                    const section = document.getElementById('expertise');
+                    if (!section) return;
+                    window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
+                });
+            }
+            window.addEventListener('hashchange', () => this.applyAreaHash());
+            window.addEventListener('popstate', () => {
+                if (this.applyAreaHash()) return;
+                if (window.location.hash !== '' && window.location.hash !== '#expertise') return;
+                this.hashSync = true;
+                this.open = false;
+                this.selected = this.keys[0];
+                this.hashSync = false;
+            });
         },
         updateConnector() {
             if (window.innerWidth < 1024) {

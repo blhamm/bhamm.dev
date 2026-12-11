@@ -91,6 +91,10 @@ it('returns a welcome page', function () {
     $response->assertDontSee('10+ years');
     $response->assertSee('Livewire');
     $response->assertSee('updateConnector()', false);
+    $response->assertSee('areaFromHash()', false);
+    $response->assertSee("match(/^#expertise\\/([a-z0-9-]+)$/)", false);
+    $response->assertSee("history.pushState({ expertise: key }, '', next)", false);
+    $response->assertSee("addEventListener('popstate'", false);
     $response->assertSee('Also in the toolbox');
     $response->assertSee('Say Hi, Stranger');
     $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'Zed', 'My daily editor by the new year', 'JetBrains', 'AI Companions', 'Cursor', 'Claude', 'Paraframe', 'Junie', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
