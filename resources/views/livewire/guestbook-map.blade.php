@@ -70,9 +70,9 @@ new class extends Component {
 }; ?>
 
 <div class="space-y-8">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 relative p-4" id="guestbook-header">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 relative" id="guestbook-header">
         <div class="relative z-10">
-            <h2 class="typing-animation text-pale-night-black dark:text-pale-night-white text-2xl font-bold md:text-4xl">
+            <h2 class="typing-animation text-pale-night-black dark:text-pale-night-white text-xl font-bold md:text-3xl">
                 @if($authenticated)
                     Thanks, {{ $signee->first_name }}
                 @else
@@ -174,14 +174,16 @@ new class extends Component {
         </div>
     </div>
 
-    <div class="glass-pane guestbook-map-container relative isolate rounded-3xl border border-white/10 overflow-hidden"
-         style="height: 500px; clip-path: inset(0 round 1.5rem); contain: paint;"
+    {{-- Square and bled past the section padding, so the map fills the framed
+         cell rail to rail and sits on the rule below it, with a top border only. --}}
+    <div class="guestbook-map-container relative isolate -mx-4 overflow-hidden border-t border-zinc-200 sm:-mx-6 lg:-mx-8 min-[1360px]:border-x dark:border-frame"
+         style="height: 600px; clip-path: inset(0); contain: paint;"
          x-data="guestbookMap(@js($points))"
          x-effect="points = @js($points)"
          x-on:click="isActivated = true"
          x-on:click.away="isActivated = false">
 
-        <div x-ref="map" class="absolute inset-0 h-full w-full bg-pale-night-white dark:bg-pale-night-black rounded-3xl overflow-hidden z-0" wire:ignore style="clip-path: inset(0 round 1.5rem); contain: paint;"></div>
+        <div x-ref="map" class="absolute inset-0 h-full w-full bg-pale-night-white dark:bg-pale-night-black overflow-hidden z-0" wire:ignore style="contain: paint;"></div>
 
         {{-- Click to Interact Overlay --}}
         <div x-show="!isActivated"
@@ -238,9 +240,8 @@ new class extends Component {
             /* MapKit JS Custom Styles */
             .guestbook-map-container {
                 overflow: hidden !important;
-                border-radius: 1.5rem !important;
-                clip-path: inset(0 round 1.5rem) !important;
-                -webkit-clip-path: inset(0 round 1.5rem) !important;
+                clip-path: inset(0) !important;
+                -webkit-clip-path: inset(0) !important;
                 contain: paint !important;
                 isolation: isolate;
             }
@@ -250,14 +251,13 @@ new class extends Component {
             .guestbook-map-container canvas {
                 background: transparent !important;
                 overflow: hidden !important;
-                border-radius: 1.5rem !important;
                 /* WebKit specific mask clipping */
                 -webkit-mask-image: linear-gradient(white, white);
                 /* Firefox fix for overflow: hidden with hardware acceleration */
                 mask-image: linear-gradient(white, white);
                 /* Modern browsers clip path */
-                clip-path: inset(0 round 1.5rem) !important;
-                -webkit-clip-path: inset(0 round 1.5rem) !important;
+                clip-path: inset(0) !important;
+                -webkit-clip-path: inset(0) !important;
                 /* Paint containment */
                 contain: paint !important;
                 /* Force composite layer */

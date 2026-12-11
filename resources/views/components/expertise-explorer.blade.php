@@ -9,7 +9,7 @@
             'key' => 'laravel',
             'title' => 'Laravel & PHP',
             'summary' => 'Eloquent, queues & Pest',
-            'eyebrow' => 'Primary Stack · Since Laravel 3.2',
+            'eyebrow' => 'Since Laravel 3.2',
             'headline' => 'A decade deep in Laravel',
             'description' => 'Lean Eloquent models, high-throughput queues and a clear sense of where the framework bends.',
             'specs' => [
@@ -135,7 +135,7 @@
         open: false,
         keys: @js(array_column($areas, 'key')),
         colors: @js(array_column($areas, 'accentColor', 'key')),
-        connector: { left: 0, width: 0, height: 0, y1: 0, y2: 0, visible: false },
+        connector: { left: 0, height: 0, top: 0, size: 0, visible: false },
         init() {
             this.$watch('selected', () => this.$nextTick(() => requestAnimationFrame(() => this.updateConnector())));
             new ResizeObserver(() => this.updateConnector()).observe(this.$root);
@@ -155,37 +155,20 @@
                 return { top, left };
             };
             const row = document.getElementById('expertise-tab-' + this.selected);
-            const title = document.querySelector('#expertise-panel-' + this.selected + ' h3');
             const rowOffset = offsetWithinRoot(row);
             const panelOffset = offsetWithinRoot(this.$refs.detail);
-            const rowRight = rowOffset.left + row.offsetWidth;
-            const y1 = Math.round(rowOffset.top + row.offsetHeight / 2);
-            const y2 = title
-                ? Math.round(offsetWithinRoot(title).top + parseFloat(getComputedStyle(title).lineHeight) / 2)
-                : y1;
+            const top = rowOffset.top;
+            const size = row.offsetHeight;
             const animate = this.connector.visible && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            Object.assign(this.connector, { left: rowRight, width: panelOffset.left - rowRight, height: this.$root.offsetHeight, visible: true });
+            // The shared hairline sits one pixel left of the panel.
+            Object.assign(this.connector, { left: panelOffset.left - 1, height: this.$root.offsetHeight, visible: true });
 
             if (animate) {
-                window.gsap.to(this.connector, { y1, y2, duration: 0.45, ease: 'power3.inOut', overwrite: true });
+                window.gsap.to(this.connector, { top, size, duration: 0.45, ease: 'power3.inOut', overwrite: true });
             } else {
-                Object.assign(this.connector, { y1, y2 });
+                Object.assign(this.connector, { top, size });
             }
-        },
-        connectorPath() {
-            const { width, y1, y2 } = this.connector;
-            const lane = Math.round(width / 2);
-            const rise = y2 - y1;
-
-            if (Math.abs(rise) < 1) {
-                return `M0 ${y1} H${width}`;
-            }
-
-            const radius = Math.min(16, Math.abs(rise) / 2, lane - 2);
-            const direction = Math.sign(rise);
-
-            return `M0 ${y1} H${lane - radius} Q${lane} ${y1} ${lane} ${y1 + direction * radius} V${y2 - direction * radius} Q${lane} ${y2} ${lane + radius} ${y2} H${width}`;
         },
         focusArea(step) {
             const current = this.keys.indexOf(this.selected);
@@ -211,11 +194,11 @@
             window.lenis ? window.lenis.scrollTo(this.$root, { offset: -80, immediate: true }) : window.scrollTo({ top: this.$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
         },
     }"
-    class="relative z-10 mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:px-8"
+    class="relative z-10 mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 md:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1360px]:border-x dark:border-frame dark:bg-frame"
 >
     {{-- Terminal list --}}
-    <div :class="open && 'max-md:hidden'" class="font-brand flex flex-col overflow-hidden rounded-3xl border border-pale-night-black/10 bg-white/60 ring-1 ring-inset ring-white/20 backdrop-blur-sm dark:border-white/5 dark:bg-black/15 dark:ring-white/10">
-        <div class="flex h-13 items-center gap-2 border-b border-pale-night-black/5 px-5 dark:border-white/10">
+    <div :class="open && 'max-md:hidden'" class="font-brand flex flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black">
+        <div class="flex h-13 items-center gap-2 border-b border-zinc-200 px-5 dark:border-frame">
             <div class="h-3 w-3 rounded-full bg-[#ff5f56]"></div>
             <div class="h-3 w-3 rounded-full bg-[#ffbd2e]"></div>
             <div class="h-3 w-3 rounded-full bg-[#27c93f]"></div>
@@ -231,8 +214,8 @@
             </div>
         </div>
 
-        <div class="flex flex-1 flex-col gap-1 px-3 pt-4 pb-3">
-            <p class="text-pale-night-black/85 dark:text-pale-night-white/85 mx-3 mb-2.5 text-sm">
+        <div class="flex flex-1 flex-col gap-1 pt-4 pb-3">
+            <p class="text-pale-night-black/85 dark:text-pale-night-white/85 mx-6 mb-2.5 text-sm">
                 <span class="text-[#5a8a1f] dark:text-pale-night-green">~/expertise</span>
                 <span class="text-pale-night-black/40 dark:text-pale-night-white/40">$</span>
                 ls areas/
@@ -257,7 +240,7 @@
                         :aria-selected="selected === '{{ $area['key'] }}'"
                         :tabindex="selected === '{{ $area['key'] }}' ? 0 : -1"
                         x-on:click="showArea('{{ $area['key'] }}')"
-                        class="grid cursor-pointer grid-cols-[minmax(0,1fr)_1rem] items-start gap-x-3 rounded-lg px-3 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-pale-night-black/20 dark:focus-visible:ring-white/20 hover:bg-pale-night-black/5 dark:hover:bg-white/5"
+                        class="grid cursor-pointer grid-cols-[minmax(0,1fr)_1rem] items-start gap-x-3 px-6 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-pale-night-black/20 dark:focus-visible:ring-white/20 hover:bg-pale-night-black/5 dark:hover:bg-white/5"
                         :class="selected === '{{ $area['key'] }}' && 'bg-pale-night-black/5 dark:bg-white/6'"
                     >
                         <span class="flex min-w-0 flex-col gap-0.5">
@@ -279,7 +262,7 @@
             </div>
         </div>
 
-        <div data-exploring class="flex items-start gap-3 md:min-h-24 border-t border-pale-night-black/5 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 dark:border-white/10 dark:bg-black/10">
+        <div data-exploring class="flex items-start gap-3 md:min-h-24 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 dark:border-frame dark:bg-black/10">
             <span class="bg-pale-night-green mt-1.5 size-2 shrink-0 rounded-full ring-4 ring-pale-night-green/15"></span>
             <div>
                 <p class="text-[#5a8a1f] dark:text-pale-night-green mb-1 text-xs tracking-[0.2em] uppercase opacity-80">Currently Exploring</p>
@@ -290,27 +273,17 @@
         </div>
     </div>
 
-    {{-- Connector from the selected row to the panel title, routed like a merge lane in a commit graph (desktop) --}}
+    {{-- Marker on the hairline between the list and the panel, level with the selected row (desktop) --}}
     <svg
         aria-hidden="true"
         x-show="connector.visible"
         x-cloak
         data-expertise-connector
-        class="pointer-events-none absolute top-0 z-20 hidden overflow-visible md:block"
-        :style="`left: ${connector.left}px; width: ${connector.width}px; height: ${connector.height}px; color: ${colors[selected]}; transition: color 300ms ease-out;`"
+        class="pointer-events-none absolute top-0 z-20 hidden w-[3px] -translate-x-px overflow-visible md:block"
+        :style="`left: ${connector.left}px; height: ${connector.height}px; color: ${colors[selected]}; transition: color 300ms ease-out;`"
         fill="none"
     >
-        <defs>
-            <linearGradient id="expertise-connector-glow" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
-                <stop offset="0.35" stop-color="currentColor"/>
-                <stop offset="0.65" stop-color="currentColor"/>
-                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-            </linearGradient>
-        </defs>
-        <path :d="connectorPath()" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="0" :cy="connector.y1" r="3.5" fill="currentColor"/>
-        <rect :x="connector.width - 1" :y="connector.y2 - 32" width="2" height="64" rx="1" fill="url(#expertise-connector-glow)"/>
+        <rect x="0" :y="connector.top" width="3" :height="connector.size" fill="currentColor"/>
     </svg>
 
     {{-- Detail panel --}}
@@ -322,17 +295,18 @@
                 aria-labelledby="expertise-tab-{{ $area['key'] }}"
                 x-show="selected === '{{ $area['key'] }}'"
                 @unless ($loop->first) x-cloak @endunless
-                class="relative flex flex-1 flex-col overflow-hidden rounded-3xl border border-pale-night-black/10 bg-white/60 p-6 ring-1 ring-inset ring-white/20 backdrop-blur-sm sm:p-10 md:pt-8 dark:border-white/5 dark:bg-black/15 dark:ring-white/10"
+                class="relative flex flex-1 flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black p-6 sm:p-10 md:pt-8"
             >
-                <div class="font-brand -mx-6 -mt-6 mb-6 flex h-13 items-center gap-2 border-b border-pale-night-black/5 px-5 sm:-mx-10 sm:-mt-10 sm:mb-10 md:hidden dark:border-white/10">
-                    <div class="h-3 w-3 rounded-full bg-[#ff5f56]"></div>
-                    <div class="h-3 w-3 rounded-full bg-[#ffbd2e]"></div>
-                    <div class="h-3 w-3 rounded-full bg-[#27c93f]"></div>
-                    <span class="text-pale-night-black/50 dark:text-pale-night-white/50 ml-3 min-w-0 truncate text-sm">~/expertise/{{ $area['key'] }}</span>
+                {{-- Path bar: with traffic lights and cd .. on phones; on desktop just the path, level with the list's bar. --}}
+                <div class="font-brand -mx-6 -mt-6 mb-6 flex h-13 shrink-0 items-center gap-2 border-b border-zinc-200 px-5 sm:-mx-10 sm:-mt-10 sm:mb-10 md:-mt-8 md:mb-8 md:px-10 dark:border-frame">
+                    <div class="h-3 w-3 rounded-full bg-[#ff5f56] md:hidden"></div>
+                    <div class="h-3 w-3 rounded-full bg-[#ffbd2e] md:hidden"></div>
+                    <div class="h-3 w-3 rounded-full bg-[#27c93f] md:hidden"></div>
+                    <span class="text-pale-night-black/50 dark:text-pale-night-white/50 ml-3 min-w-0 truncate text-sm md:ml-0">~/expertise/{{ $area['key'] }}</span>
                     <button
                         type="button"
                         x-on:click="showList()"
-                        class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white ml-auto flex shrink-0 cursor-pointer items-center gap-1 text-sm transition-colors"
+                        class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white ml-auto flex shrink-0 cursor-pointer md:hidden items-center gap-1 text-sm transition-colors"
                     >
                         <flux:icon.chevron-left variant="micro" class="size-4"/>
                         cd ..
@@ -349,7 +323,7 @@
                     </div>
                 </div>
 
-                <dl class="mt-8 grid gap-x-10 gap-y-6 border-t border-pale-night-black/10 pt-7 sm:grid-cols-2 md:my-auto md:gap-y-8 md:pt-8 dark:border-white/6">
+                <dl class="mt-8 grid gap-x-10 gap-y-6 border-t border-zinc-200 pt-7 sm:grid-cols-2 md:mb-auto md:gap-y-8 md:pt-8 dark:border-frame">
                     @foreach ($area['specs'] as $spec)
                         <div>
                             <dt class="text-pale-night-black dark:text-pale-night-white mb-1 text-base font-semibold">{{ $spec['title'] }}</dt>
@@ -358,7 +332,7 @@
                     @endforeach
                 </dl>
 
-                <div class="mt-8 md:-mx-10 md:mt-0 md:-mb-10 md:border-t md:border-pale-night-black/5 md:bg-pale-night-black/[2.5%] md:min-h-24 md:px-10 md:pt-4 md:pb-4.5 dark:md:border-white/10 dark:md:bg-black/10" data-toolbox>
+                <div class="mt-8 md:-mx-10 md:mt-0 md:-mb-10 md:border-t md:border-zinc-200 md:bg-pale-night-black/[2.5%] md:min-h-24 md:px-10 md:pt-4 md:pb-4.5 dark:md:border-frame dark:md:bg-black/10" data-toolbox>
                     <p class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-2.5 text-xs tracking-[0.2em] uppercase">Also in the toolbox</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($area['tags'] as $tag)
@@ -367,7 +341,7 @@
                     </div>
                 </div>
 
-                <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-pale-night-black/5 bg-pale-night-black/[2.5%] px-6 py-4 sm:-mx-10 sm:-mb-10 md:hidden dark:border-white/10 dark:bg-black/10">
+                <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 py-4 sm:-mx-10 sm:-mb-10 md:hidden dark:border-frame dark:bg-black/10">
                     <button
                         type="button"
                         x-on:click="showList()"

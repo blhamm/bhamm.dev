@@ -235,7 +235,9 @@
             alignElephantFeet();
         },
     }"
-    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-x-clip md:min-h-screen"
+    {{-- On wide screens the zoom-out is clipped to the frame rails, so the
+         full-bleed start never runs across them. Vertically it is left open. --}}
+    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-x-clip md:min-h-screen min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]"
     {{ $attributes }}
 >
     <div

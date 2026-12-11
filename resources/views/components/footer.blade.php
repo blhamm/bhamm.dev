@@ -1,4 +1,4 @@
-<footer class="bg-pale-night-white dark:bg-pale-night-darker mt-auto border-t border-zinc-200 py-12 dark:border-zinc-800">
+<footer class="bg-pale-night-white dark:bg-pale-night-darker mt-auto border-t border-zinc-200 py-12 dark:border-frame">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-8">
             <div class="md:flex md:items-center md:justify-between">

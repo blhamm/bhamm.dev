@@ -184,7 +184,7 @@ function showAvatar() {
  * terminal 12 times a second, which stalled the whole page (particles
  * included) for ~130ms about every second while a line typed.
  */
-function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = null) {
+function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = null, charDelay = 0.08) {
   if (el._typingTimeline) {
     el._typingTimeline.kill();
     el._typingTimeline = null;
@@ -236,14 +236,14 @@ function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = nul
   el._typingTimeline = tl;
 
   for (let i = 1; i <= text.length; i++) {
-    tl.call(() => reveal(i), null, (i - 1) * 0.08);
+    tl.call(() => reveal(i), null, (i - 1) * charDelay);
   }
 
   // Drop the clip once typed, so a glyph wider than its cell is never cut off.
   tl.call(() => {
     el.classList.remove('is-typing');
     line.style.clipPath = '';
-  }, null, '+=0.08');
+  }, null, `+=${charDelay}`);
 
   if (onComplete) {
     tl.call(onComplete, null, '+=0.07');
@@ -359,14 +359,48 @@ if (terminalWrapper) {
   });
 }
 
+/**
+ * Seconds per character for section headings. The hero keeps typeText's
+ * slower default; headings are read while scrolling, so they type faster.
+ */
+const SECTION_CHAR_DELAY = 0.045;
+
+/**
+ * Types a section heading. A .typing-continuation sibling is a second line of
+ * the same heading: it waits clipped, without a caret, then takes the caret
+ * over once the first line is typed.
+ */
+function typeHeading(el) {
+  const continuation = el.nextElementSibling?.classList.contains('typing-continuation')
+    ? el.nextElementSibling
+    : null;
+
+  if (!continuation) {
+    typeText(el, null, 0.2, null, SECTION_CHAR_DELAY);
+
+    return;
+  }
+
+  const secondLine = typeText(continuation, null, 0.1, null, SECTION_CHAR_DELAY);
+  secondLine.pause();
+  continuation.classList.add('caret-off');
+  el.classList.remove('caret-off');
+
+  typeText(el, () => {
+    el.classList.add('caret-off');
+    continuation.classList.remove('caret-off');
+    secondLine.restart(true);
+  }, 0.2, null, SECTION_CHAR_DELAY);
+}
+
 // Section headings typing
-const sectionHeadings = document.querySelectorAll('.typing-animation:not(#hero-typing)');
+const sectionHeadings = document.querySelectorAll('.typing-animation:not(#hero-typing):not(.typing-continuation)');
 sectionHeadings.forEach((el) => {
   ScrollTrigger.create({
     trigger: el,
     start: 'top 85%',
-    onEnter: () => typeText(el, null, 0.2), // shorter delay for sections
-    onEnterBack: () => typeText(el, null, 0.2),
+    onEnter: () => typeHeading(el), // shorter delay for sections
+    onEnterBack: () => typeHeading(el),
   });
 });
 

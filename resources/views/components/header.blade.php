@@ -6,16 +6,21 @@
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => { if (entry.isIntersecting) this.currentSection = entry.target.id; });
             }, { rootMargin: '-45% 0px -50% 0px' });
-            ['hero', 'expertise', 'guestbook', 'kit', 'about'].forEach((id) => {
+            ['hero', 'about', 'expertise', 'guestbook', 'kit'].forEach((id) => {
                 const section = document.getElementById(id);
                 if (section) observer.observe(section);
             });
         },
     }"
-    class="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800"
+    class="sticky top-0 z-50 w-full"
 >
-    <div class="header-blur bg-pale-night-white/80 dark:bg-pale-night-black/80 absolute inset-0 -z-10 backdrop-blur-md"></div>
+    {{-- The borders live on the frosted layer, so its background and blur sit
+         under them too. On the header itself the 1px rows had nothing behind
+         them and showed the page scrolling past, unblurred. --}}
+    <div class="header-blur bg-pale-night-white/80 dark:bg-pale-night-black/80 absolute inset-0 -z-10 border-y border-zinc-200 backdrop-blur-md dark:border-frame"></div>
     <div class="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {{-- The page frame's rails, continued through the nav. See frame-rails. --}}
+        <span aria-hidden="true" class="pointer-events-none absolute inset-0 hidden border-x border-zinc-200 min-[1360px]:block dark:border-frame"></span>
         <div class="relative z-30 flex items-center gap-4">
             <a href="/" class="font-brand text-xl font-bold text-zinc-900 dark:text-white"
                 >bhamm<span class="header-dev text-indigo-500">.dev</span></a>
@@ -24,10 +29,10 @@
         <nav class="hidden items-center gap-8 text-pale-night-black md:flex dark:text-zinc-400">
             <flux:navlist variant="pills" class="flex-row items-center">
                 <flux:navlist.item href="#hero" x-bind:data-current="currentSection === 'hero'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Home</flux:navlist.item>
+                <flux:navlist.item href="#about" x-bind:data-current="currentSection === 'about'" class="data-current:text-pale-night-black! dark:data-current:text-white!">About</flux:navlist.item>
                 <flux:navlist.item href="#expertise" x-bind:data-current="currentSection === 'expertise'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Expertise</flux:navlist.item>
                 <flux:navlist.item href="#guestbook" x-bind:data-current="currentSection === 'guestbook'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Guestbook</flux:navlist.item>
                 <flux:navlist.item href="#kit" x-bind:data-current="currentSection === 'kit'" class="data-current:text-pale-night-black! dark:data-current:text-white!">My Tools</flux:navlist.item>
-                <flux:navlist.item href="#about" x-bind:data-current="currentSection === 'about'" class="data-current:text-pale-night-black! dark:data-current:text-white!">About</flux:navlist.item>
             </flux:navlist>
         </nav>
 
@@ -68,10 +73,10 @@
         <flux:navlist variant="outline" class="space-y-6 px-6 py-12">
             <flux:navlist.item href="#hero" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
                 Home</flux:navlist.item>
-            <flux:navlist.item href="#expertise" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
-                Expertise</flux:navlist.item>
             <flux:navlist.item href="#about" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
                 About</flux:navlist.item>
+            <flux:navlist.item href="#expertise" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
+                Expertise</flux:navlist.item>
             <flux:navlist.item href="#guestbook" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
                 Guestbook</flux:navlist.item>
         </flux:navlist>

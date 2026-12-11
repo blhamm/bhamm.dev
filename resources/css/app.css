@@ -2,6 +2,12 @@
 @import 'lenis/dist/lenis.css';
 @import "tailwindcss";
 
+/* Nav links jump to section ids. Clear the 4rem sticky header plus a little
+   air, so a section's top edge lands in view instead of under the header. */
+html {
+  scroll-padding-top: 5rem;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -108,6 +114,9 @@ html.lenis body {
   --color-pale-night-white: #fefefe;
   --color-pale-night-black: #292D3E;
   --color-pale-night-darker: #212432;
+  /* Frame hairlines in dark mode: white at 10% over pale-night-black, made
+     opaque so a cell border drawn over a rail does not stack to a brighter line. */
+  --color-frame: #3E4251;
   --color-blh-blue: #0021A5;
   --color-blh-orange: #FA4616;
   --color-blh-purple: #ba62fc;
@@ -164,29 +173,6 @@ canvas#particles {
 
 html.dark canvas#particles {
   background-color: var(--color-pale-night-black);
-}
-
-#hero-typing .typing-text {
-  animation: hero-gradient-shift 10s linear infinite;
-}
-
-@keyframes hero-gradient-shift {
-  from { background-position: 0% center; }
-  to { background-position: 200% center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #hero-typing .typing-text {
-    animation: none;
-  }
-}
-
-/* WebKit repaints this gradient text every frame while it drifts, and on an
-   iPhone that stalled the whole page for ~150ms about once a second whenever
-   anything else on the page changed (measured with ?debug=trace). Pausing it
-   only while a line typed was not enough. The colours stay, still. */
-html[data-engine="webkit"] #hero-typing .typing-text {
-  animation: none;
 }
 
 /* Own layer so the .dev color cycle does not re-blur the sticky header. */
@@ -324,6 +310,22 @@ html.dark .avatar-container {
   right: auto;
   left: 0;
   transform: translateX(calc(var(--line-start, 0px) + var(--typed, 0) * var(--char-width, 1ch) + 0.22em));
+}
+
+/* A second typed line under the same heading keeps the prompt's width, so
+   its text lines up under the first line's, but hides the prompt itself. */
+.typing-continuation::before {
+  visibility: hidden;
+}
+
+/* The pulse animation would otherwise keep showing a caret on a line that
+   handed it off, or on a second line still waiting its turn. */
+.typing-animation.caret-off::after {
+  animation: none;
+  opacity: 0;
+  /* Safari can keep painting a running pseudo-element animation after the
+     class changes; dropping the box forces it to go. */
+  display: none;
 }
 
 @keyframes pulse {

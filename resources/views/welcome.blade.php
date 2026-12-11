@@ -20,7 +20,7 @@
 >
 <head>
 	@php
-		$seoTitle = 'Brandon Hamm | Full-Stack Product Engineer';
+		$seoTitle = 'Brandon Hamm | Senior Product Engineer';
 		$seoDescription = 'Brandon Hamm is a full-stack product engineer building enterprise Laravel platforms: APIs, queues, observability and the frontend that ties them together.';
 		$seoUrl = rtrim(config('app.url'), '/').'/';
 		$seoImage = $seoUrl.'images/me2-1024.webp';
@@ -28,7 +28,7 @@
 			'@context' => 'https://schema.org',
 			'@type' => 'Person',
 			'name' => 'Brandon Hamm',
-			'jobTitle' => 'Full-Stack Product Engineer',
+			'jobTitle' => 'Senior Product Engineer',
 			'url' => $seoUrl,
 			'image' => $seoImage,
 			'description' => $seoDescription,
@@ -59,10 +59,12 @@
 <canvas id="particles" class="pointer-events-none absolute top-0 left-0 h-screen w-full z-0" aria-hidden="true"></canvas>
 
 <main id="app" class="relative z-10">
+	<x-frame-rails/>
 	{{-- Intro Section --}}
 	<section id="hero" class="relative flex h-screen flex-col items-center justify-end overflow-hidden">
 		{{-- Avatar and Helper text container --}}
 		<div class="z-20 mb-8 md:mb-4 flex flex-col items-center gap-4 text-center">
+			{{-- Avatar off for a look without it; the JS skips the reveal when it's missing.
 			<div class="avatar-container relative w-40 h-40 md:w-48 md:h-48 scale-0 opacity-0">
 				<div class="gradient opacity-0"></div>
 				<div id="avatar" class="opacity-0">
@@ -75,11 +77,12 @@
 					/>
 				</div>
 			</div>
+			--}}
 			<div class="hero-identity opacity-0">
-				<p class="text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl md:tracking-tight">Brandon Hamm</p>
-				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-2 text-sm font-medium md:text-base">Full-Stack Product Engineer</p>
+				<p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm<span aria-hidden="true" class="text-pale-night-blue ml-2 md:ml-3">]</span></p>
+				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-2 text-sm font-medium md:text-base">Senior Product Engineer</p>
 			</div>
-			<a href="#expertise" aria-label="Scroll to learn more" class="scroll-helper-text motion-reduce:animate-none border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-9 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
+			<a href="#about" aria-label="Scroll to learn more" class="scroll-helper-text motion-reduce:animate-none border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-9 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
 				<flux:icon.chevron-down variant="mini" class="size-5"/>
 			</a>
 		</div>
@@ -87,9 +90,9 @@
 		{{-- Terminal Window --}}
 		<div class="terminal-parallax-wrapper relative z-10 mx-auto w-full max-w-5xl translate-y-24 md:translate-y-12">
 			<div
-				class="terminal-window relative opacity-0 overflow-hidden rounded-t-[2.5rem] border-t border-white/50 border-x border-white bg-white/5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15),0_-20px_50px_-20px_rgba(0,0,0,0.1)] backdrop-blur-sm dark:border-t-white/5 dark:border-x-white/5 dark:bg-black/15 dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3),0_-20px_50px_-20px_rgba(0,0,0,0.4)] pb-64 -mb-64 ring-1 ring-inset ring-white/20 dark:ring-white/10">
+				class="terminal-window relative opacity-0 overflow-hidden border-t border-white/50 border-x border-white bg-white/5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15),0_-20px_50px_-20px_rgba(0,0,0,0.1)] backdrop-blur-sm dark:border-t-white/5 dark:border-x-white/5 dark:bg-black/15 dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3),0_-20px_50px_-20px_rgba(0,0,0,0.4)] pb-64 -mb-64 ring-1 ring-inset ring-white/20 dark:ring-white/10">
 				<div
-					class="terminal-header flex items-center border-b border-pale-night-black/5 dark:border-white/10 px-8 py-6">
+					class="terminal-header flex items-center border-b border-zinc-200 dark:border-frame px-8 py-6">
 					<div class="flex gap-3">
 						<div class="h-3.5 w-3.5 rounded-full bg-[#ff5f56] shadow-inner"></div>
 						<div class="h-3.5 w-3.5 rounded-full bg-[#ffbd2e] shadow-inner"></div>
@@ -98,9 +101,9 @@
 				</div>
 				<div class="terminal-body min-h-[320px] px-6 py-12 md:px-12 md:py-20">
 					<h1
-						class="typing-animation m-0 leading-tight text-2xl font-bold md:text-6xl opacity-0"
+						class="typing-animation text-pale-night-black dark:text-pale-night-white m-0 leading-tight text-2xl font-bold md:text-6xl opacity-0"
 						id="hero-typing"
-					><span class="typing-text bg-gradient-to-r from-pale-night-blue via-blh-purple via-blh-orange via-pale-night-purple to-pale-night-blue bg-clip-text text-transparent bg-[length:200%_auto]">Hey, I'm Brandon.</span></h1>
+					><span class="typing-text">Hey, I'm Brandon.</span></h1>
 				</div>
 			</div>
 		</div>
@@ -110,67 +113,134 @@
 
 	<x-content>
 		<div class="relative z-20 space-y-24 md:pb-24">
-			<section id="expertise" class="relative">
-				<div class="relative overflow-hidden pt-24 md:pt-36">
-					<x-dot-matrix/>
+			{{-- mb-16 beats space-y-24, which Tailwind 4 applies with zero specificity, to sit the brands a touch closer. --}}
+			<div class="relative mx-auto mb-16 w-full max-w-7xl px-4 pt-16 sm:px-6 md:pt-24 lg:px-8">
+				<x-gsap-wrapper animation="scale-up" :scrub="true" end="top 45%">
+					<section
+						id="about"
+						class="relative"
+					>
+						<div class="relative grid gap-10 md:h-148 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+							<div class="flex flex-col justify-center">
+								{{-- Two typed lines, one heading: the second picks up the caret once the first is typed. --}}
+								<h2 class="text-pale-night-black dark:text-pale-night-white mb-5 flex flex-col items-start text-xl font-bold md:text-4xl">
+									<span class="typing-animation">I design it, build it,</span>
+									<span class="typing-animation typing-continuation caret-off">and keep it running.</span>
+								</h2>
+								<p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7 text-pretty">
+									Building for the web since 2008. Today I build enterprise Laravel platforms:
+									OAuth done right, queues that never go cold, and tests under everything.
+								</p>
+								{{-- Two by two, or one row of four once the column is wide enough, so the stats reach toward the portrait. --}}
+								<dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-[max-content_max-content] md:gap-x-14 xl:grid-cols-[repeat(4,max-content)] xl:gap-x-10 py-6">
+									@foreach ([
+										['value' => '2008', 'label' => 'Shipping for the web'],
+										['value' => 'Fortune 500', 'label' => 'Client launches'],
+										['value' => '0 → 1', 'label' => 'Idea to launch'],
+										['value' => 'End to end', 'label' => 'Ownership'],
+									] as $stat)
+										<div class="flex flex-col-reverse gap-0.5">
+											<dt class="text-pale-night-black/60 dark:text-pale-night-white/60 text-sm">{{ $stat['label'] }}</dt>
+											<dd class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl leading-7 font-semibold">{{ $stat['value'] }}</dd>
+										</div>
+									@endforeach
+								</dl>
+								<div class="mt-8 flex flex-wrap items-center gap-5">
+									<x-button href="#expertise" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 gap-2">
+										See What I Build
+										<flux:icon.arrow-right variant="micro" class="size-4"/>
+									</x-button>
+									<a href="#guestbook" class="group text-pale-night-black/80 hover:text-pale-night-black decoration-pale-night-blue/40 hover:decoration-pale-night-blue dark:text-pale-night-white/80 dark:hover:text-pale-night-white inline-flex items-center gap-1.5 font-medium underline underline-offset-4 transition-colors">
+										Say Hi
+										<flux:icon.arrow-down variant="micro" class="size-4 transition-transform group-hover:translate-y-0.5"/>
+									</a>
+								</div>
+							</div>
+							{{-- Bleeds past the page padding so the photo meets the screen edge on phones and the frame rail on desktop, rather than stopping short with a hard cut. --}}
+							<div class="relative -mx-4 flex items-end justify-end overflow-hidden sm:-mx-6 md:mx-0 md:-mr-6 lg:-mr-8">
+								<div class="pointer-events-none absolute bottom-[18%] left-1/2 aspect-square w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),rgba(255,255,255,0.03)_45%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(130,170,255,0.05),rgba(130,170,255,0.015)_45%,transparent_70%)]" aria-hidden="true"></div>
+								<img class="relative block h-auto w-full max-w-none md:h-135 md:w-auto" src="/images/me2-1024.webp" srcset="/images/me2-1024.webp 1024w, /images/me2.webp 2030w" sizes="(min-width: 768px) 502px, 298px" width="1024" height="1102" loading="lazy" decoding="async" alt="Brandon Hamm">
+							</div>
+						</div>
+					</section>
+				</x-gsap-wrapper>
+			</div>
+
+			@php
+				/*
+				 * Heights are optically balanced: h = 48 * aspect^-0.4, so a square mark
+				 * and a long wordmark carry similar visual weight. Phones scale by 2/3.
+				 * Tone evens out stroke density: sqrt(0.3 / mean alpha inside the logo),
+				 * clamped to 0.75–1.25, scales its opacity so solid marks like Amex sit
+				 * back and thin ones like Cathay come forward.
+				 */
+				$brands = [
+					['src' => 'American_Express_logo-knockout.webp', 'alt' => 'American Express', 'height' => 46, 'tone' => 0.75],
+					['src' => 'Starbucks_Coffee_Logo-knockout.webp', 'alt' => 'Starbucks', 'height' => 46, 'tone' => 0.78],
+					['src' => 'Uber_logo_2018.svg.webp', 'alt' => 'Uber', 'height' => 31, 'tone' => 0.89],
+					['src' => 'Chase_logo_2007.svg.webp', 'alt' => 'Chase', 'height' => 25, 'tone' => 0.91],
+					['src' => 'United_logo-flat.svg', 'alt' => 'United Airlines', 'height' => 28, 'tone' => 1.11],
+					['src' => 'Emirates_Logo.svg.webp', 'alt' => 'Emirates', 'height' => 42, 'tone' => 1.22],
+					['src' => 'Marriott_hotels_logo14.svg.webp', 'alt' => 'Marriott', 'height' => 44, 'tone' => 1.01],
+					['src' => 'Lufthansa_Logo_2018.svg.webp', 'alt' => 'Lufthansa', 'height' => 24, 'tone' => 1.08],
+					['src' => 'Air_Canada_2017.svg.webp', 'alt' => 'Air Canada', 'height' => 21, 'tone' => 1.2],
+					['src' => 'Singapore_Airlines_Logo.svg.webp', 'alt' => 'Singapore Airlines', 'height' => 19, 'tone' => 0.92],
+					['src' => 'Cathay_Pacific_logo.svg.webp', 'alt' => 'Cathay Pacific', 'height' => 22, 'tone' => 1.25],
+				];
+			@endphp
+			<x-frame-rule flush/>
+
+			<section id="experience" class="mx-auto max-w-7xl" aria-labelledby="experience-label">
+				<p id="experience-label" class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-8 text-center text-xs tracking-[0.2em] uppercase">Brands I've Shipped For</p>
+				<x-marquee class="[--logo-scale:0.66] md:[--logo-scale:1] min-[1360px]:[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+					@foreach ($brands as $brand)
+						<img
+							src="/images/brands/{{ $brand['src'] }}"
+							alt="{{ $brand['alt'] }}"
+							style="height: calc({{ $brand['height'] }}px * var(--logo-scale)); --logo-tone: {{ $brand['tone'] }}"
+							class="w-auto brightness-0 opacity-[calc(0.5*var(--logo-tone))] transition-opacity hover:opacity-90 dark:invert dark:opacity-[calc(0.55*var(--logo-tone))]"
+						/>
+					@endforeach
+				</x-marquee>
+			</section>
+
+			<x-frame-rule/>
+
+			{{-- mb-12 so the rule below is the explorer grid's bottom line. --}}
+			<section id="expertise" class="relative mb-12">
+				<div class="relative overflow-hidden">
 					<div class="mx-auto mb-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-						<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white relative z-10 text-2xl font-bold md:text-4xl">
+						<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white relative z-10 text-xl font-bold md:text-3xl">
 							Core Expertise & Systems
 						</h2>
 					</div>
 
 					<x-expertise-explorer/>
 
-					@php
-						/*
-						 * Heights are optically balanced: h = 48 * aspect^-0.4, so a square mark
-						 * and a long wordmark carry similar visual weight. Phones scale by 2/3.
-						 */
-						$brands = [
-							['src' => 'American_Express_logo-knockout.webp', 'alt' => 'American Express', 'height' => 46],
-							['src' => 'Starbucks_Coffee_Logo-knockout.webp', 'alt' => 'Starbucks', 'height' => 46],
-							['src' => 'Uber_logo_2018.svg.webp', 'alt' => 'Uber', 'height' => 31],
-							['src' => 'Chase_logo_2007.svg.webp', 'alt' => 'Chase', 'height' => 25],
-							['src' => 'United_logo-flat.svg', 'alt' => 'United Airlines', 'height' => 28],
-							['src' => 'Emirates_Logo.svg.webp', 'alt' => 'Emirates', 'height' => 42],
-							['src' => 'Marriott_hotels_logo14.svg.webp', 'alt' => 'Marriott', 'height' => 44],
-							['src' => 'Lufthansa_Logo_2018.svg.webp', 'alt' => 'Lufthansa', 'height' => 24],
-							['src' => 'Air_Canada_2017.svg.webp', 'alt' => 'Air Canada', 'height' => 21],
-							['src' => 'Singapore_Airlines_Logo.svg.webp', 'alt' => 'Singapore Airlines', 'height' => 19],
-							['src' => 'Cathay_Pacific_logo.svg.webp', 'alt' => 'Cathay Pacific', 'height' => 22],
-						];
-					@endphp
-					<section id="experience" class="py-12" aria-labelledby="experience-label">
-						<p id="experience-label" class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-8 text-center text-xs tracking-[0.2em] uppercase">Brands I've Shipped For</p>
-						<x-marquee class="[--logo-scale:0.66] md:[--logo-scale:1]">
-							@foreach ($brands as $brand)
-								<img
-									src="/images/brands/{{ $brand['src'] }}"
-									alt="{{ $brand['alt'] }}"
-									style="height: calc({{ $brand['height'] }}px * var(--logo-scale))"
-									class="w-auto brightness-0 opacity-50 transition-opacity hover:opacity-90 dark:invert dark:opacity-55"
-								/>
-							@endforeach
-						</x-marquee>
-					</section>
 				</div>
 			</section>
 
 
-			<section id="guestbook" class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+			<x-frame-rule/>
+
+			{{-- mb-12 beats space-y-24 so the rule below sits flush on the map's bottom edge. --}}
+			<section id="guestbook" class="relative mx-auto mb-12 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 				<livewire:guestbook-map />
 			</section>
 
-			<div class="relative mx-auto w-full max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
+			<x-frame-rule/>
+
+			{{-- mb-12 beats space-y-24 so the rule below is the grid's bottom line. --}}
+			<div class="relative mx-auto mb-12 w-full max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
 				<section id="kit" class="space-y-8">
-					<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white text-2xl font-bold md:text-4xl">
+					<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white text-xl font-bold md:text-3xl">
 						My Tool Kit
 					</h2>
 					<x-gsap-wrapper animation="scale-up" :scrub="true" end="top 45%">
 					<x-bento-grid>
 						{{-- Featured --}}
 						<a href="https://www.apple.com/macbook-pro/" target="_blank" rel="noopener"
-						   class="group relative flex min-h-[26rem] flex-col justify-end md:justify-center overflow-hidden rounded-3xl border border-pale-night-black/15 p-6 ring-pale-night-teal transition-all hover:ring-2 sm:p-8 md:col-span-8 md:row-span-2 md:min-h-0 dark:border-white/10 dark:ring-pale-night-purple">
+						   class="group relative flex min-h-[26rem] flex-col justify-end md:justify-center overflow-hidden bg-pale-night-white dark:bg-pale-night-black p-6 ring-pale-night-teal ring-inset transition-all hover:ring-2 sm:p-8 md:col-span-8 md:row-span-2 md:min-h-0 dark:ring-pale-night-purple">
 							<div class="absolute inset-x-0 top-0 h-3/5 bg-linear-to-b from-pale-night-teal/50 md:inset-y-0 md:bg-linear-to-l md:left-auto md:h-full md:w-3/5 dark:from-pale-night-purple/40" aria-hidden="true">
 								<img src="/images/kit/MacBook-Pro.webp" alt="" class="h-full w-full object-contain p-6 transition-transform duration-700 group-hover:scale-110 md:p-8"/>
 							</div>
@@ -193,31 +263,31 @@
 							</x-slot:mark>
 						</x-kit-card>
 
-						<div class="glass-pane rounded-3xl p-6 sm:p-8 md:col-span-12">
+						<div class="bg-pale-night-white dark:bg-pale-night-black p-6 sm:p-8 md:col-span-12">
 							<h3 class="text-pale-night-black/50 dark:text-pale-night-white/50 mb-6 text-xs font-bold tracking-[0.2em] uppercase">AI Companions</h3>
 							<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-								<a href="https://cursor.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
+								<a href="https://cursor.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
 									<div class="flex h-10 items-center" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></div>
 									<div>
 										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Cursor</h4>
 										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">For quick multi-file changes when I want AI right in the editor.</p>
 									</div>
 								</a>
-								<a href="https://claude.com/claude-code" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
+								<a href="https://claude.com/claude-code" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
 									<div class="flex h-10 items-center" aria-hidden="true"><img src="/images/kit/claude.svg" alt="" class="size-10"/></div>
 									<div>
 										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Claude</h4>
 										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">Claude Code in my terminal, from refactors to copy edits.</p>
 									</div>
 								</a>
-								<a href="https://paraframe.app" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
+								<a href="https://paraframe.app" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
 									<div class="flex h-10 items-center" aria-hidden="true"><img src="/images/kit/paraframe.svg" alt="" class="size-10"/></div>
 									<div>
 										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Paraframe</h4>
 										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">Design frames I can hand straight to Claude to build.</p>
 									</div>
 								</a>
-								<a href="https://junie.jetbrains.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 rounded-2xl p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
+								<a href="https://junie.jetbrains.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
 									<div class="flex h-10 items-center" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" class="size-10">
 									<path fill="#48E054" d="M48 16.0127v2.667C48 37.3462 39.9968 47.9999 18.668 48H16V32h2.668c9.3303-.0001 13.3388-3.9935 13.3388-13.333L32 16.0127h16Z"/>
 									<path fill="#48E054" d="M16 32H0V16l16 .0127V32Z"/>
@@ -292,51 +362,9 @@
 					</x-gsap-wrapper>
 				</section>
 
-				<x-gsap-wrapper animation="scale-up" :scrub="true" end="top 45%">
-					<section
-						id="about"
-						class="relative overflow-hidden bg-zinc-100 dark:bg-pale-night-darker/20 ring-pale-night-black/10 rounded-4xl border border-zinc-200 ring-1 ring-inset dark:border-white/10 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)]"
-					>
-						<div class="grid gap-10 md:h-148 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:pl-14">
-							<div class="flex flex-col justify-center px-6 pt-12 sm:px-12 md:px-0 md:py-12">
-								<h2 class="typing-animation self-start text-pale-night-black dark:text-pale-night-white mb-5 text-2xl font-bold md:text-4xl">About Me</h2>
-								<p class="text-pale-night-black dark:text-pale-night-white mb-4 text-xl leading-snug font-medium text-balance md:text-2xl">
-									I design it, build it, and keep it running.
-								</p>
-								<p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7 text-pretty">
-									Building for the web since 2008. Today I build enterprise Laravel platforms for clients:
-									OAuth done right, queues that never go cold, and tests under everything.
-								</p>
-								<dl class="mt-7 flex flex-wrap gap-x-10 gap-y-6 border-t border-zinc-200 pt-6 dark:border-white/10">
-									@foreach ([
-										['value' => '2008', 'label' => 'Shipping for the web'],
-										['value' => 'Laravel', 'label' => 'Home stack'],
-										['value' => 'Enterprise', 'label' => 'Client platforms'],
-									] as $stat)
-										<div class="flex flex-col-reverse gap-0.5">
-											<dt class="text-pale-night-black/60 dark:text-pale-night-white/60 text-sm">{{ $stat['label'] }}</dt>
-											<dd class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl leading-7 font-semibold">{{ $stat['value'] }}</dd>
-										</div>
-									@endforeach
-								</dl>
-								<div class="mt-8 flex flex-wrap items-center gap-5">
-									<x-button href="#guestbook" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 gap-2">
-										Say Hi
-										<flux:icon.arrow-right variant="micro" class="size-4"/>
-									</x-button>
-									<a href="#kit" class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white font-medium transition-colors">
-										See My Tool Kit
-									</a>
-								</div>
-							</div>
-							<div class="relative flex items-end justify-end overflow-hidden">
-								<div class="pointer-events-none absolute bottom-[18%] left-1/2 aspect-square w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),rgba(255,255,255,0.03)_45%,transparent_70%)]" aria-hidden="true"></div>
-								<img class="relative h-80 w-auto max-w-none md:h-135" src="/images/me2-1024.webp" srcset="/images/me2-1024.webp 1024w, /images/me2.webp 2030w" sizes="(min-width: 768px) 502px, 298px" width="1024" height="1102" loading="lazy" decoding="async" alt="Brandon Hamm">
-							</div>
-						</div>
-					</section>
-				</x-gsap-wrapper>
 			</div>
+
+			<x-frame-rule/>
 
 			{{-- Ship It closer, the last beat before the footer --}}
 			<x-scroll-scaled-image
