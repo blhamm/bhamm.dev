@@ -685,3 +685,15 @@ function getRandomColor() {
 }
 
 scheduleBitmapWarmup();
+
+// The canvas starts transparent in CSS. Reveal it once this module runs so
+// the field fades in after the hero text has already painted.
+if (canvas) {
+	const reveal = () => canvas.classList.add('is-ready');
+
+	if (reduceMotionQuery?.matches) {
+		reveal();
+	} else {
+		requestAnimationFrame(reveal);
+	}
+}

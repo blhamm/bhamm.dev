@@ -80,7 +80,7 @@
 				</div>
 			</div>
 			--}}
-			<div class="hero-identity opacity-0">
+			<div class="hero-identity">
 				<p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm<span aria-hidden="true" class="text-pale-night-blue ml-2 md:ml-3">]</span></p>
 				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-2 text-sm font-medium md:text-base">Senior Product Engineer</p>
 			</div>
@@ -92,7 +92,7 @@
 		{{-- Terminal Window --}}
 		<div class="terminal-parallax-wrapper relative z-10 mx-auto w-full max-w-5xl translate-y-24 md:translate-y-12">
 			<div
-				class="terminal-window relative opacity-0 overflow-hidden border-t border-white/50 border-x border-white bg-white/5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15),0_-20px_50px_-20px_rgba(0,0,0,0.1)] backdrop-blur-sm dark:border-t-white/5 dark:border-x-white/5 dark:bg-black/15 dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3),0_-20px_50px_-20px_rgba(0,0,0,0.4)] pb-64 -mb-64 ring-1 ring-inset ring-white/20 dark:ring-white/10">
+				class="terminal-window relative overflow-hidden border-t border-white/50 border-x border-white bg-white/5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15),0_-20px_50px_-20px_rgba(0,0,0,0.1)] backdrop-blur-sm dark:border-t-white/5 dark:border-x-white/5 dark:bg-black/15 dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3),0_-20px_50px_-20px_rgba(0,0,0,0.4)] pb-64 -mb-64 ring-1 ring-inset ring-white/20 dark:ring-white/10">
 				<div
 					class="terminal-header flex items-center border-b border-zinc-200 dark:border-frame px-8 py-6">
 					<div class="flex gap-3">
@@ -103,7 +103,7 @@
 				</div>
 				<div class="terminal-body min-h-[320px] px-6 py-12 md:px-12 md:py-20">
 					<h1
-						class="typing-animation text-pale-night-black dark:text-pale-night-white m-0 leading-tight text-2xl font-bold md:text-6xl opacity-0"
+						class="typing-animation visible text-pale-night-black dark:text-pale-night-white m-0 leading-tight text-2xl font-bold md:text-6xl"
 						id="hero-typing"
 					><span class="typing-text">Hey, I'm Brandon.</span></h1>
 				</div>
@@ -461,7 +461,8 @@
 		</div>
 	</flux:modal>
 
-@fluxScripts
+{{-- Flux's own tag is parser-blocking. Defer it. Livewire's tag is deferred in AppServiceProvider. --}}
+{!! str_replace('<script ', '<script defer ', app('flux')->scripts()) !!}
 @stack('scripts')
 
 </body>

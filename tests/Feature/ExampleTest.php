@@ -92,7 +92,7 @@ it('returns a welcome page', function () {
     $response->assertSee('Livewire');
     $response->assertSee('updateConnector()', false);
     $response->assertSee('areaFromHash()', false);
-    $response->assertSee("match(/^#expertise\\/([a-z0-9-]+)$/)", false);
+    $response->assertSee('match(/^#expertise\\/([a-z0-9-]+)$/)', false);
     $response->assertSee("history.pushState({ expertise: key }, '', next)", false);
     $response->assertSee("addEventListener('popstate'", false);
     $response->assertSee('Also in the toolbox');
@@ -226,7 +226,7 @@ it('returns a welcome page', function () {
     $response->assertSee('<section id="expertise" class="relative mb-12">', false);
     $response->assertSee('py-12 dark:border-frame">', false);
     $response->assertSee('<p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm', false);
-    $response->assertSee('terminal-window relative opacity-0 overflow-hidden border-t', false);
+    $response->assertSee('terminal-window relative overflow-hidden border-t', false);
     $response->assertDontSee('overflow-hidden rounded-3xl border border-pale-night-black/10', false);
     $response->assertSee('--logo-tone: 0.75', false);
     $response->assertSee('--logo-tone: 1.25', false);

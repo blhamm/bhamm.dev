@@ -141,11 +141,6 @@ function typingComplete() {
 }
 
 function showScrollHelperText() {
-  const heroIdentity = document.querySelector('.hero-identity');
-  if (heroIdentity) {
-    gsap.fromTo(heroIdentity, { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.15, ease: 'power2.out' });
-  }
-
   const scrollHelperText = document.querySelector('.scroll-helper-text');
   if (scrollHelperText) {
     gsap.fromTo(scrollHelperText, { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, ease: 'circ' });
@@ -295,43 +290,27 @@ function cycleHeroText(firstDelay = null) {
 }
 
 function startHeroIntro() {
-  if (!terminal) {
-    gsap.set(heroText, { autoAlpha: 1 });
-    cycleHeroText();
-    return;
-  }
+  // The name and the opening line are already in the HTML and visible.
+  // Wait two frames so that paint can record them, then let the typewriter
+  // take over. Reduced motion leaves the finished line alone.
+  const begin = () => {
+    particlesOn = true;
 
-  const tl = gsap.timeline({
-    delay: 0.5,
-    onStart: () => {
-      particlesOn = true;
-    }
-  });
-
-  tl.fromTo(terminal, {
-    autoAlpha: 0,
-    y: 120,
-  }, {
-    autoAlpha: 1,
-    y: 0,
-    duration: 1.4,
-    ease: "back.out(1.7)"
-  });
-
-  tl.addLabel("settled", "+=0.2");
-
-  tl.add(() => {
     if (!avatarShown) {
       showAvatar();
       showScrollHelperText();
       avatarShown = true;
     }
-  }, "settled");
 
-  tl.add(() => {
-    gsap.to(heroText, { autoAlpha: 1, duration: 0.4 });
-    cycleHeroText(0.2); // Snappier first type after intro
-  }, "settled+=0.1");
+    if (reduceMotionQuery.matches) {
+      heroText.classList.add('visible');
+      return;
+    }
+
+    cycleHeroText(0.2);
+  };
+
+  requestAnimationFrame(() => requestAnimationFrame(begin));
 }
 
 if (heroText) {

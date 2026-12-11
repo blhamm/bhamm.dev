@@ -2,6 +2,32 @@
 
 use App\Models\Signee;
 
+it('renders the hero name and opening line in the initial html', function () {
+    $html = $this->get('/')->getContent();
+
+    expect($html)->toContain('Brandon Hamm')
+        ->and($html)->toContain("Hey, I'm Brandon.")
+        ->and($html)->toContain('Senior Product Engineer')
+        ->and($html)->toContain('id="hero-typing"');
+
+    preg_match('/<h1\b[^>]*id="hero-typing"[^>]*>/s', $html, $hero);
+    preg_match('/class="hero-identity[^"]*"/', $html, $identity);
+    preg_match('/class="terminal-window[^"]*"/', $html, $terminal);
+
+    expect($hero[0] ?? '')->not->toContain('opacity-0')
+        ->and($identity[0] ?? '')->not->toContain('opacity-0')
+        ->and($terminal[0] ?? '')->toContain('terminal-window')
+        ->and($terminal[0] ?? '')->not->toContain('opacity-0');
+});
+
+it('defers livewire and flux and loads the app script as a module', function () {
+    $html = $this->get('/')->getContent();
+
+    expect($html)->toContain('type="module"')
+        ->and($html)->toMatch('/<script[^>]*livewire[^>]*defer="true"/')
+        ->and($html)->toMatch('/<script defer src="[^"]*\/flux\/flux(?:\.min)?\.js/');
+});
+
 it('preloads the subset brand face and does not request a third-party font stylesheet', function () {
     $response = $this->get('/');
 

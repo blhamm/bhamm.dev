@@ -9,6 +9,7 @@ use Laravel\Pennant\Feature;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Ecdsa\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use Livewire\Livewire;
 use SocialiteProviders\Apple\Provider;
 use SocialiteProviders\Manager\SocialiteWasCalled;
 
@@ -41,6 +42,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // The guestbook needs Livewire, and Alpine (bundled with it) runs the
+        // header and the explorer. Defer the script so it is not render-blocking.
+        Livewire::useScriptTagAttributes(['defer' => true]);
+
         Event::listen(function (SocialiteWasCalled $event) {
             $event->extendSocialite('apple', Provider::class);
         });

@@ -197,9 +197,17 @@ canvas#particles {
   z-index: 0;
   pointer-events: none;
   background-color: var(--color-pale-night-white);
+  /* Hidden until app.js marks the canvas ready, so the hero is finished
+     without particles and they ease in afterwards. */
+  opacity: 0;
   /* One layer so a particle clear does not repaint the hero text with it.
      The old perspective / backface / will-change stack stays off. */
   transform: translateZ(0);
+}
+
+canvas#particles.is-ready {
+  opacity: 1;
+  transition: opacity 0.6s ease;
 }
 
 html.dark canvas#particles {
@@ -231,6 +239,10 @@ html.dark canvas#particles {
   .slow-spin,
   .marquee[data-running] > .marquee-track {
     animation: none;
+  }
+
+  canvas#particles.is-ready {
+    transition: none;
   }
 }
 
