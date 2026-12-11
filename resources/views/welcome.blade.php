@@ -23,7 +23,7 @@
 		$seoTitle = 'Brandon Hamm | Senior Product Engineer';
 		$seoDescription = 'Brandon Hamm is a full-stack product engineer building enterprise Laravel platforms: APIs, queues, observability and the frontend that ties them together.';
 		$seoUrl = rtrim(config('app.url'), '/').'/';
-		$seoImage = $seoUrl.'images/me2-1024.webp';
+		$seoImage = $seoUrl.'images/og.png';
 		$seoPerson = [
 			'@context' => 'https://schema.org',
 			'@type' => 'Person',
@@ -46,10 +46,12 @@
 	<meta property="og:description" content="{{ $seoDescription }}">
 	<meta property="og:url" content="{{ $seoUrl }}">
 	<meta property="og:image" content="{{ $seoImage }}">
-	<meta property="og:image:alt" content="Portrait of Brandon Hamm">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Brandon Hamm, Senior Product Engineer">
 	<meta property="profile:first_name" content="Brandon">
 	<meta property="profile:last_name" content="Hamm">
-	<meta name="twitter:card" content="summary">
+	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="{{ $seoTitle }}">
 	<meta name="twitter:description" content="{{ $seoDescription }}">
 	<meta name="twitter:image" content="{{ $seoImage }}">

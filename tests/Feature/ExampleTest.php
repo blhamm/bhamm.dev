@@ -107,6 +107,15 @@ it('returns a welcome page', function () {
     $response->assertSee('<meta name="description"', false);
     $response->assertSee('<link rel="canonical"', false);
     $response->assertSee('<meta property="og:image"', false);
+    $response->assertSee('content="summary_large_image"', false);
+    $response->assertSee('images/og.png', false);
+    $response->assertSee('og:image:width" content="1200"', false);
+    $response->assertSee('og:image:height" content="630"', false);
+    $response->assertSee('https://github.com/blhamm', false);
+    $response->assertSee('https://www.linkedin.com/in/blhamm/', false);
+    $response->assertSee('"sameAs":["https://github.com/blhamm","https://www.linkedin.com/in/blhamm/"]', false);
+    $og = getimagesize(public_path('images/og.png'));
+    expect($og[0])->toBe(1200)->and($og[1])->toBe(630);
     $response->assertSee('"@context":"https://schema.org","@type":"Person"', false);
     $response->assertSee('M3 14h3a2 2 0 0 1 2 2v3', false);
     $response->assertDontSee('airpods-max-midnight.svg', false);
