@@ -30,12 +30,42 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* Size-adjusted locals so the brand and sans faces swap in without a jump.
+   Percents are the web font's own metrics (ascender / unitsPerEm). */
 @font-face {
-    font-family: 'BrandDisplay';
-    src: url('../fonts/Iosevka-Regular.woff2') format('woff2');
+    font-family: "Brand Fallback";
+    src: local("ui-monospace"), local("SFMono-Regular"), local("Menlo"), local("Consolas"), local("Liberation Mono"), local("Courier New");
+    size-adjust: 85%;
+    ascent-override: 96.5%;
+    descent-override: 28.5%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "BrandDisplay";
+    src: url("../fonts/Iosevka-Latin.woff2") format("woff2");
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+FEFF;
+}
+
+@font-face {
+    font-family: "Sans Fallback";
+    src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"), local("Liberation Sans");
+    size-adjust: 100%;
+    ascent-override: 97%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Instrument Sans";
+    src: url("../fonts/InstrumentSans-Latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+FEFF;
 }
 
 @variant dark (&:where(.dark, .dark *));
@@ -122,7 +152,8 @@ html.lenis body {
   --color-blh-purple: #ba62fc;
   --color-blh-red: #f2416b;
 
-  --font-brand: "BrandDisplay", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "BrandDisplay", "Brand Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 html, body {

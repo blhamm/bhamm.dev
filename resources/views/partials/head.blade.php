@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="help" type="text/markdown" href="/llms.txt" />
 
-<link rel="preconnect" href="https://fonts.bunny.net" />
-<link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+{{-- Brand face is on the hero. Preload the subset so it does not wait behind the CSS. --}}
+<link rel="preload" href="{{ Vite::asset('resources/fonts/Iosevka-Latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])

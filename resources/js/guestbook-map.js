@@ -13,19 +13,33 @@ window.guestbookMap = function (points) {
         isActivated: false,
 
         /**
-         * MapKit builds a WebGL map and keeps its own work running, so the
-         * map waits until the guestbook is about a screen away. Building it
-         * on page load stalled the hero on iPhone while the user was nowhere
-         * near the map.
+         * MapKit builds a WebGL map and then keeps fetching tiles, so it stays
+         * unloaded until the guestbook is actually on screen, or until the
+         * visitor clicks the map (the overlay sets isActivated).
          */
         init() {
-            this.visibilityObserver = new IntersectionObserver((entries) => {
-                if (!entries.some((entry) => entry.isIntersecting)) return;
+            const start = () => {
+                if (this.map || this._starting) return;
 
-                this.visibilityObserver.disconnect();
+                this._starting = true;
+                this.visibilityObserver?.disconnect();
                 this.visibilityObserver = null;
                 this.mountMap();
-            }, { rootMargin: '100% 0px' });
+            };
+
+            this.$watch('isActivated', (active) => {
+                if (active) start();
+            });
+
+            if (typeof IntersectionObserver === 'undefined') {
+                start();
+
+                return;
+            }
+
+            this.visibilityObserver = new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) start();
+            }, { rootMargin: '0px', threshold: 0.05 });
             this.visibilityObserver.observe(this.$el);
         },
 
