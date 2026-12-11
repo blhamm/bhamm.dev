@@ -19,7 +19,7 @@
             const elephant = this.$refs.elephant;
             const elephantImg = this.$refs.elephantImg;
             const maskScale = { value: 1 };
-            const cover = this.$refs.shipCover;
+            const maskFocus = { x: 1000, y: 500 };
             // Soles sit on the last opaque row of fast_elephant.webp (1963 / 1964).
             const FOOT_Y_RATIO = 1963 / 1964;
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,12 +27,117 @@
 
             const setMaskTransform = () => {
                 const value = Math.round(maskScale.value * 10000) / 10000;
-                if (value === lastMaskScale) return;
-                lastMaskScale = value;
+                const fx = Math.round(maskFocus.x * 100) / 100;
+                const fy = Math.round(maskFocus.y * 100) / 100;
+                const key = `${value}:${fx}:${fy}`;
+                if (key === lastMaskScale) return;
+                lastMaskScale = key;
                 maskText.setAttribute(
                     'transform',
-                    `translate(1000 500) scale(${value}) translate(-1000 -500)`,
+                    `translate(1000 500) scale(${value}) translate(${-fx} ${-fy})`,
                 );
+            };
+
+            // The I is a slab serif: its advance and serifs are much wider
+            // than the vertical stem. textLength also parks that stem off the
+            // center of its cell in WebKit, so the zoom has to target the
+            // stem itself. Characters are placed explicitly across the same
+            // width the word used to get from textLength.
+            const layoutWord = (textEl, textWidth) => {
+                if (!textEl) return null;
+                const fontSize = parseFloat(textEl.getAttribute('font-size')) || 0;
+                const family = getComputedStyle(textEl).fontFamily;
+                const label = 'SHIP IT!';
+                const chars = [...label];
+                const sample = 200;
+                const canvas = document.createElement('canvas');
+                canvas.width = 400;
+                canvas.height = 400;
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#000';
+                ctx.font = `900 ${sample}px ${family}`;
+                ctx.fillText('I', 40, 300);
+                const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let stemRun = Infinity;
+                let stemMid = 40;
+                let top = null;
+                let bot = null;
+                for (let y = 0; y < canvas.height; y++) {
+                    let left = null;
+                    let right = null;
+                    for (let x = 0; x < canvas.width; x++) {
+                        if (pixels[(y * canvas.width + x) * 4] < 128) {
+                            if (left === null) left = x;
+                            right = x;
+                        }
+                    }
+                    if (left === null) continue;
+                    if (top === null) top = y;
+                    bot = y;
+                    const run = right - left + 1;
+                    if (run < stemRun) {
+                        stemRun = run;
+                        stemMid = (left + right) / 2;
+                    }
+                }
+                ctx.font = `900 ${fontSize}px ${family}`;
+                const advances = chars.map((ch) => ctx.measureText(ch).width);
+                const natural = advances.reduce((sum, w) => sum + w, 0) || textWidth || 1;
+                const spread = textWidth / natural;
+                let cursor = 1000 - textWidth / 2;
+                const origins = advances.map((w) => {
+                    const x = cursor;
+                    cursor += w * spread;
+                    return x;
+                });
+                const index = label.lastIndexOf('I');
+                const stemW = (Number.isFinite(stemRun) ? stemRun : sample * 0.15) * (fontSize / sample);
+                const stemH = (top === null ? sample * 0.7 : bot - top + 1) * (fontSize / sample);
+                const stemOffset = (stemMid - 40) * (fontSize / sample);
+
+                textEl.removeAttribute('textLength');
+                textEl.removeAttribute('lengthAdjust');
+                textEl.removeAttribute('dy');
+                textEl.setAttribute('text-anchor', 'start');
+                textEl.textContent = '';
+                const ns = 'http://www.w3.org/2000/svg';
+                chars.forEach((ch, i) => {
+                    const span = document.createElementNS(ns, 'tspan');
+                    span.setAttribute('x', origins[i]);
+                    span.setAttribute('y', '500');
+                    span.textContent = ch;
+                    textEl.appendChild(span);
+                });
+
+                return {
+                    x: origins[index] + stemOffset,
+                    y: 500,
+                    stemW,
+                    stemH,
+                };
+            };
+
+            const measureStem = () => {
+                const text = maskText.querySelector('text');
+                const svg = text?.ownerSVGElement;
+                const placed = layoutWord(text, parseFloat(text?.dataset.textWidth) || 0);
+                if (!text || !svg || !placed || !placed.stemW) {
+                    return { scale: 24, x: 1000, y: 500 };
+                }
+                const ext = text.getNumberOfChars() > 5 ? text.getExtentOfChar(5) : null;
+                const vb = svg.viewBox.baseVal;
+                const fit = Math.max(svg.clientWidth / vb.width, svg.clientHeight / vb.height) || 1;
+                const visW = svg.clientWidth / fit;
+                const visH = svg.clientHeight / fit;
+                const margin = 1.25;
+
+                return {
+                    scale: Math.max(visW / placed.stemW, visH / placed.stemH) * margin,
+                    x: placed.x,
+                    y: ext ? ext.y + ext.height / 2 : placed.y,
+                };
             };
 
             const headerClearancePx = () => {
@@ -63,8 +168,8 @@
                     const text = group?.querySelector('text');
                     if (!text) return;
                     text.setAttribute('font-size', fontSize);
-                    text.setAttribute('textLength', textWidth.toFixed(2));
-                    text.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+                    text.dataset.textWidth = textWidth.toFixed(2);
+                    layoutWord(text, parseFloat(text.dataset.textWidth));
                 });
             };
 
@@ -103,9 +208,10 @@
 
             const settleFinale = () => {
                 maskScale.value = 1;
+                maskFocus.x = 1000;
+                maskFocus.y = 500;
+                lastMaskScale = Number.NaN;
                 setMaskTransform();
-                cover.setAttribute('opacity', '0');
-                cover.style.opacity = '0';
                 gsap.set(container, {
                     scale: 1,
                     y: window.innerWidth < 768 ? '4rem' : '10rem',
@@ -123,10 +229,9 @@
                 return;
             }
 
-            // Build the pin only once the finale is close. The word stays at
-            // its final size the whole time; a cover in the mask (not a scaled
-            // glyph) is what makes the gradient a solid fill. Zooming into the
-            // counter of the P left a dark notch and a slanted edge.
+            // Build the pin only once the finale is close, so a huge glyph is
+            // not the LCP element while the visitor is still on the hero.
+            // The zoom then starts inside the I stem instead of the P's counter.
             maskScale.value = 1;
             lastMaskScale = Number.NaN;
             fitShipIt();
@@ -229,20 +334,36 @@
                 0,
             );
 
-            // The cover punches the whole frame out of the dark overlay, so the
-            // gradient is solid while the frame zooms out. It fades once the
-            // frame has settled and the word is already at its final size.
-            // The attribute and the style are both written: WebKit reads the
-            // presentation attribute inside a mask, Chromium reads the style.
-            const coverFade = { opacity: 1 };
-            const applyCover = () => {
-                const value = String(coverFade.opacity);
-                cover.setAttribute('opacity', value);
-                cover.style.opacity = value;
-            };
-            tl.fromTo(coverFade, { opacity: 1 }, { opacity: 1, duration: 0.9, ease: 'none', onUpdate: applyCover }, 0);
-            tl.to(coverFade, { opacity: 0, duration: 1.2, ease: 'power2.inOut', onUpdate: applyCover }, 0.9);
-            applyCover();
+            // Hold the view inside the stem while the frame zooms out to the
+            // card, then fly back to the whole word. Edges arriving after this
+            // are the fly-through; the opening frame stays solid.
+            const stem = measureStem();
+            maskScale.value = stem.scale;
+            maskFocus.x = stem.x;
+            maskFocus.y = stem.y;
+            lastMaskScale = Number.NaN;
+            setMaskTransform();
+            // .to(), not fromTo: a fromTo that starts later renders its end
+            // value until the tween begins, which put the word back at 1x.
+            // The aim stays on the stem until the letters are nearly full size.
+            // Sliding it earlier, while still zoomed in, lands in the gap
+            // beside the stem and the frame goes dark.
+            tl.to(maskScale, {
+                value: 1,
+                duration: 1.5,
+                ease: 'power2.inOut',
+                immediateRender: false,
+                onUpdate: setMaskTransform,
+            }, 0.8);
+            tl.to(maskFocus, {
+                x: 1000,
+                y: 500,
+                duration: 0.2,
+                ease: 'power1.inOut',
+                immediateRender: false,
+                onUpdate: setMaskTransform,
+            }, 2.1);
+            setMaskTransform();
 
             // Final image settling zoom (0.8 -> 2.3)
             tl.to(
@@ -370,8 +491,6 @@
                                 SHIP IT!
                             </text>
                         </g>
-                        {{-- Black in a luminance mask hides the dark overlay, so this rect is a solid window onto the gradient. Opacity 0 is the finished word. --}}
-                        <rect x-ref="shipCover" x="-400" y="-400" width="2800" height="1800" fill="black" opacity="0"/>
                     </mask>
                 </defs>
                 {{-- currentColor resolves to the theme bg colors via Tailwind classes --}}

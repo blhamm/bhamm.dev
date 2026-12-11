@@ -25,8 +25,10 @@ it('returns a welcome page', function () {
     $response->assertSee('sizes="(min-width: 768px) 208px, 128px"', false);
     expect(file_exists(public_path('images/fast_elephant-768.webp')))->toBeTrue();
     $response->assertSee('const maskScale = { value: 1 };', false);
-    $response->assertSee('x-ref="shipCover"', false);
-    $response->assertSee("cover.setAttribute('opacity', value);", false);
+    $response->assertSee('const maskFocus = { x: 1000, y: 500 };', false);
+    $response->assertSee('visW / placed.stemW', false);
+    $response->assertSee('label.lastIndexOf(\'I\')', false);
+    $response->assertDontSee('x-ref="shipCover"', false);
     $response->assertDontSee('maskScale.value = 16', false);
     $response->assertSee('scrub: 0.2,', false);
     $response->assertSee('Math.round(window.innerHeight * 1.5)', false);
@@ -41,7 +43,7 @@ it('returns a welcome page', function () {
     $response->assertSee('const FOOT_Y_RATIO = 1963 / 1964;', false);
     $response->assertSee('alignElephantFeet', false);
     $response->assertSee('const fitShipIt = () =>', false);
-    $response->assertSee("text.setAttribute('textLength', textWidth.toFixed(2));", false);
+    $response->assertSee('text.dataset.textWidth = textWidth.toFixed(2);', false);
     $response->assertDontSee('text-[120px]', false);
     $response->assertSee('window.innerWidth < 1024', false);
     $response->assertSee('window.innerWidth >= 1024', false);
