@@ -2,7 +2,18 @@ import { onMotionTier } from '@/performance.js';
 
 const canvas = document.getElementById('particles');
 const ctx = canvas ? canvas.getContext('2d') : null;
-const DPR = Math.min(window.devicePixelRatio || 1, 2);
+const smallScreenQuery = window.matchMedia('(max-width: 767px)');
+
+function hardwareIsLowPower() {
+	if (navigator.connection?.saveData) return true;
+	if (navigator.deviceMemory && navigator.deviceMemory <= 4) return true;
+	if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) return true;
+	return false;
+}
+
+// A full-resolution canvas is what stalls the GPU on a phone. Cap the
+// backing store, and the body count, on small or low-power devices.
+const DPR = Math.min(window.devicePixelRatio || 1, (smallScreenQuery.matches || hardwareIsLowPower()) ? 1 : 2);
 const BASE_SPEED = 1 * DPR;
 const SPEED_MULTIPLIER = 60;
 const SPEED_VARIATION = 1.25 * DPR;
@@ -10,9 +21,18 @@ const PARTICLE_MAX = 184; // Optimized for reduced CPU/battery usage
 // Lite keeps the same feel with fewer bodies. Collisions scale with density,
 // so this trims more than a third of the physics as well as the draws.
 const PARTICLE_MAX_LITE = 120;
+const PARTICLE_MAX_SMALL = 48;
+const PARTICLE_MAX_LOW = 64;
 const PARTICLE_SPAWN_RATE = (1000 / 60);
 let particleMax = PARTICLE_MAX;
 let burstMax = particleMax * 2;
+
+function capFor(tier) {
+	let max = tier === 'lite' ? PARTICLE_MAX_LITE : PARTICLE_MAX;
+	if (smallScreenQuery.matches) max = Math.min(max, PARTICLE_MAX_SMALL);
+	else if (hardwareIsLowPower() || tier === 'lite') max = Math.min(max, PARTICLE_MAX_LOW);
+	return max;
+}
 const CELL_SIZE = 80 * DPR;
 const particleBitmapCache = new Map();
 const BITMAP_WARMUP_BATCH_SIZE = 2;
@@ -61,8 +81,14 @@ let grid = [];
 let particleSpawnAccumulator = 0;
 let particles = new Array(PARTICLE_MAX * 2);
 
+let currentTier = 'full';
 onMotionTier((tier) => {
-	particleMax = tier === 'lite' ? PARTICLE_MAX_LITE : PARTICLE_MAX;
+	currentTier = tier;
+	particleMax = capFor(tier);
+	burstMax = particleMax * 2;
+});
+smallScreenQuery.addEventListener?.('change', () => {
+	particleMax = capFor(currentTier);
 	burstMax = particleMax * 2;
 });
 let particleCount = 0;
@@ -73,6 +99,7 @@ let lastTime = 16.66;
 let cw = 0;
 let ch = 0;
 let isHeroVisible = true;
+let tabVisible = document.visibilityState !== 'hidden';
 const reduceMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 let bitmapWarmupFrame = null;
 let bitmapWarmupIndex = 0;
@@ -90,6 +117,11 @@ if (heroEl && typeof IntersectionObserver !== 'undefined') {
 	}, { threshold: 0 });
 	heroObserver.observe(heroEl);
 }
+
+document.addEventListener('visibilitychange', () => {
+	tabVisible = document.visibilityState !== 'hidden';
+	if (tabVisible && reduceMotionQuery?.matches) staticDrawn = false;
+});
 
 /** Whether the hero is on screen, shared so app.js needs no second observer. */
 export function heroInView() {
@@ -402,7 +434,7 @@ function drawStaticField() {
 }
 
 export function particleUp(deltaTime = 0, trace = false) {
-	if (!ctx || !isHeroVisible) return;
+	if (!ctx || !isHeroVisible || !tabVisible) return;
 
 	if (reduceMotionQuery?.matches) {
 		physicsAccumulator = 0;

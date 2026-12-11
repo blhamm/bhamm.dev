@@ -55,6 +55,16 @@ it('keeps a signed-in guestbook page out of the back-forward cache', function ()
     expect((string) $response->headers->get('Cache-Control'))->toContain('no-store');
 });
 
+it('caps hero particles on small or low-power devices and pauses them while hidden', function () {
+    $source = file_get_contents(resource_path('js/particles.js'));
+
+    expect($source)->toContain('PARTICLE_MAX_SMALL = 48')
+        ->and($source)->toContain('PARTICLE_MAX_LOW = 64')
+        ->and($source)->toContain('!tabVisible')
+        ->and($source)->toContain("visibilityState !== 'hidden'")
+        ->and($source)->toContain('!isHeroVisible || !tabVisible');
+});
+
 it('starts MapKit when the guestbook is on screen or clicked, not a viewport early', function () {
     $source = file_get_contents(resource_path('js/guestbook-map.js'));
 
