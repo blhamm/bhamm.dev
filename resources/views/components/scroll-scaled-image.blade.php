@@ -120,6 +120,21 @@
                 return;
             }
 
+            // The 16x mask is large enough that Chrome counts the SVG text as
+            // the LCP element while the visitor is still on the hero. Keep the
+            // final size until the finale is close, then build the pin.
+            maskScale.value = 1;
+            lastMaskScale = Number.NaN;
+            fitShipIt();
+            setMaskTransform();
+
+            let finaleBooted = false;
+            const bootFinale = () => {
+            if (finaleBooted) return;
+            finaleBooted = true;
+            maskScale.value = 16;
+            lastMaskScale = Number.NaN;
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: wrapper,
@@ -273,11 +288,20 @@
             // page while it was scrolling. app.js refreshes once on load.
             requestAnimationFrame(alignElephantFeet);
             alignElephantFeet();
+            };
+
+            const armFinale = () => {
+                if (wrapper.getBoundingClientRect().top > window.innerHeight * 1.5) return;
+                window.removeEventListener('scroll', armFinale);
+                bootFinale();
+            };
+            window.addEventListener('scroll', armFinale, { passive: true });
+            armFinale();
         },
     }"
     {{-- On wide screens the zoom-out is clipped to the frame rails, so the
          full-bleed start never runs across them. Vertically it is left open. --}}
-    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-x-clip md:min-h-screen min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]"
+    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-x-clip overflow-y-hidden md:min-h-screen min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]"
     {{ $attributes }}
 >
     <div
@@ -323,7 +347,7 @@
                                 text-anchor="middle"
                                 dy=".35em"
                                 fill="black"
-                                font-size="300"
+                                font-size="24"
                                 font-weight="900"
                                 style="
                                     font-family:
@@ -360,7 +384,7 @@
                         y="500"
                         text-anchor="middle"
                         dy=".35em"
-                        font-size="300"
+                        font-size="24"
                         font-weight="900"
                         style="
                             font-family:

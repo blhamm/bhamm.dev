@@ -30,7 +30,7 @@ it('returns a welcome page', function () {
     $response->assertSee('if (reduceMotion)', false);
     $response->assertSee("matchMedia('(prefers-reduced-motion: reduce)')", false);
     $response->assertDontSee('clamp(+=350%)', false);
-    $response->assertSee('overflow-x-clip md:min-h-screen', false);
+    $response->assertSee('overflow-x-clip overflow-y-hidden md:min-h-screen', false);
     $response->assertSeeInOrder(['id="about"', '-mt-16 mb-12', 'id="experience"', 'id="expertise"', 'id="guestbook"', 'id="kit"', 'alt="Ship It!"', '<footer'], false);
     $response->assertSee('const renderRun = (progress) =>', false);
     $response->assertDontSee('elephantBob.style.transform', false);
