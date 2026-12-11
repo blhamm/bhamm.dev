@@ -124,7 +124,7 @@
 							<div class="flex flex-col justify-center">
 								{{-- Two typed lines, one heading: the second picks up the caret once the first is typed. --}}
 								<h2 class="text-pale-night-black dark:text-pale-night-white mb-5 flex flex-col items-start text-xl font-bold md:text-4xl">
-									<span class="typing-animation">I design it, build it,</span>
+									<span class="typing-animation visible">I design it, build it,</span>
 									<span class="typing-animation typing-continuation caret-off">and keep it running.</span>
 								</h2>
 								<p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7 text-pretty">
@@ -210,7 +210,7 @@
 			<section id="expertise" class="relative mb-12">
 				<div class="relative overflow-hidden">
 					<div class="mx-auto mb-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-						<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white relative z-10 text-xl font-bold md:text-3xl">
+						<h2 class="typing-animation visible text-pale-night-black dark:text-pale-night-white relative z-10 text-xl font-bold md:text-3xl">
 							Core Expertise & Systems
 						</h2>
 					</div>
@@ -233,7 +233,7 @@
 			{{-- mb-12 beats space-y-24 so the rule below is the grid's bottom line. --}}
 			<div class="relative mx-auto mb-12 w-full max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
 				<section id="kit" class="space-y-8">
-					<h2 class="typing-animation text-pale-night-black dark:text-pale-night-white text-xl font-bold md:text-3xl">
+					<h2 class="typing-animation visible text-pale-night-black dark:text-pale-night-white text-xl font-bold md:text-3xl">
 						My Tool Kit
 					</h2>
 					<x-gsap-wrapper animation="scale-up" :scrub="true" end="top 45%">

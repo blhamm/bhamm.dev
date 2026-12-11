@@ -72,7 +72,7 @@ new class extends Component {
 <div class="space-y-8">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 relative" id="guestbook-header">
         <div class="relative z-10">
-            <h2 class="typing-animation text-pale-night-black dark:text-pale-night-white text-xl font-bold md:text-3xl">
+            <h2 class="typing-animation visible text-pale-night-black dark:text-pale-night-white text-xl font-bold md:text-3xl">
                 @if($authenticated)
                     Thanks, {{ $signee->first_name }}
                 @else

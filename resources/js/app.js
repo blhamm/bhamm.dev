@@ -359,52 +359,8 @@ if (terminalWrapper) {
   });
 }
 
-/**
- * Seconds per character for section headings. The hero keeps typeText's
- * slower default; headings are read while scrolling, so they type faster.
- */
-const SECTION_CHAR_DELAY = 0.045;
-
-/**
- * Types a section heading. A .typing-continuation sibling is a second line of
- * the same heading: it waits clipped, without a caret, then takes the caret
- * over once the first line is typed.
- */
-function typeHeading(el) {
-  const continuation = el.nextElementSibling?.classList.contains('typing-continuation')
-    ? el.nextElementSibling
-    : null;
-
-  if (!continuation) {
-    typeText(el, null, 0.2, null, SECTION_CHAR_DELAY);
-
-    return;
-  }
-
-  const secondLine = typeText(continuation, null, 0.1, null, SECTION_CHAR_DELAY);
-  secondLine.pause();
-  continuation.classList.add('caret-off');
-  el.classList.remove('caret-off');
-
-  typeText(el, () => {
-    el.classList.add('caret-off');
-    continuation.classList.remove('caret-off');
-    secondLine.restart(true);
-  }, 0.2, null, SECTION_CHAR_DELAY);
-}
-
-// Section headings typing
-const sectionHeadings = document.querySelectorAll('.typing-animation:not(#hero-typing):not(.typing-continuation)');
-sectionHeadings.forEach((el) => {
-  ScrollTrigger.create({
-    trigger: el,
-    start: 'top 85%',
-    onEnter: () => typeHeading(el), // shorter delay for sections
-    onEnterBack: () => typeHeading(el),
-  });
-});
-
-// main loop is now handled by gsap.ticker above
+// Section headings keep the prompt and caret as a static motif. Only the
+// hero line types. main loop is handled by gsap.ticker above.
 
 // Initialize Expertise animations
 initExpertiseAnimations();

@@ -167,7 +167,7 @@ it('returns a welcome page', function () {
     $response->assertSeeInOrder([
         'pt-16 sm:px-6 md:pt-24 lg:px-8">',
         'id="about"',
-        '<span class="typing-animation">I design it, build it,</span>',
+        '<span class="typing-animation visible">I design it, build it,</span>',
         '<span class="typing-animation typing-continuation caret-off">and keep it running.</span>',
         'Building for the web since 2008',
         'enterprise Laravel platforms',
@@ -188,6 +188,9 @@ it('returns a welcome page', function () {
         'alt="Brandon Hamm"',
     ], false);
     $response->assertDontSee('About Me');
+    $response->assertSee('typing-animation visible text-pale-night-black', false);
+    expect(file_get_contents(resource_path('js/app.js')))->not->toContain('typeHeading')
+        ->and(file_get_contents(resource_path('js/app.js')))->toContain('cycleHeroText');
     $response->assertDontSee('about-portrait', false);
     $response->assertDontSee('dot-matrix-container', false);
     $response->assertDontSee('avatar-container', false);
