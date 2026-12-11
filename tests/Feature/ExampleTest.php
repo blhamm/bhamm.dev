@@ -148,6 +148,8 @@ it('returns a welcome page', function () {
     $response->assertSee('Deploy-Aware Dashboards');
     $response->assertSee('x-bind:data-current="currentSection === \'expertise\'"', false);
     $response->assertSee("['hero', 'about', 'expertise', 'guestbook', 'kit']", false);
+    $response->assertSee('section.getBoundingClientRect().top <= line', false);
+    $response->assertDontSee("rootMargin: '-45% 0px -50% 0px'", false);
     $response->assertSeeInOrder(['href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10', 'href="#kit" class="h-10', 'href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10', 'href="#kit" class="h-10'], false);
     $response->assertSee('x-on:keydown.escape.window="mobileMenuOpen = false"', false);
     $response->assertSee('fixed inset-0 top-16 z-40 bg-black/45 md:hidden', false);

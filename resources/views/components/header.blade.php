@@ -1,15 +1,27 @@
 <header
     x-data="{
         mobileMenuOpen: false,
-        currentSection: null,
+        currentSection: 'hero',
         init() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => { if (entry.isIntersecting) this.currentSection = entry.target.id; });
-            }, { rootMargin: '-45% 0px -50% 0px' });
-            ['hero', 'about', 'expertise', 'guestbook', 'kit'].forEach((id) => {
-                const section = document.getElementById(id);
-                if (section) observer.observe(section);
-            });
+            const ids = ['hero', 'about', 'expertise', 'guestbook', 'kit'];
+            // The last section whose top has crossed the marker wins. An
+            // intersection observer let a later callback paint Home again
+            // while the SHIP IT finale (which has no nav item) was on screen.
+            const update = () => {
+                const line = window.innerHeight * 0.4;
+                let current = 'hero';
+                for (const id of ids) {
+                    const section = document.getElementById(id);
+                    if (section && section.getBoundingClientRect().top <= line) {
+                        current = id;
+                    }
+                }
+                this.currentSection = current;
+            };
+            update();
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            document.addEventListener('scroll', update, { passive: true, capture: true });
         },
     }"
     x-on:keydown.escape.window="mobileMenuOpen = false"
