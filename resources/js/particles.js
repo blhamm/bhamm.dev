@@ -67,6 +67,7 @@ onMotionTier((tier) => {
 });
 let particleCount = 0;
 let needsClear = true;
+let staticDrawn = false;
 let mouse = { x: null, y: null };
 let lastTime = 16.66;
 let cw = 0;
@@ -215,6 +216,7 @@ function resizeCanvas() {
 	initGrid();
 	resetBitmapWarmup();
 	scheduleBitmapWarmup();
+	staticDrawn = false;
 }
 
 resizeCanvas();
@@ -377,16 +379,34 @@ function tracePerformance(end, start) {
 	}
 }
 
+function drawStaticField() {
+	if (!ctx || !cw || !ch) return;
+
+	ctx.clearRect(0, 0, cw, ch);
+	ctx.globalAlpha = 0.55;
+
+	for (let i = 0; i < 16; i++) {
+		const txt = decodeEscapes(PARTICLE_CHARS[i % PARTICLE_CHARS.length]);
+		const bitmap = getParticleBitmap(txt);
+		if (!bitmap) continue;
+
+		const x = (i * 137 + 40) % Math.max(cw - bitmap.width, 1);
+		const y = (i * 89 + 24) % Math.max(ch - bitmap.height, 1);
+		ctx.drawImage(bitmap, x, y);
+	}
+
+	ctx.globalAlpha = 1;
+	staticDrawn = true;
+	needsClear = false;
+	particleCount = 0;
+}
+
 export function particleUp(deltaTime = 0, trace = false) {
 	if (!ctx || !isHeroVisible) return;
 
 	if (reduceMotionQuery?.matches) {
 		physicsAccumulator = 0;
-		if (particleCount !== 0 || needsClear) {
-			particleCount = 0;
-			ctx.clearRect(0, 0, cw, ch);
-			needsClear = false;
-		}
+		if (!staticDrawn) drawStaticField();
 		return;
 	}
 	
@@ -437,7 +457,7 @@ export function particleUp(deltaTime = 0, trace = false) {
 
 
 export function emitParticles(x = null, y = null) {
-	if (!ctx) return;
+	if (!ctx || reduceMotionQuery?.matches) return;
 	if (particleCount < burstMax) {
 		const originX = x ?? (mouse.x !== null ? mouse.x : cw / 2);
 		const originY = y ?? (mouse.y !== null ? mouse.y : ch / 2);
@@ -598,6 +618,10 @@ function warmParticleBitmapBatch() {
 		scheduleBitmapWarmup();
 	} else {
 		bitmapWarmupComplete = true;
+		if (reduceMotionQuery?.matches) {
+			staticDrawn = false;
+			drawStaticField();
+		}
 	}
 }
 

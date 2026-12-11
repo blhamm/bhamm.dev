@@ -100,15 +100,33 @@
 
             let currentDirection = 1;
 
+            const settleFinale = () => {
+                maskScale.value = 1;
+                setMaskTransform();
+                gsap.set(container, {
+                    scale: 1,
+                    y: window.innerWidth < 768 ? '4rem' : '10rem',
+                    transformOrigin: 'top center',
+                });
+                gsap.set(img, { scale: 1, yPercent: 0 });
+                gsap.set(elephant, { autoAlpha: 0 });
+                alignElephantFeet();
+            };
+
+            if (reduceMotion) {
+                settleFinale();
+                elephantImg?.addEventListener('load', () => requestAnimationFrame(settleFinale));
+                window.addEventListener('resize', () => requestAnimationFrame(settleFinale), { passive: true });
+                return;
+            }
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: wrapper,
                     start: 'top top',
-                    // Phones get half the pinned scroll: the same beats, without
-                    // ~3000px of thumb-scrolling through a flat gradient. clamp()
-                    // ends the pin at the page bottom, since this is the last
-                    // section and a short phone layout can run out of scroll first.
-                    end: () => (window.innerWidth < 768 ? 'clamp(+=175%)' : 'clamp(+=350%)'),
+                    // About a screen and a half of pinned scroll, on every
+                    // width. The old 175% / 350% run was most of the page.
+                    end: () => `+=${Math.round(window.innerHeight * 1.5)}`,
                     // A short catch-up instead of 1:1. Safari moves scroll in whole
                     // pixels, and each pixel moves the elephant 2-3px, so a 1:1 scrub
                     // steps visibly as Lenis eases to a stop. 0.2s hides the steps

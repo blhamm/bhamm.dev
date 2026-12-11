@@ -6,6 +6,8 @@
 <div
     x-data="{
     init() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
         const content = this.$refs.content;
         const start = () => {
             if (this.$el.dataset.running) return;

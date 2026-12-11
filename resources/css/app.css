@@ -228,7 +228,8 @@ html.dark canvas#particles {
 @media (prefers-reduced-motion: reduce) {
   .header-dev,
   .typing-animation::after,
-  .slow-spin {
+  .slow-spin,
+  .marquee[data-running] > .marquee-track {
     animation: none;
   }
 }
