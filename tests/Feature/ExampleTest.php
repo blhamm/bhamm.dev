@@ -148,7 +148,12 @@ it('returns a welcome page', function () {
     $response->assertSee('Deploy-Aware Dashboards');
     $response->assertSee('x-bind:data-current="currentSection === \'expertise\'"', false);
     $response->assertSee("['hero', 'about', 'expertise', 'guestbook', 'kit']", false);
-    $response->assertSeeInOrder(['href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10', 'href="#kit" class="h-10', 'href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10'], false);
+    $response->assertSeeInOrder(['href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10', 'href="#kit" class="h-10', 'href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10', 'href="#kit" class="h-10'], false);
+    $response->assertSee('x-on:keydown.escape.window="mobileMenuOpen = false"', false);
+    $response->assertSee('fixed inset-0 top-16 z-40 bg-black/45 md:hidden', false);
+    $response->assertSee('bg-pale-night-white shadow-xl md:hidden dark:border-zinc-800 dark:bg-pale-night-darker', false);
+    $response->assertDontSee('bg-pale-night-white/95', false);
+    expect(substr_count($response->getContent(), 'My Tools'))->toBe(2);
     $response->assertSee('GitHub Actions');
     foreach (['laravel', 'api', 'database', 'observability', 'devops', 'engineering', 'frontend'] as $area) {
         $response->assertDontSee('data-modal="'.$area.'-modal"', false);

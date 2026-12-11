@@ -12,6 +12,7 @@
             });
         },
     }"
+    x-on:keydown.escape.window="mobileMenuOpen = false"
     class="sticky top-0 z-50 w-full"
 >
     {{-- The borders live on the frosted layer, so its background and blur sit
@@ -57,7 +58,14 @@
         </div>
     </div>
 
-    {{-- Mobile Menu --}}
+    {{-- Scrim over the page, then a solid panel. The old translucent panel let the page show through. --}}
+    <div
+        x-show="mobileMenuOpen"
+        x-cloak
+        x-transition.opacity
+        class="fixed inset-0 top-16 z-40 bg-black/45 md:hidden"
+        x-on:click="mobileMenuOpen = false"
+    ></div>
     <div
         x-show="mobileMenuOpen"
         x-transition:enter="transition ease-out duration-300"
@@ -67,7 +75,7 @@
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-4"
         @click.away="mobileMenuOpen = false"
-        class="bg-pale-night-white/95 dark:bg-pale-night-darker/95 absolute top-full left-0 z-20 w-full border-b border-zinc-200 shadow-xl backdrop-blur-xl md:hidden dark:border-zinc-800"
+        class="absolute top-full left-0 z-50 w-full border-b border-zinc-200 bg-pale-night-white shadow-xl md:hidden dark:border-zinc-800 dark:bg-pale-night-darker"
         x-cloak
     >
         <flux:navlist variant="outline" class="space-y-6 px-6 py-12">
@@ -79,6 +87,8 @@
                 Expertise</flux:navlist.item>
             <flux:navlist.item href="#guestbook" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
                 Guestbook</flux:navlist.item>
+            <flux:navlist.item href="#kit" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
+                My Tools</flux:navlist.item>
         </flux:navlist>
     </div>
 </header>
