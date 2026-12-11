@@ -162,7 +162,7 @@ it('returns a welcome page', function () {
         'Shipping for the web',
         '2008',
         'Client launches',
-        'Fortune 500',
+        'Enterprise',
         'Idea to launch',
         '0 → 1',
         'Ownership',

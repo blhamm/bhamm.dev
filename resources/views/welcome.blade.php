@@ -135,7 +135,7 @@
 								<dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-[max-content_max-content] md:gap-x-14 xl:grid-cols-[repeat(4,max-content)] xl:gap-x-10 py-6">
 									@foreach ([
 										['value' => '2008', 'label' => 'Shipping for the web'],
-										['value' => 'Fortune 500', 'label' => 'Client launches'],
+										['value' => 'Enterprise', 'label' => 'Client launches'],
 										['value' => '0 → 1', 'label' => 'Idea to launch'],
 										['value' => 'End to end', 'label' => 'Ownership'],
 									] as $stat)
