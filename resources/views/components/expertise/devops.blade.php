@@ -1,10 +1,27 @@
-{{-- Delivery: the pipeline checks off each stage, then a rolling deploy swaps pods one at a time. --}}
+{{-- Delivery: the pipeline checks off each stage, then a rolling deploy swaps pods one at a time.
+     Each ops-segment stops at a circle's edge. The static drawing is the finished pipeline. --}}
+@php
+    $opsStages = [24, 61.33, 98.67, 136];
+    $opsRadius = 7;
+    $opsLead = 8;
+    $opsSegments = [[$opsLead, $opsStages[0] - $opsRadius]];
+
+    foreach ($opsStages as $opsIndex => $opsStage) {
+        if ($opsIndex === 0) {
+            continue;
+        }
+
+        $opsSegments[] = [$opsStages[$opsIndex - 1] + $opsRadius, $opsStage - $opsRadius];
+    }
+@endphp
 <div class="expertise-animation-container absolute inset-0 text-[#5a8a1f] dark:text-pale-night-green" data-type="devops">
     <svg viewBox="0 0 160 160" class="size-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="24" y1="30" x2="136" y2="30" stroke="currentColor" stroke-width="1.5" class="opacity-20"/>
-        <line class="ops-progress" x1="24" y1="30" x2="136" y2="30" stroke="currentColor" stroke-width="1.75" pathLength="1"/>
+        <line x1="{{ $opsLead }}" y1="30" x2="136" y2="30" stroke="currentColor" stroke-width="1.5" class="opacity-20"/>
+        @foreach ($opsSegments as [$opsFrom, $opsTo])
+            <line class="ops-segment" x1="{{ $opsFrom }}" y1="30" x2="{{ $opsTo }}" y2="30" stroke="currentColor" stroke-width="1.75" pathLength="1"/>
+        @endforeach
 
-        @foreach ([24, 61.33, 98.67, 136] as $x)
+        @foreach ($opsStages as $x)
             <g class="ops-stage">
                 <circle cx="{{ $x }}" cy="30" r="7" stroke="currentColor" stroke-width="1.5" fill="var(--color-pale-night-white)" class="dark:fill-pale-night-black"/>
                 <circle class="ops-stage-fill" cx="{{ $x }}" cy="30" r="7" fill="currentColor"/>

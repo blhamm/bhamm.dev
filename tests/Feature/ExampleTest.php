@@ -180,6 +180,9 @@ it('returns a welcome page', function () {
     $response->assertDontSee('bg-pale-night-white/95', false);
     expect(substr_count($response->getContent(), 'My Tools'))->toBe(2);
     $response->assertSee('GitHub Actions');
+    expect(substr_count($response->getContent(), 'class="ops-segment"'))->toBe(4)
+        ->and(file_get_contents(resource_path('js/expertise-animations.js')))->toContain('duration: lineStep')
+        ->and(file_get_contents(resource_path('js/expertise-animations.js')))->toContain('duration: checkStep');
     foreach (['laravel', 'api', 'database', 'observability', 'devops', 'engineering', 'frontend'] as $area) {
         $response->assertDontSee('data-modal="'.$area.'-modal"', false);
     }

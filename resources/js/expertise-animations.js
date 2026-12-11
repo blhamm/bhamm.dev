@@ -192,27 +192,31 @@ function animateObservability(svg, isAlive, add) {
 }
 
 function animateDevOps(svg, isAlive, add) {
-    const progress = svg.querySelector('.ops-progress');
-    const fills = svg.querySelectorAll('.ops-stage-fill');
-    const checks = svg.querySelectorAll('.ops-check');
+    const segments = [...svg.querySelectorAll('.ops-segment')];
+    const fills = [...svg.querySelectorAll('.ops-stage-fill')];
+    const checks = [...svg.querySelectorAll('.ops-check')];
     const pods = [...svg.querySelectorAll('.ops-pod')];
     const oldPods = pods.map((pod) => pod.querySelector('.ops-pod-old'));
     const newPods = pods.map((pod) => pod.querySelector('.ops-pod-new'));
 
+    // One step, then the next. 0.28s line, 0.22s circle, 0.16s check,
+    // four stages, about 2.64s before the deploy.
+    const lineStep = 0.28;
+    const circleStep = 0.22;
+    const checkStep = 0.16;
+
     loop(isAlive, add, () => {
         const tl = gsap.timeline()
-            .set(progress, { strokeDasharray: '1 2', strokeDashoffset: 1.02 })
+            .set(segments, { strokeDasharray: '1 2', strokeDashoffset: 1.02 })
             .set(fills, { scale: 0, transformOrigin: 'center' })
             .set(checks, { strokeDasharray: '1 2', strokeDashoffset: 1.02 })
             .set(oldPods, { opacity: 1 })
             .set(newPods, { opacity: 0, scale: 0.6, transformOrigin: 'center' });
 
-        fills.forEach((fill, i) => {
-            if (i > 0) {
-                tl.to(progress, { strokeDashoffset: 1 - i / 3, duration: 0.45, ease: 'power1.inOut' });
-            }
-            tl.to(fill, { scale: 1, duration: 0.3, ease: 'back.out(2.5)' })
-                .to(checks[i], { strokeDashoffset: 0, duration: 0.25, ease: 'power1.out' }, '<0.1');
+        segments.forEach((segment, i) => {
+            tl.to(segment, { strokeDashoffset: 0, duration: lineStep, ease: 'none' })
+                .to(fills[i], { scale: 1, duration: circleStep, ease: 'back.out(2)' })
+                .to(checks[i], { strokeDashoffset: 0, duration: checkStep, ease: 'power1.out' });
         });
 
         pods.forEach((_, i) => {
@@ -221,8 +225,8 @@ function animateDevOps(svg, isAlive, add) {
         });
 
         return tl.to({}, { duration: 2.4 })
-            .to([progress, ...fills, ...checks], { opacity: 0, duration: 0.4 })
-            .set([progress, ...fills, ...checks], { opacity: 1 });
+            .to([...segments, ...fills, ...checks], { opacity: 0, duration: 0.4 })
+            .set([...segments, ...fills, ...checks], { opacity: 1 });
     });
 }
 
