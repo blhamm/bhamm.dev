@@ -198,7 +198,7 @@ it('returns a welcome page', function () {
     $response->assertDontSee('snap-start shrink-0', false);
 
     $response->assertSeeInOrder([
-        'pt-16 sm:px-6 md:pt-24 lg:px-8">',
+        'pt-[2.2rem] sm:px-6 md:pt-[3.3rem] lg:px-8">',
         'id="about"',
         '<span class="typing-animation visible">I design it, build it,</span>',
         '<span class="typing-animation typing-continuation caret-off">and keep it running.</span>',
@@ -250,7 +250,7 @@ it('returns a welcome page', function () {
     $response->assertSee('style="height: 600px; clip-path: inset(0); contain: paint;"', false);
     $response->assertSee('<section id="guestbook" class="relative mx-auto mb-12 w-full', false);
     $response->assertSee('min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]', false);
-    $response->assertSee('<div class="relative mx-auto mb-16 w-full max-w-7xl px-4 pt-16 sm:px-6 md:pt-24 lg:px-8">', false);
+    $response->assertSee('<div class="relative mx-auto mb-16 w-full max-w-7xl px-4 pt-[2.2rem] sm:px-6 md:pt-[3.3rem] lg:px-8">', false);
     $response->assertSee('<div class="relative -mx-4 flex items-end justify-end overflow-hidden sm:-mx-6 md:mx-0 md:-mr-6 lg:-mr-8">', false);
     $response->assertSee('class="sticky top-0 z-50 w-full"', false);
     $response->assertSee('absolute inset-0 -z-10 border-y border-zinc-200 backdrop-blur-md dark:border-frame', false);

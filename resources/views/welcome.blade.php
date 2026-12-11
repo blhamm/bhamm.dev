@@ -116,7 +116,8 @@
 	<x-content>
 		<div class="relative z-20 space-y-24 md:pb-24">
 			{{-- mb-16 beats space-y-24, which Tailwind 4 applies with zero specificity, to sit the brands a touch closer. --}}
-			<div class="relative mx-auto mb-16 w-full max-w-7xl px-4 pt-16 sm:px-6 md:pt-24 lg:px-8">
+			{{-- Top padding is the little scroll into About. 2.2rem / 3.3rem is about 45% less than the old 4rem / 6rem. --}}
+			<div class="relative mx-auto mb-16 w-full max-w-7xl px-4 pt-[2.2rem] sm:px-6 md:pt-[3.3rem] lg:px-8">
 				<x-gsap-wrapper animation="scale-up" :scrub="true" end="top 45%">
 					<section
 						id="about"
