@@ -135,7 +135,7 @@
                     pin: true,
                     pinSpacing: true,
                     invalidateOnRefresh: true,
-                    anticipatePin: 0,
+                    anticipatePin: 1,
                     onUpdate: (self) => {
                         // Flip elephant orientation instantly on direction change without tween allocation / RAF desync
                         if (elephantImg && self.direction !== currentDirection) {
@@ -268,13 +268,10 @@
             elephantImg?.addEventListener('load', scheduleAlign);
             window.addEventListener('resize', scheduleAlign, { passive: true });
 
-            // Recalculate ScrollTrigger measurements, then plant the feet.
-            // Resize alignment is deferred to the next frame so it runs after
-            // ScrollTrigger.refresh() and sees the settled layout.
-            setTimeout(() => {
-                ScrollTrigger.refresh();
-                alignElephantFeet();
-            }, 100);
+            // Plant the feet on the next frame. A delayed ScrollTrigger.refresh()
+            // here rebuilt the pin spacer after first paint and shifted the
+            // page while it was scrolling. app.js refreshes once on load.
+            requestAnimationFrame(alignElephantFeet);
             alignElephantFeet();
         },
     }"

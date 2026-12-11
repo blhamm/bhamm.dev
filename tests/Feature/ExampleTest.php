@@ -123,7 +123,13 @@ it('returns a welcome page', function () {
     expect(file_exists(public_path('images/kit/claude.svg')))->toBeTrue()
         ->and(file_exists(public_path('images/kit/paraframe.svg')))->toBeTrue();
     $response->assertSee('Drop a pin and say hey!');
-    $response->assertSeeInOrder(['Brands I&#039;ve Shipped For', 'American_Express_logo-knockout.webp', 'United_logo-flat.svg', 'Also in the toolbox'], false);
+    $response->assertSeeInOrder(['Brands I&#039;ve Shipped For', 'sized/American_Express_logo-knockout.webp', 'United_logo-flat.svg', 'Also in the toolbox'], false);
+    $response->assertSee('width="92" height="92"', false);
+    $response->assertSee('width="300" height="72"', false);
+    $response->assertSee('min-h-[calc(46px*var(--logo-scale))]', false);
+    $response->assertSee('anticipatePin: 1', false);
+    expect(file_exists(public_path('images/brands/sized/American_Express_logo-knockout.webp')))->toBeTrue()
+        ->and(file_exists(public_path('images/brands/sized/Singapore_Airlines_Logo.svg.webp')))->toBeTrue();
     $response->assertDontSee('md:my-auto', false);
     $response->assertSee('sm:grid-cols-2 lg:mb-auto lg:gap-y-8', false);
     $response->assertSee('items-start gap-x-3 px-6 py-2.5 text-left', false);

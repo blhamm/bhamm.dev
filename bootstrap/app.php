@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\CaptureVisitorIp;
 use App\Http\Middleware\PreviewModeMiddleware;
+use App\Http\Middleware\SetHomeCachePolicy;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->web(append: [
             PreviewModeMiddleware::class,
+            SetHomeCachePolicy::class,
         ]);
         $middleware->append(CaptureVisitorIp::class);
     })

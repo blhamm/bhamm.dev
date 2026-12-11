@@ -177,28 +177,29 @@
 				 * back and thin ones like Cathay come forward.
 				 */
 				$brands = [
-					['src' => 'American_Express_logo-knockout.webp', 'alt' => 'American Express', 'height' => 46, 'tone' => 0.75],
-					['src' => 'Starbucks_Coffee_Logo-knockout.webp', 'alt' => 'Starbucks', 'height' => 46, 'tone' => 0.78],
-					['src' => 'Uber_logo_2018.svg.webp', 'alt' => 'Uber', 'height' => 31, 'tone' => 0.89],
-					['src' => 'Chase_logo_2007.svg.webp', 'alt' => 'Chase', 'height' => 25, 'tone' => 0.91],
-					['src' => 'United_logo-flat.svg', 'alt' => 'United Airlines', 'height' => 28, 'tone' => 1.11],
-					['src' => 'Emirates_Logo.svg.webp', 'alt' => 'Emirates', 'height' => 42, 'tone' => 1.22],
-					['src' => 'Marriott_hotels_logo14.svg.webp', 'alt' => 'Marriott', 'height' => 44, 'tone' => 1.01],
-					['src' => 'Lufthansa_Logo_2018.svg.webp', 'alt' => 'Lufthansa', 'height' => 24, 'tone' => 1.08],
-					['src' => 'Air_Canada_2017.svg.webp', 'alt' => 'Air Canada', 'height' => 21, 'tone' => 1.2],
-					['src' => 'Singapore_Airlines_Logo.svg.webp', 'alt' => 'Singapore Airlines', 'height' => 19, 'tone' => 0.92],
-					['src' => 'Cathay_Pacific_logo.svg.webp', 'alt' => 'Cathay Pacific', 'height' => 22, 'tone' => 1.25],
+					['src' => 'sized/American_Express_logo-knockout.webp', 'alt' => 'American Express', 'height' => 46, 'width' => 92, 'intrinsic' => 92, 'tone' => 0.75],
+					['src' => 'sized/Starbucks_Coffee_Logo-knockout.webp', 'alt' => 'Starbucks', 'height' => 46, 'width' => 92, 'intrinsic' => 92, 'tone' => 0.78],
+					['src' => 'sized/Uber_logo_2018.svg.webp', 'alt' => 'Uber', 'height' => 31, 'width' => 178, 'intrinsic' => 62, 'tone' => 0.89],
+					['src' => 'sized/Chase_logo_2007.svg.webp', 'alt' => 'Chase', 'height' => 25, 'width' => 268, 'intrinsic' => 50, 'tone' => 0.91],
+					['src' => 'United_logo-flat.svg', 'alt' => 'United Airlines', 'height' => 28, 'width' => 300, 'intrinsic' => 72, 'tone' => 1.11],
+					['src' => 'sized/Emirates_Logo.svg.webp', 'alt' => 'Emirates', 'height' => 42, 'width' => 122, 'intrinsic' => 84, 'tone' => 1.22],
+					['src' => 'sized/Marriott_hotels_logo14.svg.webp', 'alt' => 'Marriott', 'height' => 44, 'width' => 112, 'intrinsic' => 88, 'tone' => 1.01],
+					['src' => 'sized/Lufthansa_Logo_2018.svg.webp', 'alt' => 'Lufthansa', 'height' => 24, 'width' => 272, 'intrinsic' => 48, 'tone' => 1.08],
+					['src' => 'sized/Air_Canada_2017.svg.webp', 'alt' => 'Air Canada', 'height' => 21, 'width' => 322, 'intrinsic' => 42, 'tone' => 1.2],
+					['src' => 'sized/Singapore_Airlines_Logo.svg.webp', 'alt' => 'Singapore Airlines', 'height' => 19, 'width' => 372, 'intrinsic' => 38, 'tone' => 0.92],
+					['src' => 'sized/Cathay_Pacific_logo.svg.webp', 'alt' => 'Cathay Pacific', 'height' => 22, 'width' => 315, 'intrinsic' => 44, 'tone' => 1.25],
 				];
 			@endphp
 			<x-frame-rule flush/>
 
 			<section id="experience" class="mx-auto max-w-7xl" aria-labelledby="experience-label">
 				<p id="experience-label" class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-8 text-center text-[13px] tracking-[0.2em] uppercase">Brands I've Shipped For</p>
-				<x-marquee class="[--logo-scale:0.66] md:[--logo-scale:1] min-[1360px]:[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+				<x-marquee class="min-h-[calc(46px*var(--logo-scale))] [--logo-scale:0.66] md:[--logo-scale:1] min-[1360px]:[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
 					@foreach ($brands as $brand)
 						<img
 							src="/images/brands/{{ $brand['src'] }}"
 							alt="{{ $brand['alt'] }}"
+							width="{{ $brand['width'] }}" height="{{ $brand['intrinsic'] }}"
 							style="height: calc({{ $brand['height'] }}px * var(--logo-scale)); --logo-tone: {{ $brand['tone'] }}"
 							class="w-auto brightness-0 opacity-[calc(0.5*var(--logo-tone))] transition-opacity hover:opacity-90 dark:invert dark:opacity-[calc(0.55*var(--logo-tone))]"
 						/>

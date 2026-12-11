@@ -22,6 +22,12 @@ new class extends Component {
     */
     public function with(): array
     {
+        // Anonymous HTML can go in the back-forward cache. Signed-in HTML
+        // stays no-store because it names the visitor and offers sign-out.
+        if (! Auth::guard('signee')->check()) {
+            $this->enableBackButtonCache();
+        }
+
         $featureKey = Feature::active('guestbook-signees') ? 'with_signees' : 'without_signees';
 
         $points = Cache::remember("guestbook_map_points_{$featureKey}", now()->addMinutes(5), function () {

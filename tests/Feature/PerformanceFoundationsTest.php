@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Signee;
+
 it('preloads the subset brand face and does not request a third-party font stylesheet', function () {
     $response = $this->get('/');
 
@@ -30,6 +32,27 @@ it('documents a year-long immutable cache for hashed build assets', function () 
 
     expect($htaccess)->toContain('build/assets/')
         ->and($htaccess)->toContain('max-age=31536000, immutable');
+});
+
+it('lets an anonymous home page use the back-forward cache', function () {
+    $response = $this->get('/');
+
+    $cache = (string) $response->headers->get('Cache-Control');
+
+    expect($cache)->toContain('private')
+        ->and($cache)->not->toContain('no-store');
+});
+
+it('keeps a signed-in guestbook page out of the back-forward cache', function () {
+    $signee = Signee::create([
+        'name' => 'Cache User',
+        'email' => 'cache@example.com',
+        'social_auth_type' => 'github',
+    ]);
+
+    $response = $this->actingAs($signee, 'signee')->get('/');
+
+    expect((string) $response->headers->get('Cache-Control'))->toContain('no-store');
 });
 
 it('starts MapKit when the guestbook is on screen or clicked, not a viewport early', function () {

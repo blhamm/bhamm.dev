@@ -29,7 +29,7 @@
                 </div>
                 <div class="mt-8 md:order-1 md:mt-0">
                     <p class="text-center md:text-left  text-zinc-400">
-                        &copy; {{ date('Y') }} Brandon Hamm <br> <span>Proudly hosted on</span> <a href="https://cloud.laravel.com"><img src="/images/brands/laravel-cloud-logo.png" alt="Laravel Cloud" class="inline-block h-6 w-auto invert dark:invert-0" /></a>
+                        &copy; {{ date('Y') }} Brandon Hamm <br> <span>Proudly hosted on</span> <a href="https://cloud.laravel.com"><img src="/images/brands/laravel-cloud-logo.png" alt="Laravel Cloud" class="inline-block h-6 w-auto invert dark:invert-0" width="973" height="180" /></a>
                     </p>
                 </div>
             </div>
