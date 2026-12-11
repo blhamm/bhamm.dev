@@ -45,7 +45,7 @@
             // gallop use a bottom origin so neither one lifts the feet.
             // Size SHIP IT in viewBox units so the glyphs fill the frame
             // without the sides being sliced off. CSS px sizes ignore the
-            // viewBox and clip to "HIP IT" once the frame is taller than it
+            // viewBox and clip to HIP IT once the frame is taller than it
             // is wide.
             const fitShipIt = () => {
                 const w = container.clientWidth;
@@ -293,6 +293,10 @@
                     sizes="{{ $sizes }}"
                 @endif
                 alt="{{ $alt }}"
+                width="2048"
+                height="1331"
+                loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover"
             />
         </div>
@@ -397,6 +401,7 @@
                 width="3024"
                 height="1964"
                 decoding="async"
+                loading="lazy"
                 alt="Fast PHP Elephant"
                 class="w-32 md:w-52 h-auto object-contain"
             />
