@@ -334,36 +334,45 @@
                 0,
             );
 
-            // Hold the view inside the stem while the frame zooms out to the
-            // card, then fly back to the whole word. Edges arriving after this
-            // are the fly-through; the opening frame stays solid.
+            // One clock for the fly-through. The camera leaves the stem during
+            // the early scale-down and is centered by the midpoint; after that
+            // only the scale changes. Glyph x positions are set once and never
+            // tweened, so the word's spacing is the final spacing the whole time.
             const stem = measureStem();
+            const flight = { p: 0 };
             maskScale.value = stem.scale;
             maskFocus.x = stem.x;
             maskFocus.y = stem.y;
             lastMaskScale = Number.NaN;
+            const applyFlight = () => {
+                const t = flight.p;
+                // Most of the zoom happens before the midpoint. The camera
+                // stays in the stem until that zoom has opened the word up,
+                // then slides to center and is finished by the midpoint.
+                // After that the scale just settles; nothing shifts sideways.
+                const drop = t < 0.45
+                    ? (1 - Math.pow(1 - t / 0.45, 2)) * 0.975
+                    : 0.975 + ((t - 0.45) / 0.55) * 0.025;
+                maskScale.value = stem.scale + (1 - stem.scale) * drop;
+                let aim = 0;
+                if (t >= 0.55) aim = 1;
+                else if (t > 0.38) {
+                    const u = (t - 0.38) / 0.17;
+                    aim = u * u * (3 - 2 * u);
+                }
+                maskFocus.x = stem.x + (1000 - stem.x) * aim;
+                maskFocus.y = stem.y + (500 - stem.y) * aim;
+                setMaskTransform();
+            };
             setMaskTransform();
-            // .to(), not fromTo: a fromTo that starts later renders its end
-            // value until the tween begins, which put the word back at 1x.
-            // The aim stays on the stem until the letters are nearly full size.
-            // Sliding it earlier, while still zoomed in, lands in the gap
-            // beside the stem and the frame goes dark.
-            tl.to(maskScale, {
-                value: 1,
+            tl.to(flight, {
+                p: 1,
                 duration: 1.5,
-                ease: 'power2.inOut',
+                ease: 'none',
                 immediateRender: false,
-                onUpdate: setMaskTransform,
+                onUpdate: applyFlight,
             }, 0.8);
-            tl.to(maskFocus, {
-                x: 1000,
-                y: 500,
-                duration: 0.2,
-                ease: 'power1.inOut',
-                immediateRender: false,
-                onUpdate: setMaskTransform,
-            }, 2.1);
-            setMaskTransform();
+            applyFlight();
 
             // Final image settling zoom (0.8 -> 2.3)
             tl.to(
