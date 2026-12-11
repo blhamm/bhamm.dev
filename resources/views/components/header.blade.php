@@ -22,7 +22,7 @@
         {{-- The page frame's rails, continued through the nav. See frame-rails. --}}
         <span aria-hidden="true" class="pointer-events-none absolute inset-0 hidden border-x border-zinc-200 min-[1360px]:block dark:border-frame"></span>
         <div class="relative z-30 flex items-center gap-4">
-            <a href="/" class="font-brand text-xl font-bold text-zinc-900 dark:text-white"
+            <a href="/" class="inline-flex h-11 items-center font-brand text-xl font-bold text-zinc-900 dark:text-white"
                 >bhamm<span class="header-dev text-indigo-500">.dev</span></a>
         </div>
 
@@ -40,14 +40,14 @@
             <x-button
                 x-on:click="darkMode = ! darkMode"
                 aria-label="Toggle dark mode"
-                class="size-10 p-0 text-pale-night-black dark:text-white ring-transparent hover:bg-pale-night-black/5 dark:hover:bg-white/5"
+                class="size-11 p-0 text-pale-night-black dark:text-white ring-transparent hover:bg-pale-night-black/5 dark:hover:bg-white/5"
             >
                 <flux:icon.sun class="hidden size-5 dark:block" />
                 <flux:icon.moon class="block size-5 dark:hidden" />
             </x-button>
 
             <x-button
-                class="md:hidden size-10 p-0 text-pale-night-black dark:text-white ring-transparent hover:bg-pale-night-black/5 dark:hover:bg-white/5"
+                class="md:hidden size-11 p-0 text-pale-night-black dark:text-white ring-transparent hover:bg-pale-night-black/5 dark:hover:bg-white/5"
                 x-on:click="mobileMenuOpen = ! mobileMenuOpen"
                 aria-label="Toggle menu"
             >

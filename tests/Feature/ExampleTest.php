@@ -154,7 +154,12 @@ it('returns a welcome page', function () {
         $response->assertDontSee('data-modal="'.$area.'-modal"', false);
     }
     $response->assertDontSee('border-pale-night-purple', false);
-    $response->assertSee('text-blh-orange mb-3 text-xs font-bold tracking-[0.2em] uppercase', false);
+    $response->assertSee('text-blh-orange mb-3 text-[13px] font-bold tracking-[0.2em] uppercase', false);
+    $response->assertSee('inline-flex h-11 items-center font-brand text-xl', false);
+    $response->assertSee('flex size-11 items-center justify-center rounded-full', false);
+    $response->assertSee('inline-flex size-11 items-center justify-center text-zinc-400', false);
+    $response->assertSee('inline-flex min-h-11 items-center text-pale-night-black', false);
+    $response->assertSee('min-h-11 items-center gap-1.5 px-2 text-[13px]', false);
     $response->assertSee('viewBox="0 0 160 160"', false);
     $response->assertDontSee('viewBox="255 175 135 135"', false);
     $response->assertDontSee('snap-start shrink-0', false);

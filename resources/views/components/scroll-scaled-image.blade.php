@@ -389,7 +389,7 @@
         {{-- Holds the badge and image. The run transform lives on the parent only. --}}
         <div x-ref="elephantBob" class="relative flex items-center">
             {{-- Fast, lightweight badge without backdrop-filter or continuous CSS animation overhead --}}
-            <div class="absolute -top-10 -left-6 md:-top-12 md:-left-8 bg-white/95 dark:bg-pale-night-darker/95 border border-zinc-200/80 dark:border-zinc-700/80 shadow-lg font-brand text-pale-night-black dark:text-pale-night-white text-xs md:text-sm font-extrabold px-3.5 py-1.5 md:px-4 md:py-2 rounded-2xl whitespace-nowrap">
+            <div class="absolute -top-10 -left-6 md:-top-12 md:-left-8 bg-white/95 dark:bg-pale-night-darker/95 border border-zinc-200/80 dark:border-zinc-700/80 shadow-lg font-brand text-pale-night-black dark:text-pale-night-white text-[13px] md:text-sm font-extrabold px-3.5 py-1.5 md:px-4 md:py-2 rounded-2xl whitespace-nowrap">
                 🐘 WITH PHP!
             </div>
             <img

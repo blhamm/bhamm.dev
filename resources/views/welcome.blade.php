@@ -82,7 +82,7 @@
 				<p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm<span aria-hidden="true" class="text-pale-night-blue ml-2 md:ml-3">]</span></p>
 				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-2 text-sm font-medium md:text-base">Senior Product Engineer</p>
 			</div>
-			<a href="#about" aria-label="Scroll to learn more" class="scroll-helper-text motion-reduce:animate-none border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-9 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
+			<a href="#about" aria-label="Scroll to learn more" class="scroll-helper-text motion-reduce:animate-none border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-11 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
 				<flux:icon.chevron-down variant="mini" class="size-5"/>
 			</a>
 		</div>
@@ -191,7 +191,7 @@
 			<x-frame-rule flush/>
 
 			<section id="experience" class="mx-auto max-w-7xl" aria-labelledby="experience-label">
-				<p id="experience-label" class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-8 text-center text-xs tracking-[0.2em] uppercase">Brands I've Shipped For</p>
+				<p id="experience-label" class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-8 text-center text-[13px] tracking-[0.2em] uppercase">Brands I've Shipped For</p>
 				<x-marquee class="[--logo-scale:0.66] md:[--logo-scale:1] min-[1360px]:[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
 					@foreach ($brands as $brand)
 						<img
@@ -245,7 +245,7 @@
 								<img src="/images/kit/MacBook-Pro.webp" alt="" class="h-full w-full object-contain p-6 transition-transform duration-700 group-hover:scale-110 md:p-8"/>
 							</div>
 							<div class="relative z-10 md:max-w-[38%]">
-								<p class="text-purple-600 dark:text-pale-night-purple mb-3 text-xs font-bold tracking-[0.2em] uppercase">Daily Driver</p>
+								<p class="text-purple-600 dark:text-pale-night-purple mb-3 text-[13px] font-bold tracking-[0.2em] uppercase">Daily Driver</p>
 								<h3 class="text-pale-night-black dark:text-pale-night-white text-2xl font-semibold">14" MacBook Pro M5</h3>
 								<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-2 text-sm leading-6">Space Black, running the macOS 27 developer beta.</p>
 							</div>
@@ -264,7 +264,7 @@
 						</x-kit-card>
 
 						<div class="bg-pale-night-white dark:bg-pale-night-black p-6 sm:p-8 md:col-span-12">
-							<h3 class="text-pale-night-black/50 dark:text-pale-night-white/50 mb-6 text-xs font-bold tracking-[0.2em] uppercase">AI Companions</h3>
+							<h3 class="text-pale-night-black/50 dark:text-pale-night-white/50 mb-6 text-[13px] font-bold tracking-[0.2em] uppercase">AI Companions</h3>
 							<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
 								<a href="https://cursor.com" target="_blank" rel="noopener" class="group/item -m-3 flex flex-col gap-6 p-3 transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5">
 									<div class="flex h-10 items-center" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></div>

@@ -154,7 +154,7 @@ new class extends Component {
             <div class="flex items-center gap-2">
                 <flux:modal.trigger name="privacy-modal">
                     <button
-                        class="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 hover:text-pale-night-blue transition-colors relative z-10">
+                        class="relative z-10 inline-flex min-h-11 items-center gap-1.5 px-2 text-[13px] text-zinc-500 transition-colors hover:text-pale-night-blue dark:text-zinc-400">
                         <flux:icon.lock-closed class="size-3"/>
                         <span>Privacy Policy</span>
                     </button>
@@ -165,7 +165,7 @@ new class extends Component {
                     <form method="POST" action="{{ route('signee.logout') }}" class="inline relative z-10">
                         @csrf
                         <button type="submit"
-                                class="text-xs text-zinc-500 dark:text-zinc-400 hover:text-pale-night-blue transition-colors">
+                                class="inline-flex min-h-11 items-center px-2 text-[13px] text-zinc-500 transition-colors hover:text-pale-night-blue dark:text-zinc-400">
                             Sign Out
                         </button>
                     </form>

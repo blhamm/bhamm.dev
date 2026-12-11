@@ -3,15 +3,15 @@
         <div class="flex flex-col gap-8">
             <div class="md:flex md:items-center md:justify-between">
                 <div class="flex justify-center space-x-6 md:order-2">
-                    <a href="https://github.com/blhamm" class="text-zinc-400 hover:text-zinc-500">
+                    <a href="https://github.com/blhamm" class="inline-flex size-11 items-center justify-center text-zinc-400 hover:text-zinc-500">
                         <span class="sr-only">GitHub</span>
                         <flux:icon.github class="h-6 w-6" />
                     </a>
-                    <a href="https://www.linkedin.com/in/blhamm/" class="text-zinc-400 hover:text-zinc-500">
+                    <a href="https://www.linkedin.com/in/blhamm/" class="inline-flex size-11 items-center justify-center text-zinc-400 hover:text-zinc-500">
                         <span class="sr-only">LinkedIn</span>
                         <flux:icon.linkedin class="h-6 w-6" />
                     </a>
-                    <a href="https://dev-null.sh/@blhamm" class="text-zinc-400 hover:text-zinc-500">
+                    <a href="https://dev-null.sh/@blhamm" class="inline-flex size-11 items-center justify-center text-zinc-400 hover:text-zinc-500">
                         <span class="sr-only">dev/null</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.6 1.5 45 45" class="h-6 w-6" aria-hidden="true">
                             <style>
