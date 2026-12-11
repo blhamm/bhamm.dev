@@ -18,7 +18,8 @@
             const maskText = this.$refs.maskText;
             const elephant = this.$refs.elephant;
             const elephantImg = this.$refs.elephantImg;
-            const maskScale = { value: 16 };
+            const maskScale = { value: 1 };
+            const cover = this.$refs.shipCover;
             // Soles sit on the last opaque row of fast_elephant.webp (1963 / 1964).
             const FOOT_Y_RATIO = 1963 / 1964;
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,6 +104,8 @@
             const settleFinale = () => {
                 maskScale.value = 1;
                 setMaskTransform();
+                cover.setAttribute('opacity', '0');
+                cover.style.opacity = '0';
                 gsap.set(container, {
                     scale: 1,
                     y: window.innerWidth < 768 ? '4rem' : '10rem',
@@ -120,9 +123,10 @@
                 return;
             }
 
-            // The 16x mask is large enough that Chrome counts the SVG text as
-            // the LCP element while the visitor is still on the hero. Keep the
-            // final size until the finale is close, then build the pin.
+            // Build the pin only once the finale is close. The word stays at
+            // its final size the whole time; a cover in the mask (not a scaled
+            // glyph) is what makes the gradient a solid fill. Zooming into the
+            // counter of the P left a dark notch and a slanted edge.
             maskScale.value = 1;
             lastMaskScale = Number.NaN;
             fitShipIt();
@@ -132,8 +136,6 @@
             const bootFinale = () => {
             if (finaleBooted) return;
             finaleBooted = true;
-            maskScale.value = 16;
-            lastMaskScale = Number.NaN;
 
             const tl = gsap.timeline({
                 scrollTrigger: {
@@ -227,17 +229,20 @@
                 0,
             );
 
-            // Phase 2: Mask reveal (The 'Flying through the mask' effect) (0.8 -> 2.3)
-            tl.to(
-                maskScale,
-                {
-                    value: 1,
-                    ease: 'power2.inOut',
-                    duration: 1.5,
-                    onUpdate: setMaskTransform,
-                },
-                0.8,
-            );
+            // The cover punches the whole frame out of the dark overlay, so the
+            // gradient is solid while the frame zooms out. It fades once the
+            // frame has settled and the word is already at its final size.
+            // The attribute and the style are both written: WebKit reads the
+            // presentation attribute inside a mask, Chromium reads the style.
+            const coverFade = { opacity: 1 };
+            const applyCover = () => {
+                const value = String(coverFade.opacity);
+                cover.setAttribute('opacity', value);
+                cover.style.opacity = value;
+            };
+            tl.fromTo(coverFade, { opacity: 1 }, { opacity: 1, duration: 0.9, ease: 'none', onUpdate: applyCover }, 0);
+            tl.to(coverFade, { opacity: 0, duration: 1.2, ease: 'power2.inOut', onUpdate: applyCover }, 0.9);
+            applyCover();
 
             // Final image settling zoom (0.8 -> 2.3)
             tl.to(
@@ -301,7 +306,7 @@
     }"
     {{-- On wide screens the zoom-out is clipped to the frame rails, so the
          full-bleed start never runs across them. Vertically it is left open. --}}
-    class="relative z-10 flex min-h-[70vh] w-full flex-col items-center justify-start overflow-x-clip overflow-y-hidden md:min-h-screen min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]"
+    class="relative z-10 flex min-h-screen w-full flex-col items-center justify-start overflow-x-clip overflow-y-hidden min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]"
     {{ $attributes }}
 >
     <div
@@ -365,6 +370,8 @@
                                 SHIP IT!
                             </text>
                         </g>
+                        {{-- Black in a luminance mask hides the dark overlay, so this rect is a solid window onto the gradient. Opacity 0 is the finished word. --}}
+                        <rect x-ref="shipCover" x="-400" y="-400" width="2800" height="1800" fill="black" opacity="0"/>
                     </mask>
                 </defs>
                 {{-- currentColor resolves to the theme bg colors via Tailwind classes --}}
