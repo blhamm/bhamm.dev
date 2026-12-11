@@ -137,7 +137,9 @@ it('returns a welcome page', function () {
     $response->assertDontSee('md:my-auto', false);
     $response->assertSee('sm:grid-cols-2 lg:mb-auto lg:gap-y-8', false);
     $response->assertSee('items-start gap-x-3 px-6 py-2.5 text-left', false);
-    $response->assertSee('sm:-mt-10 sm:mb-10 lg:-mt-8 lg:mb-8 lg:px-10 dark:border-frame', false);
+    $response->assertSee('sm:-mt-10 sm:mb-10 lg:m-0 lg:px-10 dark:border-frame', false);
+    $response->assertSee('lg:grid-rows-[auto_1fr_auto]', false);
+    $response->assertSee('lg:grid-rows-subgrid', false);
     $response->assertDontSee('packages I\'ve open-sourced');
     $response->assertSee('Go, Kubernetes and Rust');
     $response->assertDontSee('@fluxStyles', false);

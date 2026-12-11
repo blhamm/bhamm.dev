@@ -233,10 +233,10 @@
             window.lenis ? window.lenis.scrollTo(this.$root, { offset: -80, immediate: true }) : window.scrollTo({ top: this.$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
         },
     }"
-    class="relative z-10 mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1360px]:border-x dark:border-frame dark:bg-frame"
+    class="relative z-10 mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-y-0 min-[1360px]:border-x dark:border-frame dark:bg-frame"
 >
     {{-- Terminal list --}}
-    <div :class="open && 'max-lg:hidden'" class="font-brand flex flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black">
+    <div :class="open && 'max-lg:hidden'" class="font-brand flex flex-col overflow-hidden bg-pale-night-white lg:col-start-1 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:overflow-visible dark:bg-pale-night-black">
         <div class="flex h-13 items-center gap-2 border-b border-zinc-200 px-5 dark:border-frame">
             <div class="h-3 w-3 rounded-full bg-[#ff5f56]"></div>
             <div class="h-3 w-3 rounded-full bg-[#ffbd2e]"></div>
@@ -301,7 +301,7 @@
             </div>
         </div>
 
-        <div data-exploring class="flex items-start gap-3 lg:min-h-24 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 dark:border-frame dark:bg-black/10">
+        <div data-exploring class="flex items-start gap-3 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 lg:min-h-24 dark:border-frame dark:bg-black/10">
             <span class="bg-pale-night-green mt-1.5 size-2 shrink-0 rounded-full ring-4 ring-pale-night-green/15"></span>
             <div>
                 <p class="text-[#5a8a1f] dark:text-pale-night-green mb-1 text-[13px] tracking-[0.2em] uppercase opacity-80">Currently Exploring</p>
@@ -326,18 +326,20 @@
     </svg>
 
     {{-- Detail panel --}}
-    <div x-ref="detail" id="expertise-detail" :class="open && 'max-lg:flex!'" class="flex min-w-0 flex-col max-lg:hidden">
+    <div x-ref="detail" id="expertise-detail" :class="open && 'max-lg:flex!'" class="flex min-w-0 flex-col max-lg:hidden lg:col-start-2 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
         @foreach ($areas as $area)
             <div
                 role="tabpanel"
                 id="expertise-panel-{{ $area['key'] }}"
                 aria-labelledby="expertise-tab-{{ $area['key'] }}"
-                x-show="selected === '{{ $area['key'] }}'"
-                @unless ($loop->first) x-cloak @endunless
-                class="relative flex flex-1 flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black p-6 sm:p-10 lg:pt-8"
+                :class="selected !== '{{ $area['key'] }}' && 'hidden!'"
+                @class([
+                    'relative flex flex-1 flex-col overflow-hidden bg-pale-night-white p-6 sm:p-10 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:overflow-visible lg:p-0 dark:bg-pale-night-black',
+                    'hidden' => ! $loop->first,
+                ])
             >
                 {{-- Path bar: with traffic lights and cd .. on phones; on desktop just the path, level with the list's bar. --}}
-                <div class="font-brand -mx-6 -mt-6 mb-6 flex h-13 shrink-0 items-center gap-2 border-b border-zinc-200 px-5 sm:-mx-10 sm:-mt-10 sm:mb-10 lg:-mt-8 lg:mb-8 lg:px-10 dark:border-frame">
+                <div class="font-brand -mx-6 -mt-6 mb-6 flex h-13 shrink-0 items-center gap-2 border-b border-zinc-200 px-5 sm:-mx-10 sm:-mt-10 sm:mb-10 lg:m-0 lg:px-10 dark:border-frame">
                     <div class="h-3 w-3 rounded-full bg-[#ff5f56] lg:hidden"></div>
                     <div class="h-3 w-3 rounded-full bg-[#ffbd2e] lg:hidden"></div>
                     <div class="h-3 w-3 rounded-full bg-[#27c93f] lg:hidden"></div>
@@ -351,6 +353,7 @@
                         cd ..
                     </button>
                 </div>
+                <div class="lg:px-10 lg:pt-8 lg:pb-8">
                 <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-10">
                     <div>
                         <p class="{{ $area['accentClass'] }} mb-3 text-[13px] font-bold tracking-[0.2em] uppercase">{{ $area['eyebrow'] }}</p>
@@ -370,8 +373,9 @@
                         </div>
                     @endforeach
                 </dl>
+                </div>
 
-                <div class="mt-8 lg:-mx-10 lg:mt-0 lg:-mb-10 lg:border-t lg:border-zinc-200 lg:bg-pale-night-black/[2.5%] lg:min-h-24 lg:px-10 lg:pt-4 lg:pb-4.5 dark:lg:border-frame dark:lg:bg-black/10" data-toolbox>
+                <div class="mt-8 lg:m-0 lg:min-h-24 lg:border-t lg:border-zinc-200 lg:bg-pale-night-black/[2.5%] lg:px-10 lg:pt-4 lg:pb-4.5 dark:lg:border-frame dark:lg:bg-black/10" data-toolbox>
                     <p class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-2.5 text-[13px] tracking-[0.2em] uppercase">Also in the toolbox</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($area['tags'] as $tag)
