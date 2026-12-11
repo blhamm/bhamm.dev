@@ -43,7 +43,32 @@
             // Measured with the frame transform cleared, then shifted by the header-clearance
             // translate the container has settled to before the run starts. Scale and the
             // gallop use a bottom origin so neither one lifts the feet.
+            // Size SHIP IT in viewBox units so the glyphs fill the frame
+            // without the sides being sliced off. CSS px sizes ignore the
+            // viewBox and clip to "HIP IT" once the frame is taller than it
+            // is wide.
+            const fitShipIt = () => {
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                if (!w || !h) return;
+
+                const scale = Math.max(w / 2000, h / 1000);
+                const visibleW = w / scale;
+                const visibleH = h / scale;
+                const textWidth = Math.min(visibleW * 0.9, visibleH * 1.2);
+                const fontSize = (textWidth / 5.2).toFixed(2);
+
+                [maskText, this.$refs.maskMeasure].forEach((group) => {
+                    const text = group?.querySelector('text');
+                    if (!text) return;
+                    text.setAttribute('font-size', fontSize);
+                    text.setAttribute('textLength', textWidth.toFixed(2));
+                    text.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+                });
+            };
+
             const alignElephantFeet = () => {
+                fitShipIt();
                 const measure = this.$refs.maskMeasure;
                 if (!measure || !elephant || !elephantImg) return;
                 const imageHeight = elephantImg.offsetHeight;
@@ -280,7 +305,6 @@
                                 dy=".35em"
                                 fill="black"
                                 font-size="300"
-                                class="text-[120px] md:text-[300px]"
                                 font-weight="900"
                                 style="
                                     font-family:
@@ -318,7 +342,6 @@
                         text-anchor="middle"
                         dy=".35em"
                         font-size="300"
-                        class="text-[120px] md:text-[300px]"
                         font-weight="900"
                         style="
                             font-family:

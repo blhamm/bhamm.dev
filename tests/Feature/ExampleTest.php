@@ -33,6 +33,12 @@ it('returns a welcome page', function () {
     $response->assertDontSee('elephantBob.style.transform', false);
     $response->assertSee('const FOOT_Y_RATIO = 1963 / 1964;', false);
     $response->assertSee('alignElephantFeet', false);
+    $response->assertSee('const fitShipIt = () =>', false);
+    $response->assertSee("text.setAttribute('textLength', textWidth.toFixed(2));", false);
+    $response->assertDontSee('text-[120px]', false);
+    $response->assertSee('window.innerWidth < 1024', false);
+    $response->assertSee('window.innerWidth >= 1024', false);
+    $response->assertSee("open && 'max-lg:hidden'", false);
     $response->assertSee('x-ref="maskMeasure"', false);
     $response->assertSee("transformOrigin: '50% 100%'", false);
     $response->assertDontSee('y: -28', false);
@@ -105,9 +111,9 @@ it('returns a welcome page', function () {
     $response->assertSee('Drop a pin and say hey!');
     $response->assertSeeInOrder(['Brands I&#039;ve Shipped For', 'American_Express_logo-knockout.webp', 'United_logo-flat.svg', 'Also in the toolbox'], false);
     $response->assertDontSee('md:my-auto', false);
-    $response->assertSee('sm:grid-cols-2 md:mb-auto md:gap-y-8', false);
+    $response->assertSee('sm:grid-cols-2 lg:mb-auto lg:gap-y-8', false);
     $response->assertSee('items-start gap-x-3 px-6 py-2.5 text-left', false);
-    $response->assertSee('sm:-mt-10 sm:mb-10 md:-mt-8 md:mb-8 md:px-10 dark:border-frame', false);
+    $response->assertSee('sm:-mt-10 sm:mb-10 lg:-mt-8 lg:mb-8 lg:px-10 dark:border-frame', false);
     $response->assertDontSee('packages I\'ve open-sourced');
     $response->assertSee('Go, Kubernetes and Rust');
     $response->assertDontSee('@fluxStyles', false);
@@ -177,7 +183,7 @@ it('returns a welcome page', function () {
     $response->assertDontSee('about-portrait', false);
     $response->assertDontSee('dot-matrix-container', false);
     $response->assertDontSee('avatar-container', false);
-    $response->assertSee('grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 md:grid-cols-[minmax(0,25rem)_minmax(0,1fr)]', false);
+    $response->assertSee('grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)]', false);
     $response->assertSee('<section id="expertise" class="relative mb-12">', false);
     $response->assertSee('py-12 dark:border-frame">', false);
     $response->assertSee('<p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm', false);

@@ -142,7 +142,7 @@
             document.fonts?.ready.then(() => this.updateConnector());
         },
         updateConnector() {
-            if (window.innerWidth < 768) {
+            if (window.innerWidth < 1024) {
                 this.connector.visible = false;
                 return;
             }
@@ -181,7 +181,7 @@
         },
         showArea(key) {
             this.selected = key;
-            if (window.innerWidth >= 768) return;
+            if (window.innerWidth >= 1024) return;
             this.open = true;
             this.$nextTick(() => this.scrollToTop());
         },
@@ -194,16 +194,16 @@
             window.lenis ? window.lenis.scrollTo(this.$root, { offset: -80, immediate: true }) : window.scrollTo({ top: this.$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
         },
     }"
-    class="relative z-10 mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 md:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1360px]:border-x dark:border-frame dark:bg-frame"
+    class="relative z-10 mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1360px]:border-x dark:border-frame dark:bg-frame"
 >
     {{-- Terminal list --}}
-    <div :class="open && 'max-md:hidden'" class="font-brand flex flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black">
+    <div :class="open && 'max-lg:hidden'" class="font-brand flex flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black">
         <div class="flex h-13 items-center gap-2 border-b border-zinc-200 px-5 dark:border-frame">
             <div class="h-3 w-3 rounded-full bg-[#ff5f56]"></div>
             <div class="h-3 w-3 rounded-full bg-[#ffbd2e]"></div>
             <div class="h-3 w-3 rounded-full bg-[#27c93f]"></div>
-            <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-auto text-xs md:hidden">{{ count($areas) }} areas</span>
-            <div class="ml-auto hidden items-center gap-1 md:flex" aria-hidden="true" data-keyboard-hint>
+            <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-auto text-xs lg:hidden">{{ count($areas) }} areas</span>
+            <div class="ml-auto hidden items-center gap-1 lg:flex" aria-hidden="true" data-keyboard-hint>
                 <button type="button" tabindex="-1" x-on:click="focusArea(-1)" :class="pressed === -1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
                     <flux:icon.arrow-up variant="micro" class="size-3"/>
                 </button>
@@ -254,7 +254,7 @@
                         </span>
                         <flux:icon.chevron-right
                             variant="micro"
-                            class="mt-0.5 size-4 md:invisible"
+                            class="mt-0.5 size-4 lg:invisible"
                             x-bind:class="selected === '{{ $area['key'] }}' ? 'text-pale-night-black/80 dark:text-pale-night-white/80' : 'text-pale-night-black/35 dark:text-pale-night-white/35'"
                         />
                     </button>
@@ -262,7 +262,7 @@
             </div>
         </div>
 
-        <div data-exploring class="flex items-start gap-3 md:min-h-24 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 dark:border-frame dark:bg-black/10">
+        <div data-exploring class="flex items-start gap-3 lg:min-h-24 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 pt-4 pb-4.5 dark:border-frame dark:bg-black/10">
             <span class="bg-pale-night-green mt-1.5 size-2 shrink-0 rounded-full ring-4 ring-pale-night-green/15"></span>
             <div>
                 <p class="text-[#5a8a1f] dark:text-pale-night-green mb-1 text-xs tracking-[0.2em] uppercase opacity-80">Currently Exploring</p>
@@ -279,7 +279,7 @@
         x-show="connector.visible"
         x-cloak
         data-expertise-connector
-        class="pointer-events-none absolute top-0 z-20 hidden w-[3px] -translate-x-px overflow-visible md:block"
+        class="pointer-events-none absolute top-0 z-20 hidden w-[3px] -translate-x-px overflow-visible lg:block"
         :style="`left: ${connector.left}px; height: ${connector.height}px; color: ${colors[selected]}; transition: color 300ms ease-out;`"
         fill="none"
     >
@@ -287,7 +287,7 @@
     </svg>
 
     {{-- Detail panel --}}
-    <div x-ref="detail" id="expertise-detail" :class="open && 'max-md:flex!'" class="flex min-w-0 flex-col max-md:hidden">
+    <div x-ref="detail" id="expertise-detail" :class="open && 'max-lg:flex!'" class="flex min-w-0 flex-col max-lg:hidden">
         @foreach ($areas as $area)
             <div
                 role="tabpanel"
@@ -295,18 +295,18 @@
                 aria-labelledby="expertise-tab-{{ $area['key'] }}"
                 x-show="selected === '{{ $area['key'] }}'"
                 @unless ($loop->first) x-cloak @endunless
-                class="relative flex flex-1 flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black p-6 sm:p-10 md:pt-8"
+                class="relative flex flex-1 flex-col overflow-hidden bg-pale-night-white dark:bg-pale-night-black p-6 sm:p-10 lg:pt-8"
             >
                 {{-- Path bar: with traffic lights and cd .. on phones; on desktop just the path, level with the list's bar. --}}
-                <div class="font-brand -mx-6 -mt-6 mb-6 flex h-13 shrink-0 items-center gap-2 border-b border-zinc-200 px-5 sm:-mx-10 sm:-mt-10 sm:mb-10 md:-mt-8 md:mb-8 md:px-10 dark:border-frame">
-                    <div class="h-3 w-3 rounded-full bg-[#ff5f56] md:hidden"></div>
-                    <div class="h-3 w-3 rounded-full bg-[#ffbd2e] md:hidden"></div>
-                    <div class="h-3 w-3 rounded-full bg-[#27c93f] md:hidden"></div>
-                    <span class="text-pale-night-black/50 dark:text-pale-night-white/50 ml-3 min-w-0 truncate text-sm md:ml-0">~/expertise/{{ $area['key'] }}</span>
+                <div class="font-brand -mx-6 -mt-6 mb-6 flex h-13 shrink-0 items-center gap-2 border-b border-zinc-200 px-5 sm:-mx-10 sm:-mt-10 sm:mb-10 lg:-mt-8 lg:mb-8 lg:px-10 dark:border-frame">
+                    <div class="h-3 w-3 rounded-full bg-[#ff5f56] lg:hidden"></div>
+                    <div class="h-3 w-3 rounded-full bg-[#ffbd2e] lg:hidden"></div>
+                    <div class="h-3 w-3 rounded-full bg-[#27c93f] lg:hidden"></div>
+                    <span class="text-pale-night-black/50 dark:text-pale-night-white/50 ml-3 min-w-0 truncate text-sm lg:ml-0">~/expertise/{{ $area['key'] }}</span>
                     <button
                         type="button"
                         x-on:click="showList()"
-                        class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white ml-auto flex shrink-0 cursor-pointer md:hidden items-center gap-1 text-sm transition-colors"
+                        class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white ml-auto flex shrink-0 cursor-pointer lg:hidden items-center gap-1 text-sm transition-colors"
                     >
                         <flux:icon.chevron-left variant="micro" class="size-4"/>
                         cd ..
@@ -323,7 +323,7 @@
                     </div>
                 </div>
 
-                <dl class="mt-8 grid gap-x-10 gap-y-6 border-t border-zinc-200 pt-7 sm:grid-cols-2 md:mb-auto md:gap-y-8 md:pt-8 dark:border-frame">
+                <dl class="mt-8 grid gap-x-10 gap-y-6 border-t border-zinc-200 pt-7 sm:grid-cols-2 lg:mb-auto lg:gap-y-8 lg:pt-8 dark:border-frame">
                     @foreach ($area['specs'] as $spec)
                         <div>
                             <dt class="text-pale-night-black dark:text-pale-night-white mb-1 text-base font-semibold">{{ $spec['title'] }}</dt>
@@ -332,7 +332,7 @@
                     @endforeach
                 </dl>
 
-                <div class="mt-8 md:-mx-10 md:mt-0 md:-mb-10 md:border-t md:border-zinc-200 md:bg-pale-night-black/[2.5%] md:min-h-24 md:px-10 md:pt-4 md:pb-4.5 dark:md:border-frame dark:md:bg-black/10" data-toolbox>
+                <div class="mt-8 lg:-mx-10 lg:mt-0 lg:-mb-10 lg:border-t lg:border-zinc-200 lg:bg-pale-night-black/[2.5%] lg:min-h-24 lg:px-10 lg:pt-4 lg:pb-4.5 dark:lg:border-frame dark:lg:bg-black/10" data-toolbox>
                     <p class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-2.5 text-xs tracking-[0.2em] uppercase">Also in the toolbox</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($area['tags'] as $tag)
@@ -341,7 +341,7 @@
                     </div>
                 </div>
 
-                <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 py-4 sm:-mx-10 sm:-mb-10 md:hidden dark:border-frame dark:bg-black/10">
+                <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 py-4 sm:-mx-10 sm:-mb-10 lg:hidden dark:border-frame dark:bg-black/10">
                     <button
                         type="button"
                         x-on:click="showList()"
