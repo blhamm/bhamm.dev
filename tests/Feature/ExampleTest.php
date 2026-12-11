@@ -27,7 +27,7 @@ it('returns a welcome page', function () {
     $response->assertSee('const maskScale = { value: 1 };', false);
     $response->assertSee('const maskFocus = { x: 1000, y: 500 };', false);
     $response->assertSee('visW / placed.stemW', false);
-    $response->assertSee('label.lastIndexOf(\'I\')', false);
+    $response->assertSee('label.indexOf(\'P\')', false);
     $response->assertDontSee('x-ref="shipCover"', false);
     $response->assertDontSee('maskScale.value = 16', false);
     $response->assertSee('scrub: 0.2,', false);

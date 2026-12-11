@@ -38,32 +38,48 @@
                 );
             };
 
-            // The I is a slab serif: its advance and serifs are much wider
-            // than the vertical stem. textLength also parks that stem off the
-            // center of its cell in WebKit, so the zoom has to target the
-            // stem itself. Characters are placed explicitly across the same
-            // width the word used to get from textLength.
+            // One text run, so the browser kerns SHIP IT. Per-letter canvas
+            // advances dropped the tight S-H and H-I pairs and left those gaps
+            // wide for the whole animation. The zoom aims at the P stem below
+            // the bowl, which is near the middle of the word.
             const layoutWord = (textEl, textWidth) => {
                 if (!textEl) return null;
-                const fontSize = parseFloat(textEl.getAttribute('font-size')) || 0;
-                const family = getComputedStyle(textEl).fontFamily;
                 const label = 'SHIP IT!';
-                const chars = [...label];
-                const sample = 200;
+                textEl.textContent = label;
+                textEl.setAttribute('text-anchor', 'middle');
+                textEl.setAttribute('x', '1000');
+                textEl.setAttribute('y', '500');
+                textEl.removeAttribute('textLength');
+                textEl.removeAttribute('lengthAdjust');
+                textEl.removeAttribute('dy');
+
+                let size = parseFloat(textEl.getAttribute('font-size')) || 0;
+                if (!size) return null;
+                textEl.setAttribute('font-size', String(size));
+                let length = textEl.getComputedTextLength();
+                if (length > 0 && textWidth > 0) {
+                    size = size * (textWidth / length);
+                    textEl.setAttribute('font-size', size.toFixed(2));
+                }
+
+                const family = getComputedStyle(textEl).fontFamily;
+                const sample = 240;
                 const canvas = document.createElement('canvas');
-                canvas.width = 400;
-                canvas.height = 400;
+                canvas.width = 500;
+                canvas.height = 500;
                 const ctx = canvas.getContext('2d', { willReadFrequently: true });
                 ctx.fillStyle = '#fff';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = '#000';
                 ctx.font = `900 ${sample}px ${family}`;
-                ctx.fillText('I', 40, 300);
+                ctx.textBaseline = 'alphabetic';
+                const pen = 60;
+                const baseline = 420;
+                ctx.fillText('P', pen, baseline);
                 const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-                let stemRun = Infinity;
-                let stemMid = 40;
                 let top = null;
                 let bot = null;
+                const rows = [];
                 for (let y = 0; y < canvas.height; y++) {
                     let left = null;
                     let right = null;
@@ -76,47 +92,26 @@
                     if (left === null) continue;
                     if (top === null) top = y;
                     bot = y;
-                    const run = right - left + 1;
-                    if (run < stemRun) {
-                        stemRun = run;
-                        stemMid = (left + right) / 2;
-                    }
+                    rows.push({ y, left, right, w: right - left + 1 });
                 }
-                ctx.font = `900 ${fontSize}px ${family}`;
-                const advances = chars.map((ch) => ctx.measureText(ch).width);
-                const natural = advances.reduce((sum, w) => sum + w, 0) || textWidth || 1;
-                const spread = textWidth / natural;
-                let cursor = 1000 - textWidth / 2;
-                const origins = advances.map((w) => {
-                    const x = cursor;
-                    cursor += w * spread;
-                    return x;
-                });
-                const index = label.lastIndexOf('I');
-                const stemW = (Number.isFinite(stemRun) ? stemRun : sample * 0.15) * (fontSize / sample);
-                const stemH = (top === null ? sample * 0.7 : bot - top + 1) * (fontSize / sample);
-                const stemOffset = (stemMid - 40) * (fontSize / sample);
+                const glyphH = (bot ?? 0) - (top ?? 0) + 1;
+                const lower = rows.filter((row) => row.y > (top ?? 0) + glyphH * 0.58);
+                const stemRow = lower.reduce((best, row) => (row.w < best.w ? row : best), lower[0] || rows[0]);
+                const advance = ctx.measureText('P').width || 1;
+                const stemCenter = stemRow ? (stemRow.left + stemRow.right) / 2 - pen : advance * 0.25;
+                const aboveBaseline = stemRow ? baseline - stemRow.y : sample * 0.2;
+                const pIndex = label.indexOf('P');
+                const shift = (aboveBaseline / sample) * size;
+                textEl.setAttribute('y', String(500 + shift));
+                const ext = textEl.getNumberOfChars() > pIndex ? textEl.getExtentOfChar(pIndex) : null;
+                const start = textEl.getNumberOfChars() > pIndex ? textEl.getStartPositionOfChar(pIndex) : null;
+                const cellW = ext?.width || advance;
+                const stemW = ((stemRow?.w || advance * 0.25) / sample) * size;
+                const stemH = Math.max(glyphH * 0.32, stemRow?.w || 1) / sample * size;
+                const stemX = (start?.x ?? 1000) + cellW * (stemCenter / advance);
+                const stemY = (start?.y ?? 500) - shift;
 
-                textEl.removeAttribute('textLength');
-                textEl.removeAttribute('lengthAdjust');
-                textEl.removeAttribute('dy');
-                textEl.setAttribute('text-anchor', 'start');
-                textEl.textContent = '';
-                const ns = 'http://www.w3.org/2000/svg';
-                chars.forEach((ch, i) => {
-                    const span = document.createElementNS(ns, 'tspan');
-                    span.setAttribute('x', origins[i]);
-                    span.setAttribute('y', '500');
-                    span.textContent = ch;
-                    textEl.appendChild(span);
-                });
-
-                return {
-                    x: origins[index] + stemOffset,
-                    y: 500,
-                    stemW,
-                    stemH,
-                };
+                return { x: stemX, y: stemY, stemW, stemH };
             };
 
             const measureStem = () => {
@@ -126,17 +121,16 @@
                 if (!text || !svg || !placed || !placed.stemW) {
                     return { scale: 24, x: 1000, y: 500 };
                 }
-                const ext = text.getNumberOfChars() > 5 ? text.getExtentOfChar(5) : null;
                 const vb = svg.viewBox.baseVal;
                 const fit = Math.max(svg.clientWidth / vb.width, svg.clientHeight / vb.height) || 1;
                 const visW = svg.clientWidth / fit;
                 const visH = svg.clientHeight / fit;
-                const margin = 1.25;
+                const margin = 1.35;
 
                 return {
                     scale: Math.max(visW / placed.stemW, visH / placed.stemH) * margin,
                     x: placed.x,
-                    y: ext ? ext.y + ext.height / 2 : placed.y,
+                    y: placed.y,
                 };
             };
 
@@ -231,7 +225,7 @@
 
             // Build the pin only once the finale is close, so a huge glyph is
             // not the LCP element while the visitor is still on the hero.
-            // The zoom then starts inside the I stem instead of the P's counter.
+            // The zoom then starts inside the P stem, below the bowl.
             maskScale.value = 1;
             lastMaskScale = Number.NaN;
             fitShipIt();
@@ -334,10 +328,9 @@
                 0,
             );
 
-            // One clock for the fly-through. The camera leaves the stem during
-            // the early scale-down and is centered by the midpoint; after that
-            // only the scale changes. Glyph x positions are set once and never
-            // tweened, so the word's spacing is the final spacing the whole time.
+            // The P stem is already near the middle. Any leftover offset is
+            // nudged while the mask is still the opening scale, so the frame
+            // stays solid gradient. After that the only motion is scale.
             const stem = measureStem();
             const flight = { p: 0 };
             maskScale.value = stem.scale;
@@ -346,22 +339,13 @@
             lastMaskScale = Number.NaN;
             const applyFlight = () => {
                 const t = flight.p;
-                // Most of the zoom happens before the midpoint. The camera
-                // stays in the stem until that zoom has opened the word up,
-                // then slides to center and is finished by the midpoint.
-                // After that the scale just settles; nothing shifts sideways.
-                const drop = t < 0.45
-                    ? (1 - Math.pow(1 - t / 0.45, 2)) * 0.975
-                    : 0.975 + ((t - 0.45) / 0.55) * 0.025;
-                maskScale.value = stem.scale + (1 - stem.scale) * drop;
-                let aim = 0;
-                if (t >= 0.55) aim = 1;
-                else if (t > 0.38) {
-                    const u = (t - 0.38) / 0.17;
-                    aim = u * u * (3 - 2 * u);
-                }
+                const nudge = t <= 0 ? 0 : t >= 0.1 ? 1 : t / 0.1;
+                const aim = nudge * nudge * (3 - 2 * nudge);
                 maskFocus.x = stem.x + (1000 - stem.x) * aim;
                 maskFocus.y = stem.y + (500 - stem.y) * aim;
+                const scaleT = t <= 0.1 ? 0 : (t - 0.1) / 0.9;
+                const drop = 1 - Math.pow(1 - scaleT, 2);
+                maskScale.value = stem.scale + (1 - stem.scale) * drop;
                 setMaskTransform();
             };
             setMaskTransform();
