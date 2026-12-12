@@ -87,12 +87,12 @@ new class extends Component {
             </h2>
             <p class="text-zinc-500 dark:text-zinc-400 mt-2 max-w-xl text-lg leading-relaxed">
                 @if($authenticated)
-                    You're on the map! If you're into PHP or Laravel, hit me up. I'm always happy to talk shop.
+                    You're on the map! If you're into Laravel, product engineering, or anything else here, hit me up. I'm always happy to talk shop.
                     @if($signee->social_auth_type === 'github')
                         And if you dug the build, a star on the repo would make my day.
                     @endif
                 @else
-                    Drop a pin and say hey! I love seeing where everyone's stopping by from. It's a little Laravel
+                    Drop a pin and leave a note! I love seeing where everyone's stopping by from. It's a little Laravel
                     demo too, so poke around.
                 @endif
             </p>

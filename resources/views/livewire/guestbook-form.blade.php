@@ -110,7 +110,7 @@ new class extends Component {
         @endif
         <x-button type="submit" wire:loading.attr="disabled" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">
             <span wire:loading.remove>Post to Guestbook</span>
-            <span wire:loading>Posting...</span>
+            <span wire:loading>Posting…</span>
         </x-button>
     </div>
 </form>

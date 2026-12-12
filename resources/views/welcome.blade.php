@@ -21,7 +21,7 @@
 <head>
 	@php
 		$seoTitle = 'Brandon Hamm | Senior Product Engineer';
-		$seoDescription = 'Brandon Hamm is a full-stack product engineer building enterprise Laravel platforms: APIs, queues, observability and the frontend that ties them together.';
+		$seoDescription = 'Brandon Hamm is a Senior Product Engineer building enterprise Laravel platforms: APIs, queues, observability, and the interfaces that tie them together.';
 		$seoUrl = rtrim(config('app.url'), '/').'/';
 		$seoImage = $seoUrl.'images/og.png';
 		$seoPerson = [
@@ -131,15 +131,15 @@
 									<span class="typing-animation typing-continuation caret-off">and keep it running.</span>
 								</h2>
 								<p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7 text-pretty">
-									Building for the web since 2008. Today I build enterprise Laravel platforms:
-									OAuth done right, queues that never go cold, and tests under everything.
+									Building for the web since 2008. Today I lead and ship enterprise Laravel platforms:
+									interfaces people enjoy, OAuth done right, queues that don't stall, and tests under everything.
 								</p>
 								{{-- Two by two, or one row of three once the column is wide enough. 2008 is left to the intro line above. --}}
 								<dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-[max-content_max-content] md:gap-x-14 xl:grid-cols-[repeat(3,max-content)] xl:gap-x-10 py-6">
 									@foreach ([
-										['value' => 'Enterprise', 'label' => 'Product development'],
+										['value' => 'Enterprise', 'label' => 'Platform scale'],
 										['value' => '0 → 1', 'label' => 'Idea to launch'],
-										['value' => 'End to end', 'label' => 'Ownership'],
+										['value' => 'End-to-end', 'label' => 'Product ownership'],
 									] as $stat)
 										<div class="flex flex-col-reverse gap-0.5">
 											<dt class="text-pale-night-black/60 dark:text-pale-night-white/60 text-sm">{{ $stat['label'] }}</dt>
@@ -154,7 +154,7 @@
 										<flux:icon.arrow-down variant="micro" class="size-4"/>
 									</x-button>
 									<a href="#kit" class="group text-pale-night-black/80 hover:text-pale-night-black decoration-pale-night-blue/40 hover:decoration-pale-night-blue dark:text-pale-night-white/80 dark:hover:text-pale-night-white inline-flex items-center gap-1.5 font-medium underline underline-offset-4 transition-colors">
-										See My Setup
+										See My Tool Kit
 										<flux:icon.arrow-down variant="micro" class="size-4 transition-transform group-hover:translate-y-0.5"/>
 									</a>
 								</div>
@@ -257,13 +257,13 @@
 							</div>
 						</a>
 
-						<x-kit-card href="https://zed.dev" name="Zed" line="My daily editor by the new year. Nothing else feels this fast.">
+						<x-kit-card href="https://zed.dev" name="Zed" line="Fast becoming my daily editor. Nothing else feels this quick.">
 							<x-slot:mark>
 								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-blue-700 dark:text-pale-night-blue size-10"><path d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z"/></svg>
 							</x-slot:mark>
 						</x-kit-card>
 
-						<x-kit-card href="https://www.jetbrains.com/" name="JetBrains" line="PhpStorm and a few of their other IDEs, all in Material Pale Night.">
+						<x-kit-card href="https://www.jetbrains.com/" name="JetBrains" line="PhpStorm and a few sibling IDEs, all in Material Pale Night.">
 							<x-slot:mark>
 								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M2.345 23.997A2.347 2.347 0 0 1 0 21.652V10.988C0 9.665.535 8.37 1.473 7.433l5.965-5.961A5.01 5.01 0 0 1 10.989 0h10.666A2.347 2.347 0 0 1 24 2.345v10.664a5.056 5.056 0 0 1-1.473 3.554l-5.965 5.965A5.017 5.017 0 0 1 13.007 24v-.003H2.345Zm8.969-6.854H5.486v1.371h5.828v-1.371ZM3.963 6.514h13.523v13.519l4.257-4.257a3.936 3.936 0 0 0 1.146-2.767V2.345c0-.678-.552-1.234-1.234-1.234H10.989a3.897 3.897 0 0 0-2.767 1.145L3.963 6.514Zm-.192.192L2.256 8.22a3.944 3.944 0 0 0-1.145 2.768v10.664c0 .678.552 1.234 1.234 1.234h10.666a3.9 3.9 0 0 0 2.767-1.146l1.512-1.511H3.771V6.706Z"/></svg>
 							</x-slot:mark>
@@ -302,7 +302,7 @@
 								</svg></div>
 									<div>
 										<h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Junie</h4>
-										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">My autonomous coding partner, helping me ship faster.</p>
+										<p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">Extra model access, handy for a second opinion on a tricky change.</p>
 									</div>
 								</a>
 							</div>
@@ -320,11 +320,11 @@
 							</x-slot:mark>
 						</x-kit-card>
 
-						<x-kit-card href="https://typeof.net/Iosevka/" name="Iosevka" name-class="font-brand" line="The monospace face in my editor, my terminal and this site.">
+						<x-kit-card href="https://typeof.net/Iosevka/" name="Iosevka" name-class="font-brand" line="The monospace face in my editor, my terminal, and this site.">
 							<x-slot:mark><span class="font-brand text-cyan-700 dark:text-pale-night-teal text-4xl leading-none">Aa</span></x-slot:mark>
 						</x-kit-card>
 
-						<x-kit-card href="https://httpie.io/" name="HTTPie" line="How I poke at and test APIs while I'm building them.">
+						<x-kit-card href="https://httpie.io/" name="HTTPie" line="How I explore and test APIs while I'm building them.">
 							<x-slot:mark>
 								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 470" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white h-9 w-auto">
 									<path d="M1322.19 73.91a36.56 36.56 0 0 1 36.56-36.29h3.41a36.56 36.56 0 0 1 36.56 36.83 36.56 36.56 0 0 1-36.56 36.29h-3.41a36.56 36.56 0 0 1-36.56-36.83Zm6.16 276.93V142.35a7.94 7.94 0 0 1 8-7.94h48.32a7.93 7.93 0 0 1 7.94 7.94v208.49a7.94 7.94 0 0 1-7.94 7.94h-48.37a8 8 0 0 1-7.95-7.94ZM1635.31 233.34c0-61.06-33.28-105.09-101.71-105.09-72.17 0-114.82 45.45-114.82 123.08 0 74.79 46.86 113.6 113.89 113.6 56.83 0 85.93-27.17 98.33-63.86a8 8 0 0 0-5.34-10.28l-40.32-11.39a8 8 0 0 0-9.54 4.73c-5.77 14.37-16.57 25.42-42.2 25.42-29.32 0-46.06-13.62-50.74-44.29a7.17 7.17 0 0 0 .81.08h143.7a8 8 0 0 0 7.94-7.94v-24.06Zm-103.58-51.6c28.59 0 43.12 15.15 45 45H1483c4.21-31.74 20.61-45 48.73-45ZM581.91 358.75h-48.35a7.93 7.93 0 0 1-7.94-7.94V76.39a7.93 7.93 0 0 1 7.94-7.94h48.35a7.93 7.93 0 0 1 7.94 7.94v84.66a6 6 0 0 0 11.22 2.77c13.45-25.56 34.68-35.33 60.42-35.69 38.66-.55 70 31.45 70 70.12v152.56a7.94 7.94 0 0 1-7.94 7.94h-47.92a7.94 7.94 0 0 1-7.94-7.94V227.1c0-23.21-10.32-40.73-37-40.73-25.79 0-40.8 15.15-40.8 40.73v123.71a7.93 7.93 0 0 1-7.98 7.94ZM1052.84 306.12a7.94 7.94 0 0 0-9.77-6.78c-6.47 1.55-13.73 3.05-20.35 3.05-19.23 0-25.79-8.52-25.79-26.52v-87.61h50.67a7.94 7.94 0 0 0 7.94-7.94v-38.1a8 8 0 0 0-7.94-7.95h-50.67V85.86a7.94 7.94 0 0 0-7.93-7.94h-47.9a7.93 7.93 0 0 0-7.94 7.94v48.41h-90.49V85.86a7.94 7.94 0 0 0-7.94-7.94h-47.89a7.93 7.93 0 0 0-7.94 7.94v48.41h-17.85a7.94 7.94 0 0 0-7.94 7.95v38.1a7.93 7.93 0 0 0 7.94 7.94h17.85v99.93c0 42.62 21.57 77.19 73.15 77.19 21.16 0 32.43-2.5 46.08-6.56a8 8 0 0 0 5.65-8.56l-5.2-44.14a7.94 7.94 0 0 0-9.77-6.78c-6.47 1.55-13.73 3.05-20.35 3.05-19.23 0-25.79-8.52-25.79-26.52v-87.61h90.49v99.93c0 42.62 21.57 77.19 73.14 77.19 21.17 0 32.44-2.5 46.09-6.56a8 8 0 0 0 5.65-8.56ZM1219.14 365.27c-28.49 0-49.51-10.92-62.87-35.86a6 6 0 0 0-11.19 2.84v82.83a7.93 7.93 0 0 1-7.94 7.94h-48.32a7.93 7.93 0 0 1-8-7.94V142.21a8 8 0 0 1 8-7.94h48.32a7.94 7.94 0 0 1 7.94 7.94v18.95c0 6.13 8.21 8.3 11.15 2.92 13.74-25.16 35.63-36 64.31-36 53.43 0 81.08 44 81.08 116.92 0 75.78-28.62 120.27-82.48 120.27Zm19.21-119.76c0-37.39-14.06-59.17-46.4-59.17-29.53 0-46.87 20.35-46.87 57.28v4.26c0 36.45 17.34 59.17 46.87 59.17 31.87 0 46.4-22.72 46.4-61.54ZM394.41 102.12C394 45.31 346.61 0 289.8 0H104.69C48.31 0 1.09 44.6 0 101a103.07 103.07 0 0 0 103 104.92h82.7a6 6 0 0 1 2.39 11.42L61.31 272.91A103.09 103.09 0 0 0 0 367.83C.43 424.65 47.79 470 104.62 470H148c57.23 0 104.88-45.9 104.79-103.13a103.1 103.1 0 0 0-64.49-95.31 5.94 5.94 0 0 1-.1-10.94l145-63.58a103.08 103.08 0 0 0 61.21-94.92Z"/>
@@ -332,7 +332,7 @@
 							</x-slot:mark>
 						</x-kit-card>
 
-						<x-kit-card href="https://www.apple.com/airpods-max/" name="AirPods Max" line="Midnight, for focus time and calls.">
+						<x-kit-card href="https://www.apple.com/airpods-max/" name="AirPods Max" line="In Midnight, for heads-down focus and team calls.">
 							<x-slot:mark><flux:icon.headphones stroke-width="1.5" class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
 						</x-kit-card>
 
@@ -344,7 +344,7 @@
 							<x-slot:mark><flux:icon.finger-print class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
 						</x-kit-card>
 
-						<x-kit-card name="Bear & Obsidian" line="Where notes, specs and half-finished ideas live.">
+						<x-kit-card name="Bear & Obsidian" line="Where notes, specs, and half-finished ideas live.">
 							<x-slot:mark>
 								<a href="https://bear.app/" target="_blank" rel="noopener" class="transition-transform hover:scale-110"><img src="/images/kit/bear-icon.webp" alt="Bear" class="size-10"/></a>
 								<a href="https://obsidian.md/" target="_blank" rel="noopener" class="transition-transform hover:scale-110"><img src="https://cdn.simpleicons.org/obsidian/c792ea" alt="Obsidian" class="size-9"/></a>
@@ -416,35 +416,35 @@
 	
 			<div class="space-y-4 text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
 				<p>
-					Transparency is at the core of this project. When you interact with this site, I collect a minimal amount of location data based on your IP address to visualize global connections.
+					This guestbook is meant to be lightweight and transparent. When you visit the site, I look up an approximate location from your IP address to place a pin on the map.
 				</p>
 	
 				<div class="space-y-2">
 					<h4 class="font-bold text-pale-night-black dark:text-pale-night-white">What I Collect</h4>
 					<ul class="list-disc list-inside space-y-1 ml-2">
-						<li>Approximate City, State, and Country.</li>
-						<li>General geographic coordinates (Latitude/Longitude).</li>
-						<li>Your name and profile information (if provided by your auth provider).</li>
-						<li>Your public message (if you choose to sign the guestbook).</li>
+						<li>Approximate city, state, and country.</li>
+						<li>General geographic coordinates (latitude and longitude).</li>
+						<li>Your name and profile info, if shared by your sign-in provider.</li>
+						<li>Your message, if you choose to sign the guestbook.</li>
 					</ul>
 				</div>
 	
 				<div class="space-y-2">
-					<h4 class="font-bold text-pale-night-black dark:text-pale-night-white">My Commitment to Your Privacy</h4>
+					<h4 class="font-bold text-pale-night-black dark:text-pale-night-white">How It's Used</h4>
 					<p>
-						While I may receive your full name from an authentication provider, I <span class="text-pale-night-blue font-bold italic">never</span> display it publicly. Only your first name and last initial (e.g., John D.) will be shown on the map.
+						Even if your sign-in provider shares your full name, I <span class="text-pale-night-blue font-bold italic">never</span> display it publicly. Pins show your first name and last initial (e.g., John D.), a single name if that's all you share, or "Anonymous" if no name is provided.
 					</p>
 					<p>
-						Your data will <span class="text-pale-night-blue font-bold italic">never</span> be shared, sold, or used for any purpose beyond this platform. It exists solely to visualize global traffic and to allow friends, acquaintances, and colleagues to connect.
+						Your data will <span class="text-pale-night-blue font-bold italic">never</span> be shared, sold, or used for anything outside this site. It's only here to map recent visitors and let people say hello.
 					</p>
 				</div>
 	
 				<p>
-					By signing the guestbook, you agree to have your public message and approximate location displayed on the global map. You can choose to keep your message private at any time, which will remove it from the public map display.
+					By signing the guestbook, you agree to have your public message and approximate location shown on the map. You can mark your message private at any time to keep it off the map, and only I'll see it.
 				</p>
 	
 				<p class="text-xs italic">
-					This feature showcases technical expertise in geocoding, mapping, and system architecture, while fostering a sense of global community among visitors.
+					Built as a small Laravel and MapKit demo. Thanks for being part of it.
 				</p>
 			</div>
 	

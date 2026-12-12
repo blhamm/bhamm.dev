@@ -38,7 +38,7 @@
                 <flux:navlist.item href="#about" x-bind:data-current="currentSection === 'about'" class="data-current:text-pale-night-black! dark:data-current:text-white!">About</flux:navlist.item>
                 <flux:navlist.item href="#expertise" x-bind:data-current="currentSection === 'expertise'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Expertise</flux:navlist.item>
                 <flux:navlist.item href="#guestbook" x-bind:data-current="currentSection === 'guestbook'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Guestbook</flux:navlist.item>
-                <flux:navlist.item href="#kit" x-bind:data-current="currentSection === 'kit'" class="data-current:text-pale-night-black! dark:data-current:text-white!">My Tools</flux:navlist.item>
+                <flux:navlist.item href="#kit" x-bind:data-current="currentSection === 'kit'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Tool Kit</flux:navlist.item>
             </flux:navlist>
         </div>
 
@@ -97,7 +97,7 @@
             <flux:navlist.item href="#guestbook" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
                 Guestbook</flux:navlist.item>
             <flux:navlist.item href="#kit" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
-                My Tools</flux:navlist.item>
+                Tool Kit</flux:navlist.item>
         </flux:navlist>
     </div>
 </header>

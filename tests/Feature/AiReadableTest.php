@@ -13,7 +13,9 @@ it('serves llms-full.txt correctly', function () {
 
     $response->assertStatus(200);
     $response->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
-    $response->assertSee('Full Technical Context', false);
+    $response->assertSee('Brandon Hamm: Senior Product Engineer', false);
+    $response->assertDontSee('Senior Software Engineer', false);
+    $response->assertDontSee('#work', false);
 });
 
 it('includes the llms.txt discovery link in head', function () {
@@ -32,7 +34,7 @@ it('negotiates markdown content for AI crawlers', function () {
 
     $response->assertStatus(200);
     $response->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
-    $response->assertSee('Full Technical Context', false);
+    $response->assertSee('Brandon Hamm: Senior Product Engineer', false);
 
     $responseBot = $this->withHeaders([
         'User-Agent' => 'Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/gptbot)',
@@ -40,5 +42,5 @@ it('negotiates markdown content for AI crawlers', function () {
 
     $responseBot->assertStatus(200);
     $responseBot->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
-    $responseBot->assertSee('Full Technical Context', false);
+    $responseBot->assertSee('Brandon Hamm: Senior Product Engineer', false);
 });

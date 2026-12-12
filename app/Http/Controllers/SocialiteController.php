@@ -18,7 +18,7 @@ class SocialiteController extends Controller
     public function redirect(string $provider): RedirectResponse
     {
         if (Feature::inactive("auth-{$provider}")) {
-            return redirect('/')->with('error', "Authentication via {$provider} is currently unavailable.");
+            return redirect('/')->with('error', "Sign-in with {$this->providerName($provider)} isn't available right now.");
         }
 
         return Socialite::driver($provider)->redirect();
@@ -37,7 +37,7 @@ class SocialiteController extends Controller
                 'exception' => $e,
             ]);
 
-            return redirect('/')->with('error', 'Authentication failed.');
+            return redirect('/')->with('error', "Sign-in didn't go through. Please try again.");
         }
 
         $ip = $request->ip();
@@ -95,5 +95,16 @@ class SocialiteController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/');
+    }
+
+    /**
+     * The provider's name as people know it, for messages.
+     */
+    private function providerName(string $provider): string
+    {
+        return match ($provider) {
+            'github' => 'GitHub',
+            default => ucfirst($provider),
+        };
     }
 }

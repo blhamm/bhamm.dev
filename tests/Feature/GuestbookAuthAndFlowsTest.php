@@ -21,7 +21,7 @@ test('socialite redirect redirects to home with error when feature is inactive',
     $response = $this->get('/auth/github/redirect');
 
     $response->assertRedirect('/');
-    $response->assertSessionHas('error', 'Authentication via github is currently unavailable.');
+    $response->assertSessionHas('error', "Sign-in with GitHub isn't available right now.");
 });
 
 test('socialite callback handles exception gracefully and redirects with error', function () {
@@ -30,7 +30,7 @@ test('socialite callback handles exception gracefully and redirects with error',
     $response = $this->get('/auth/github/callback');
 
     $response->assertRedirect('/');
-    $response->assertSessionHas('error', 'Authentication failed.');
+    $response->assertSessionHas('error', "Sign-in didn't go through. Please try again.");
 });
 
 test('signout logs out signee and invalidates session', function () {

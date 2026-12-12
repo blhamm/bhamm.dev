@@ -110,7 +110,7 @@ it('returns a welcome page', function () {
     }
     $response->assertSeeInOrder([
         'Since Laravel 3.2',
-        'A decade deep in Laravel',
+        'Over a decade deep in Laravel',
         'Eloquent &amp; Query Tuning',
         'Queues &amp; Horizon',
         'Testing with Pest',
@@ -133,7 +133,7 @@ it('returns a welcome page', function () {
     $response->assertSee("addEventListener('popstate'", false);
     $response->assertSee('Also in the toolbox');
     $response->assertSee('Say Hi, Stranger');
-    $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'Zed', 'My daily editor by the new year', 'JetBrains', 'AI Companions', 'Cursor', 'Claude', 'Paraframe', 'Junie', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
+    $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'Zed', 'Fast becoming my daily editor', 'JetBrains', 'AI Companions', 'Cursor', 'Claude', 'Paraframe', 'Junie', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
     $response->assertDontSee('mask-image:linear-gradient(to_left,#000_58%,transparent)', false);
     $response->assertDontSee('mask-image:linear-gradient(to_bottom,#000_48%,transparent)', false);
     $response->assertDontSee('from-pale-night-teal/40', false);
@@ -176,7 +176,7 @@ it('returns a welcome page', function () {
     $response->assertDontSee('text-purple-600 dark:text-pale-night-purple size-10', false);
     expect(file_exists(public_path('images/kit/claude.svg')))->toBeTrue()
         ->and(file_exists(public_path('images/kit/paraframe.svg')))->toBeTrue();
-    $response->assertSee('Drop a pin and say hey!');
+    $response->assertSee('Drop a pin and leave a note!');
     $response->assertSeeInOrder(['Also in the toolbox', 'Brands I&#039;ve Shipped For', 'sized/American_Express_logo-knockout.webp', 'United_logo-flat.svg', 'Say Hi, Stranger'], false);
     $response->assertDontSee('Core Expertise &amp; Systems', false);
     $response->assertSee('<section id="expertise" class="relative -mt-[calc(3rem+1px)] mb-12" aria-labelledby="expertise-heading">', false);
@@ -199,7 +199,7 @@ it('returns a welcome page', function () {
     $response->assertSee('lg:grid-rows-[auto_1fr_auto]', false);
     $response->assertSee('lg:grid-rows-subgrid', false);
     $response->assertDontSee('packages I\'ve open-sourced');
-    $response->assertSee('Go, Kubernetes and Rust');
+    $response->assertSee('Go, Kubernetes, and Rust');
     $response->assertDontSee('@fluxStyles', false);
     $response->assertSee('data-expertise-art', false);
     $response->assertSee('order-first mx-auto size-32', false);
@@ -239,7 +239,9 @@ it('returns a welcome page', function () {
     $response->assertSee('fixed inset-0 top-16 z-40 bg-black/45 md:hidden', false);
     $response->assertSee('bg-pale-night-white shadow-xl md:hidden dark:border-zinc-800 dark:bg-pale-night-darker', false);
     $response->assertDontSee('bg-pale-night-white/95', false);
-    expect(substr_count($response->getContent(), 'My Tools'))->toBe(2);
+    expect(substr_count($response->getContent(), 'Tool Kit'))->toBe(4);
+    $response->assertDontSee('My Tools');
+    $response->assertSee('My Tool Kit');
     $response->assertSee('GitHub Actions');
     expect(substr_count($response->getContent(), 'class="ops-segment"'))->toBe(4)
         ->and(file_get_contents(resource_path('js/expertise-animations.js')))->toContain('duration: lineStep')
@@ -253,7 +255,7 @@ it('returns a welcome page', function () {
     $response->assertSee('flex size-11 items-center justify-center rounded-full', false);
     $response->assertSee('inline-flex size-11 items-center justify-center text-pale-night-black/70', false);
     $response->assertDontSee('inline-flex min-h-11 items-center text-pale-night-black', false);
-    $response->assertSeeInOrder(['Currently Exploring', '-indent-4 pl-4 text-sm leading-5', '&gt;</span>Go, Kubernetes and Rust', 'after:-inset-y-3', 'the new official Go framework.<span aria-hidden="true" class="bg-ink-green/70 dark:bg-pale-night-green/70'], false);
+    $response->assertSeeInOrder(['Currently Exploring', '-indent-4 pl-4 text-sm leading-5', '&gt;</span>Go, Kubernetes, and Rust', 'after:-inset-y-3', 'Laravel&#039;s own Go framework.<span aria-hidden="true" class="bg-ink-green/70 dark:bg-pale-night-green/70'], false);
     $response->assertSee('not-aria-selected:hover:bg-pale-night-black/[2.5%] aria-selected:bg-pale-night-black/8 dark:not-aria-selected:hover:bg-white/[3.5%] dark:aria-selected:bg-white/10', false);
     $response->assertDontSee("&& 'bg-pale-night-black/5 dark:bg-white/6'", false);
     $response->assertSeeInOrder(['Deploy-Aware Dashboards', '</dl>', 'mt-8 border-t border-zinc-200 pt-7 lg:pt-8 dark:border-frame" data-toolbox', 'Also in the toolbox', 'Grafana', 'id="expertise-panel-devops"'], false);
@@ -272,16 +274,16 @@ it('returns a welcome page', function () {
         'enterprise Laravel platforms',
         'tests under everything.',
         'md:grid-cols-[max-content_max-content] md:gap-x-14 xl:grid-cols-[repeat(3,max-content)] xl:gap-x-10 py-6"',
-        'Product development',
+        'Platform scale',
         'Enterprise',
         'Idea to launch',
         '0 → 1',
-        'Ownership',
-        'End to end',
+        'Product ownership',
+        'End-to-end',
         'href="#guestbook"',
         'Say Hi',
         'href="#kit"',
-        'See My Setup',
+        'See My Tool Kit',
         'alt="Brandon Hamm"',
     ], false);
     $response->assertDontSee('See What I Build');
@@ -338,4 +340,29 @@ it('returns a welcome page', function () {
     $response->assertSee('alt="Brandon Hamm"', false);
 
     $response->assertStatus(200);
+});
+
+test('site copy follows the release pass', function () {
+    $response = $this->get('/');
+
+    $response->assertSee('Brandon Hamm is a Senior Product Engineer building enterprise Laravel platforms: APIs, queues, observability, and the interfaces that tie them together.', false);
+    $response->assertSee("queues that don't stall", false);
+    $response->assertDontSee('never go cold');
+    $response->assertSee('Apps upgraded from Laravel 5 to the latest without downtime, plus packages proven in production first.');
+    $response->assertSee('TypeScript and strict PHPStan catch contract mismatches long before code review.');
+    $response->assertDontSee('so the compiler catches it first');
+    $response->assertSee("How It's Used</h4>", false);
+    $response->assertSee('Built as a small Laravel and MapKit demo. Thanks for being part of it.');
+    $response->assertDontSee('Transparency is at the core of this project.');
+    $response->assertSee('In Midnight, for heads-down focus and team calls.');
+    $response->assertSee('Extra model access, handy for a second opinion on a tricky change.');
+
+    expect(file_get_contents(resource_path('js/app.js')))
+        ->toContain('"I build what people rely on.",')
+        ->not->toContain('I write, test and ship code.')
+        ->and(file_get_contents(resource_path('js/guestbook-map.js')))
+        ->toContain("'Stopped by to say hi.'")
+        ->not->toContain("'Thanks for stopping by!'")
+        ->and(file_get_contents(resource_path('views/livewire/guestbook-form.blade.php')))
+        ->toContain('Posting…');
 });

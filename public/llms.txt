@@ -1,15 +1,18 @@
 # Brandon Hamm
 
-> Senior Software Engineer & Full-Stack Architect specializing in Laravel ecosystem mastery, enterprise system architecture, advanced full-stack JavaScript, and cloud infrastructure.
+> Senior Product Engineer building enterprise Laravel platforms: APIs, data layers, observability, and the interfaces that tie them together.
 
 ## About
-- Portfolio & Personal Site: https://bhamm.dev
-- Core Expertise: PHP/Laravel (building with Laravel since its early versions), Advanced JavaScript & Frontend Ecosystems, System Architecture, Database Optimization, DevOps & Observability.
-- Engineering Philosophy: Pragmatic, project-driven tool selection. Architecture and stack decisions are driven by product scale, performance needs, and domain requirements—not rigid preferences.
+- Site: https://bhamm.dev
+- Experience: Building for the web since 2008; working with Laravel since v3.2.
+- Focus: Enterprise platform development, 0 → 1 product delivery, and end-to-end ownership from design collaboration through production operations.
+- Philosophy: Pragmatic, product-driven engineering. Architecture and tooling follow user needs, scale, and maintainability, never dogma.
 
-## Key Sections & Expertise
-- [Expertise & Skills](https://bhamm.dev/#expertise): Observability, API Design, Database Architecture, Advanced Laravel Ecosystem, DevOps, Frontend Engineering.
-- [Projects & Work](https://bhamm.dev/#work): High-performance web applications, interactive UI components, and resilient backend services.
+## Page Sections
+- [About](https://bhamm.dev/#about): Background, product ownership, and focus areas.
+- [Expertise](https://bhamm.dev/#expertise): Laravel & PHP, API & Backend System Design, Databases & Data Layer, Observability & System Reliability, Deployment & Infrastructure, Engineering Standards & Craft, and Frontend Architecture & Design Systems.
+- [Guestbook](https://bhamm.dev/#guestbook): Interactive MapKit and GeoIP Laravel demo where visitors can drop a pin and leave a note.
+- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, and AI workflow.
 
-## Full Content
-- [Full Site Context (Markdown)](https://bhamm.dev/llms-full.txt): Detailed breakdown of professional history, engineering philosophy, and technical breadth for LLM ingestion.
+## Full Context
+- [Full Site Context (Markdown)](https://bhamm.dev/llms-full.txt): Complete overview of Brandon Hamm's expertise, engineering standards, brands shipped for, and links.

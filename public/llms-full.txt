@@ -1,32 +1,40 @@
-# Brandon Hamm - Full Technical Context
+# Brandon Hamm: Senior Product Engineer
 
-> Senior Software Engineer & Full-Stack Architect specializing in enterprise Laravel systems, extensive full-stack JavaScript engineering, and robust cloud infrastructure.
+> Senior Product Engineer building enterprise Laravel platforms: clean interfaces, resilient APIs, healthy queues, observability, and calm production operations.
 
 ## Overview
-Brandon Hamm is a Senior Software Engineer with decades of hands-on experience building scalable web applications, distributed APIs, and immersive interactive frontends. Having worked with Laravel since its earliest days (v3.2+) alongside deep mastery of modern JavaScript ecosystems, Brandon brings a seasoned, architectural perspective to software development.
+Brandon Hamm has been building for the web since 2008 and working with Laravel since v3.2. He leads and ships enterprise web platforms end to end, bridging product design, backend architecture, data modeling, CI/CD, and production reliability.
 
-## Engineering Philosophy & Pragmatism
-- **Project-Driven Tech Selection:** Tools and frameworks are chosen based on what best serves the product's requirements, scale, team dynamics, and lifecycle—not personal dogmatism or rigid defaults. While technologies like Livewire, Tailwind CSS, or Alpine.js power this specific interactive home page demo, they are selected per project needs rather than used universally.
-- **Deep Laravel Ecosystem Mastery:** Extensive experience across the entire breadth of Laravel and PHP packages, queue systems, event-driven architectures, testing suites, and performance tuning.
-- **Extensive JavaScript Expertise:** Decades of front-end and full-stack JavaScript/TypeScript engineering, ranging from vanilla performance optimization to complex reactive frameworks, state management, and declarative animation engines (such as GSAP).
+Brands shipped for include American Express, Starbucks, Uber, Chase, United Airlines, Emirates, Marriott, Lufthansa, Air Canada, Singapore Airlines, and Cathay Pacific.
 
-## Core Technical Strengths & Architecture
-- **Backend & Laravel Ecosystem:** Enterprise API design, complex relational database architecture & tuning, authentication/authorization, queuing and background workers, and automated testing pipelines.
-- **Frontend Engineering:** Modern JavaScript/TypeScript, reactive UI architectures, component-driven design, micro-animations (GSAP, Lenis), and performance optimization.
-- **DevOps & Infrastructure:** Cloud architecture, deployment automation, containerization, observability, and monitoring.
+## Engineering Approach
+- **Product Ownership:** Comfortable taking ideas from 0 → 1 and staying around to operate them in production. Technical decisions prioritize user experience, team velocity, and long-term maintainability.
+- **Pragmatic Tool Selection:** Stack choices fit the problem and the team rather than personal dogma. bhamm.dev runs on Laravel, Livewire Volt, Flux UI, Tailwind CSS, GSAP, and Laravel Cloud; other projects use Vue, React, TypeScript, or whatever best serves the product.
+- **Team-First Craft:** Automated tests (Pest, PHPUnit), strict static analysis (PHPStan, TypeScript), clear commit history, and actionable alerts, so any teammate can ship and refactor with confidence.
 
-## Key Sections on bhamm.dev
-1. **Hero & Intro:** Immersive particle canvas, greeting, and high-end animations.
-2. **Expertise:** Modular cards highlighting:
-   - Observability & Monitoring
-   - API Design & Architecture
-   - Database Architecture & Optimization
-   - Laravel Ecosystem & Advanced Patterns
-   - DevOps & Cloud Infrastructure
-   - Frontend Engineering & Animations
-3. **Projects / Carousel:** Showcasing production-grade applications, reusable component libraries, and robust architectures.
-4. **Interactive Map / Guestbook:** GeoIP integration allowing visitors to view global visitor distribution and sign an authenticated guestbook.
+## Expertise Areas
+1. **Laravel & PHP (`#expertise/laravel`):** Eloquent query tuning, high-throughput queues with Horizon, Pest feature testing, zero-downtime upgrades from Laravel 5 to the latest release, and package development. Also uses Livewire, Volt, Flux, Reverb, and multi-tenancy.
+2. **API & Backend System Design (`#expertise/api`):** Self-documenting REST and JSON:API, OAuth2 (PKCE and client credentials), Redis-backed async workflows, webhooks, and event-driven architecture.
+3. **Databases & Data Layer (`#expertise/database`):** PostgreSQL, MySQL, and SQLite relational modeling, Redis caching and queues, schema evolution, and query profiling.
+4. **Observability & System Reliability (`#expertise/observability`):** Grafana, OpenTelemetry (OTLP), Prometheus, structured queryable logging, deploy-annotated dashboards, and user-impact alerting.
+5. **Deployment & Infrastructure (`#expertise/devops`):** Docker multi-stage builds, GitHub Actions CI/CD, Ansible, Terraform, containerized services on AWS, and zero-downtime releases.
+6. **Engineering Standards & Craft (`#expertise/engineering`):** Testing as design, strict PHPStan and TypeScript type safety, pragmatic SOLID principles, readable git history, and dependency hygiene.
+7. **Frontend Architecture & Design Systems (`#expertise/frontend`):** Design systems and tokens, Vue, React, TypeScript, Tailwind CSS, Figma-to-code collaboration, GSAP, and accessible, responsive layouts.
 
-## Contact & Links
+Currently exploring Go, Kubernetes, Rust, and Laravel for Go.
+
+## Site Overview (bhamm.dev)
+- **Hero & About (`#hero`, `#about`):** Intro terminal and an overview of end-to-end product ownership and experience since 2008.
+- **Expertise Explorer (`#expertise`):** Interactive terminal-style explorer covering all seven technical areas.
+- **Brands Marquee:** Selected global brands shipped for.
+- **Interactive Guestbook (`#guestbook`):** Live Laravel, GeoIP, and MapKit demo with GitHub, Google, and Apple sign-in and optional private messages.
+- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe, Junie).
+- **Ship It Finale:** Scroll-driven Laravel Cloud deploy terminal closing out the page.
+
+## Links
 - Website: https://bhamm.dev
-- GitHub / Professional profiles linked directly from the site header and footer.
+- GitHub: https://github.com/blhamm
+- LinkedIn: https://www.linkedin.com/in/blhamm/
+- dev/null: https://dev-null.sh/@blhamm
+
+Social profiles are linked from the site footer.
