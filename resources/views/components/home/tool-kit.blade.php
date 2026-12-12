@@ -4,7 +4,6 @@
         <h2 class="typing-animation visible text-pale-night-black dark:text-pale-night-white text-xl font-bold md:text-3xl">
             My Tool Kit
         </h2>
-        <x-gsap-wrapper animation="scale-up" :scrub="true" end="top 45%">
         <x-bento-grid>
             {{-- Featured --}}
             {{-- The laptop shows whole: beside the text on desktop, above it on phones, sized so
@@ -113,6 +112,5 @@
                 </x-slot:mark>
             </x-kit-card>
         </x-bento-grid>
-        </x-gsap-wrapper>
     </section>
 </div>

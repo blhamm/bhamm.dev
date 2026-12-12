@@ -106,7 +106,9 @@ it('keeps the hero inside the visible screen and lets about appear without an en
         ->assertSee('<section id="hero" class="relative flex h-svh', false)
         ->assertDontSee('<section id="hero" class="relative flex h-screen', false);
 
-    expect(file_get_contents(resource_path('views/components/home/about.blade.php')))->not->toContain('x-gsap-wrapper');
+    expect(file_get_contents(resource_path('views/components/home/about.blade.php')))->not->toContain('x-gsap-wrapper')
+        ->and(file_get_contents(resource_path('views/components/home/tool-kit.blade.php')))->not->toContain('x-gsap-wrapper')
+        ->and(resource_path('views/components/gsap-wrapper.blade.php'))->not->toBeFile();
 });
 
 it('keeps the deploy duration on the same line as the word before it', function () {
