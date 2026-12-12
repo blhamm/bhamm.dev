@@ -20,7 +20,10 @@
             class="block h-auto w-full origin-bottom"
         />
     </div>
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {{-- The page frame's rails, continued to the bottom. The footer is positioned for the elephant,
+         so its background paints over the page's own rails. See frame-rails. --}}
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 hidden w-full max-w-7xl -translate-x-1/2 border-x border-zinc-200 min-[1360px]:block dark:border-frame"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-8">
             <div class="md:flex md:items-center md:justify-between">
                 <div class="flex justify-center space-x-6 md:order-2">

@@ -274,7 +274,7 @@ const terminal = document.querySelector('.terminal-window');
 const terminalWrapper = document.querySelector('.terminal-parallax-wrapper');
 const heroStrings = [
   "Hey, glad you're here.",
-  "I build what people rely on.",
+  "I build things people rely on.",
   "I'm a proud dad!",
   "I love hiking and all dogs.",
   "Thanks for stopping by!",

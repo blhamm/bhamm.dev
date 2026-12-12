@@ -185,6 +185,8 @@ it('returns a welcome page', function () {
     $response->assertSee('width="92" height="92"', false);
     $response->assertSee('width="300" height="72"', false);
     $response->assertSee('min-h-[calc(50px*var(--logo-scale))]', false);
+    $response->assertSee('<section id="experience" class="relative -mt-[calc(3rem+1px)] mb-12" aria-labelledby="experience-label">', false);
+    $response->assertSeeInOrder(['id="experience"', 'md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)]', 'id="experience-label" class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 text-[13px] tracking-[0.2em] uppercase"', 'Travel, finance &amp; hospitality', 'class="marquee', 'alt="American Express"'], false);
     $response->assertSee('alt="Uber"', false);
     $response->assertSee('style="height: calc(25px * var(--logo-scale)); --logo-tone: 0.89"', false);
     $response->assertSee('style="height: calc(20px * var(--logo-scale)); --logo-tone: 0.91"', false);
@@ -307,7 +309,7 @@ it('returns a welcome page', function () {
     $response->assertSee('--logo-tone: 1.25', false);
     $response->assertSee('dark:opacity-[calc(0.55*var(--logo-tone))]', false);
     $response->assertSee('md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]', false);
-    $response->assertSeeInOrder(['id="app"', 'max-w-7xl -translate-x-1/2 border-x', 'id="expertise"', '-mt-12 mb-12', 'id="experience" class="mx-auto max-w-7xl"', '-mt-12 mb-12', 'id="guestbook"', '-mt-12 mb-12', 'id="kit"', '-mt-12 mb-12', 'data-ship-it'], false);
+    $response->assertSeeInOrder(['id="app"', 'max-w-7xl -translate-x-1/2 border-x', 'id="expertise"', '-mt-12 mb-12', 'id="experience" class="relative -mt-[calc(3rem+1px)] mb-12"', '-mt-12 mb-12', 'id="guestbook"', '-mt-12 mb-12', 'id="kit"', '-mt-12 mb-12', 'data-ship-it'], false);
     expect(file_get_contents(resource_path('css/app.css')))->toContain('scroll-padding-top: calc(4rem - 1px);');
     $response->assertSee('<img class="relative block h-auto w-full max-w-none md:h-135 md:w-auto" src="/images/me2-1024.webp"', false);
     $response->assertDontSee('Primary Stack');
@@ -347,6 +349,8 @@ test('site copy follows the release pass', function () {
 
     $response->assertSee('Brandon Hamm is a Senior Product Engineer building enterprise Laravel platforms: APIs, queues, observability, and the interfaces that tie them together.', false);
     $response->assertSee("queues that don't stall", false);
+    $response->assertSeeInOrder(['<footer', 'absolute inset-y-0 left-1/2 hidden w-full max-w-7xl -translate-x-1/2 border-x', 'href="https://github.com/blhamm"'], false);
+    $response->assertSee('leading-tight text-[clamp(1.125rem,5vw,3.5rem)] font-bold"', false);
     $response->assertDontSee('never go cold');
     $response->assertSee('Apps upgraded from Laravel 5 to the latest without downtime, plus packages proven in production first.');
     $response->assertSee('TypeScript and strict PHPStan catch contract mismatches long before code review.');
@@ -358,7 +362,7 @@ test('site copy follows the release pass', function () {
     $response->assertSee('Extra model access, handy for a second opinion on a tricky change.');
 
     expect(file_get_contents(resource_path('js/app.js')))
-        ->toContain('"I build what people rely on.",')
+        ->toContain('"I build things people rely on.",')
         ->not->toContain('I write, test and ship code.')
         ->and(file_get_contents(resource_path('js/guestbook-map.js')))
         ->toContain("'Stopped by to say hi.'")

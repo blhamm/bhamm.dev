@@ -102,8 +102,10 @@
 					</div>
 				</div>
 				<div class="terminal-body min-h-[320px] px-6 py-12 md:px-12 md:py-20">
-					<h1
-						class="typing-animation visible text-pale-night-black dark:text-pale-night-white m-0 leading-tight text-2xl font-bold md:text-6xl"
+					{{-- The typed lines cannot wrap and the terminal clips, so the size follows the viewport: a
+				     30-character line fits from phones up, capped at 3.5rem on desktop. --}}
+				<h1
+						class="typing-animation visible text-pale-night-black dark:text-pale-night-white m-0 leading-tight text-[clamp(1.125rem,5vw,3.5rem)] font-bold"
 						id="hero-typing"
 					><span class="typing-text">Hey, glad you're here.</span></h1>
 				</div>
@@ -209,20 +211,30 @@
 					['src' => 'sized/Cathay_Pacific_logo.svg.webp', 'alt' => 'Cathay Pacific', 'height' => 22, 'width' => 315, 'intrinsic' => 44, 'tone' => 1.25],
 				];
 			@endphp
-			<section id="experience" class="mx-auto max-w-7xl" aria-labelledby="experience-label">
-				<p id="experience-label" class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-8 text-center text-[13px] tracking-[0.2em] uppercase">Brands I've Shipped For</p>
-				<x-marquee class="min-h-[calc(50px*var(--logo-scale))] [--logo-scale:0.66] md:[--logo-scale:1] min-[1360px]:[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
-					@foreach ($brands as $brand)
-						<img
-							src="/images/brands/{{ $brand['src'] }}"
-							alt="{{ $brand['alt'] }}"
-							width="{{ $brand['width'] }}" height="{{ $brand['intrinsic'] }}"
-							loading="lazy" decoding="async"
-							style="height: calc({{ $brand['height'] }}px * var(--logo-scale)); --logo-tone: {{ $brand['tone'] }}"
-							class="w-auto brightness-0 opacity-[calc(0.5*var(--logo-tone))] transition-opacity hover:opacity-90 dark:invert dark:opacity-[calc(0.55*var(--logo-tone))]"
-						/>
-					@endforeach
-				</x-marquee>
+			{{-- One thin framed row on the explorer's columns: the label in the list's 25rem cell, the
+			     logos to its right (side by side from tablets up). Like the explorer, it is pulled onto
+			     the rule above and mb-12 lands the rule below on its bottom edge. --}}
+			<section id="experience" class="relative -mt-[calc(3rem+1px)] mb-12" aria-labelledby="experience-label">
+				<div class="mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1360px]:border-x dark:border-frame dark:bg-frame">
+					<div class="bg-pale-night-white dark:bg-pale-night-black flex flex-col justify-center gap-1.5 px-6 py-4 md:py-5">
+						<p id="experience-label" class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 text-[13px] tracking-[0.2em] uppercase">Brands I've Shipped For</p>
+						<p class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 text-sm"><span class="text-pale-night-black/45 dark:text-pale-night-white/45">//</span> Travel, finance &amp; hospitality</p>
+					</div>
+					<div class="bg-pale-night-white dark:bg-pale-night-black relative flex items-center overflow-hidden py-6 md:py-7">
+						<x-marquee class="min-h-[calc(50px*var(--logo-scale))] [--logo-scale:0.66] md:[--logo-scale:0.84] [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
+							@foreach ($brands as $brand)
+								<img
+									src="/images/brands/{{ $brand['src'] }}"
+									alt="{{ $brand['alt'] }}"
+									width="{{ $brand['width'] }}" height="{{ $brand['intrinsic'] }}"
+									loading="lazy" decoding="async"
+									style="height: calc({{ $brand['height'] }}px * var(--logo-scale)); --logo-tone: {{ $brand['tone'] }}"
+									class="w-auto brightness-0 opacity-[calc(0.5*var(--logo-tone))] transition-opacity hover:opacity-90 dark:invert dark:opacity-[calc(0.55*var(--logo-tone))]"
+								/>
+							@endforeach
+						</x-marquee>
+					</div>
+				</div>
 			</section>
 
 			<x-frame-rule/>
