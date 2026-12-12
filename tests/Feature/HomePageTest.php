@@ -33,8 +33,8 @@ it('opens with the name, the title and a greeting the typewriter starts from', f
 
 it('introduces the work in about, with stats and two ways onward', function () {
     homePage()->assertSeeInOrder([
-        'I design it, build it,',
-        'and keep it running.',
+        'caret-off">I design it, build it,',
+        'typing-continuation visible">and keep it running.',
         'Building for the web since 2008',
         "queues that don't stall",
         'Platform scale',

@@ -7,10 +7,11 @@
     >
         <div class="relative grid gap-10 md:h-148 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
             <div class="flex flex-col justify-center">
-                {{-- Two typed lines, one heading: the second picks up the caret once the first is typed. --}}
+                {{-- Two lines, one heading. The caret sits on the last line: the first span
+                     ends where the sentence breaks, and a caret there stops at the break. --}}
                 <h2 class="text-pale-night-black dark:text-pale-night-white mb-5 flex flex-col items-start text-xl font-bold md:text-4xl">
-                    <span class="typing-animation visible">I design it, build it,</span>
-                    <span class="typing-animation typing-continuation caret-off">and keep it running.</span>
+                    <span class="typing-animation visible caret-off">I design it, build it,</span>
+                    <span class="typing-animation typing-continuation visible">and keep it running.</span>
                 </h2>
                 <p class="text-pale-night-black/80 dark:text-pale-night-white/80 text-lg leading-7 text-pretty">
                     Building for the web since 2008. Today I lead and ship enterprise Laravel platforms:
