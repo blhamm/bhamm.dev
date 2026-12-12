@@ -19,6 +19,7 @@ import { emitParticles, particleUp, heroInView, particleTotal } from '@/particle
 import { isTracing, startFrameTrace, traceFrame, traceMark } from '@/frame-trace.js';
 import { initExpertiseAnimations } from '@/expertise-animations.js';
 import '@/guestbook-map.js';
+import '@/expertise-explorer.js';
 import { initSectionScroll } from '@/section-scroll.js';
 import { initShipIt } from '@/ship-it.js';
 

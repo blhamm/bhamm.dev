@@ -30,8 +30,11 @@ it('can be driven by keyboard, swipe and the back button', function () {
         ->assertSee('aria-label="Back to all areas"', false)
         ->assertSee('x-on:touchstart.passive="swipeStart($event)"', false)
         ->assertSee('aria-label="Next area: API &amp; Backend System Design"', false)
-        ->assertSee("history.pushState({ expertise: key }, '', next)", false)
-        ->assertSee("addEventListener('popstate'", false);
+        ->assertSee('x-data="expertiseExplorer(', false);
+
+    expect(file_get_contents(resource_path('js/expertise-explorer.js')))
+        ->toContain("history.pushState({ expertise: key }, '', next)")
+        ->toContain("window.addEventListener('popstate'");
 });
 
 it('walks through the laravel area in order', function () {
