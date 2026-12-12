@@ -2,7 +2,6 @@
     'href' => null,
     'name',
     'line',
-    'ring' => 'hover:ring-pale-night-blue/50',
     'nameClass' => '',
 ])
 
@@ -10,9 +9,10 @@
     $tag = $href ? 'a' : 'div';
 @endphp
 
+{{-- Hover tints the cell; only the featured card gets a ring. --}}
 <{{ $tag }}
     @if ($href) href="{{ $href }}" target="_blank" rel="noopener" @endif
-    {{ $attributes->class(['bg-pale-night-white dark:bg-pale-night-black flex min-h-52 flex-col gap-8 p-6 ring-inset transition-all hover:ring-2 sm:p-8 md:col-span-4', $ring]) }}
+    {{ $attributes->class(['bg-pale-night-white dark:bg-pale-night-black flex min-h-52 flex-col gap-8 p-6 transition-colors sm:p-8 md:col-span-4', 'hover-cell-tint' => $href]) }}
 >
     {{-- Decorative when the whole card is the link. Bear & Obsidian have no card
          href, so their marks are the actual links and must stay focusable. --}}

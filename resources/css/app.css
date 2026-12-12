@@ -128,6 +128,14 @@ html.lenis body {
  @utility hover-theme-eng { @apply hover:bg-pale-night-purple hover:text-pale-night-black hover:opacity-100; }
  @utility hover-theme-fe { @apply hover:bg-pale-night-teal hover:text-pale-night-black hover:opacity-100; }
 
+ /* Tool Kit cells sit on the grid's line color, so a see-through hover fill
+    would show the lines through it. Mix the tint into the opaque cell color,
+    and leave rings to the featured card. */
+ @utility hover-cell-tint {
+    &:hover { background-color: color-mix(in oklab, var(--color-pale-night-white), var(--color-pale-night-black) 4%); }
+    &:where(.dark, .dark *):hover { background-color: color-mix(in oklab, var(--color-pale-night-black), var(--color-pale-night-white) 4%); }
+ }
+
  @keyframes gradient-flow {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -517,8 +525,11 @@ html:not(.dark) :is(
 }
 
 /* Visible keyboard focus. Unlayered so it wins over utility outline resets.
-   currentColor tracks text that already clears 4.5:1, so the outline clears 3:1. */
-:focus-visible:not(dialog, [role="dialog"]) {
+   currentColor tracks text that already clears 4.5:1, so the outline clears 3:1.
+   Expertise tabs are left out: focus follows selection there, so the selected
+   fill and the accent marker beside it already show where focus is (the tabs
+   also set outline-none, or the browser's own ring would come back). */
+:focus-visible:not(dialog, [role="dialog"], [role="tab"]) {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }

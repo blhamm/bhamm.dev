@@ -251,7 +251,7 @@ const heroText = document.querySelector('#hero-typing');
 const terminal = document.querySelector('.terminal-window');
 const terminalWrapper = document.querySelector('.terminal-parallax-wrapper');
 const heroStrings = [
-  "Hey, I'm Brandon.",
+  "Hey, glad you're here.",
   "I write, test and ship code.",
   "I'm a proud dad!",
   "I love hiking and all dogs.",

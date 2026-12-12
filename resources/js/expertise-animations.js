@@ -7,7 +7,33 @@ import gsap from 'gsap';
  */
 const reduceMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const running = new WeakMap();
+const onScreen = new Set();
 let observer = null;
+
+/*
+ * On desktop every panel stays laid out, stacked in one cell so the explorer
+ * keeps the tallest panel's height, and the unselected ones are only
+ * visibility: hidden. They still intersect, so a scene runs only while its
+ * panel is both on screen and shown.
+ */
+const isShown = (container) => getComputedStyle(container).visibility !== 'hidden';
+
+function sync(container) {
+    const shouldRun = onScreen.has(container) && isShown(container) && !reduceMotionQuery?.matches;
+
+    if (shouldRun === running.has(container)) {
+        return;
+    }
+
+    running.get(container)?.();
+    running.delete(container);
+
+    const svg = container.querySelector('svg');
+
+    if (shouldRun && svg) {
+        running.set(container, startScene(svg, scenes[container.dataset.type]));
+    }
+}
 
 const scenes = {
     laravel: animateLaravel,
@@ -23,20 +49,14 @@ export function initExpertiseAnimations() {
     if (!observer) {
         observer = new IntersectionObserver((entries) => {
             entries.forEach(({ target, isIntersecting }) => {
-                const svg = target.querySelector('svg');
-
-                if (!svg) {
-                    return;
-                }
-
-                running.get(target)?.();
-                running.delete(target);
-
-                if (isIntersecting && !reduceMotionQuery?.matches) {
-                    running.set(target, startScene(svg, scenes[target.dataset.type]));
-                }
+                isIntersecting ? onScreen.add(target) : onScreen.delete(target);
+                sync(target);
             });
         }, { threshold: 0.05 });
+
+        // The explorer fires this after switching panels: stops the one hidden, and
+        // starts the one shown from scratch, so its intro replays.
+        window.addEventListener('expertise:shown', () => onScreen.forEach(sync));
     }
 
     document.querySelectorAll('.expertise-animation-container:not([data-observed])').forEach((container) => {

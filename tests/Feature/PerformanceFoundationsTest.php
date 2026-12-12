@@ -6,7 +6,7 @@ it('renders the hero name and opening line in the initial html', function () {
     $html = $this->get('/')->getContent();
 
     expect($html)->toContain('Brandon Hamm')
-        ->and($html)->toContain("Hey, I'm Brandon.")
+        ->and($html)->toContain("Hey, glad you're here.")
         ->and($html)->toContain('Senior Product Engineer')
         ->and($html)->toContain('id="hero-typing"');
 

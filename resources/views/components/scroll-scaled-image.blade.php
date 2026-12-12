@@ -328,9 +328,13 @@
                 0,
             );
 
-            // The P stem is already near the middle. Any leftover offset is
-            // nudged while the mask is still the opening scale, so the frame
-            // stays solid gradient. After that the only motion is scale.
+            // Zoom out of the P stem while the word drifts to center. The drift
+            // is set in screen space: the stem's on-screen offset grows from 0
+            // to its final distance from center, so it moves a few pixels at
+            // most. Moving the focus in word space instead multiplied every
+            // unit by the opening scale (about 100x) and swept the stem's edge
+            // across the frame in Chrome, whose fallback font sets the P
+            // furthest from center.
             const stem = measureStem();
             const flight = { p: 0 };
             maskScale.value = stem.scale;
@@ -338,14 +342,13 @@
             maskFocus.y = stem.y;
             lastMaskScale = Number.NaN;
             const applyFlight = () => {
-                const t = flight.p;
-                const nudge = t <= 0 ? 0 : t >= 0.1 ? 1 : t / 0.1;
-                const aim = nudge * nudge * (3 - 2 * nudge);
-                maskFocus.x = stem.x + (1000 - stem.x) * aim;
-                maskFocus.y = stem.y + (500 - stem.y) * aim;
-                const scaleT = t <= 0.1 ? 0 : (t - 0.1) / 0.9;
-                const drop = 1 - Math.pow(1 - scaleT, 2);
-                maskScale.value = stem.scale + (1 - stem.scale) * drop;
+                const t = Math.min(1, Math.max(0, flight.p));
+                const drop = 1 - Math.pow(1 - t, 2);
+                const scale = stem.scale + (1 - stem.scale) * drop;
+                const drift = drop * drop * (3 - 2 * drop);
+                maskScale.value = scale;
+                maskFocus.x = stem.x - ((stem.x - 1000) * drift) / scale;
+                maskFocus.y = stem.y - ((stem.y - 500) * drift) / scale;
                 setMaskTransform();
             };
             setMaskTransform();

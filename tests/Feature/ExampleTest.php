@@ -3,7 +3,8 @@
 it('returns a welcome page', function () {
     $response = $this->get('/');
 
-    $response->assertSee("Hey, I'm Brandon.", false);
+    $response->assertSee("Hey, glad you're here.", false);
+    $response->assertDontSee("Hey, I'm Brandon.", false);
     $response->assertSee('Ship It!', false);
     $response->assertSee('https://dev-null.sh/@blhamm');
     $response->assertSee('dev/null');
@@ -37,7 +38,7 @@ it('returns a welcome page', function () {
     $response->assertDontSee('clamp(+=350%)', false);
     $response->assertSee('overflow-x-clip overflow-y-hidden min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]', false);
     $response->assertSee('min-h-screen w-full flex-col', false);
-    $response->assertSeeInOrder(['id="about"', '-mt-16 mb-12', 'id="experience"', 'id="expertise"', 'id="guestbook"', 'id="kit"', 'alt="Ship It!"', '<footer'], false);
+    $response->assertSeeInOrder(['id="about"', '-mt-16 mb-12', 'id="expertise"', 'id="experience"', 'id="guestbook"', 'id="kit"', 'alt="Ship It!"', '<footer'], false);
     $response->assertSee('const renderRun = (progress) =>', false);
     $response->assertDontSee('elephantBob.style.transform', false);
     $response->assertSee('const FOOT_Y_RATIO = 1963 / 1964;', false);
@@ -61,10 +62,15 @@ it('returns a welcome page', function () {
 
     $response->assertSee('-mx-4 grid grid-cols-1 gap-px border-t border-zinc-200 bg-zinc-200 sm:-mx-6 md:grid-cols-12 lg:-mx-8 min-[1360px]:border-x', false);
     $response->assertSee('lg:-mx-8 min-[1360px]:border-x dark:border-frame"', false);
-    $response->assertSee('bg-pale-night-white dark:bg-pale-night-black flex min-h-52 flex-col gap-8 p-6 ring-inset', false);
+    $response->assertSee('bg-pale-night-white dark:bg-pale-night-black flex min-h-52 flex-col gap-8 p-6 transition-colors sm:p-8 md:col-span-4 hover-cell-tint', false);
+    $response->assertDontSee('hover:ring-pale-night-blue/50', false);
+    $response->assertDontSee('hover:ring-pale-night-purple/50', false);
+    $response->assertSeeInOrder(['AI Companions', 'grid gap-px border-t border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4 dark:border-frame dark:bg-frame', 'hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8', 'Cursor'], false);
+    expect(substr_count($response->getContent(), 'hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8'))->toBe(4);
+    expect(file_get_contents(resource_path('css/app.css')))->toContain('@utility hover-cell-tint');
     $response->assertSee("window.scrollTo({ top: this.\$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' })", false);
     $response->assertSee('style="--marquee-duration: 40s"', false);
-    $response->assertSeeInOrder(['id="hero-typing"', '<span class="typing-text">', 'Brandon.</span></h1>'], false);
+    $response->assertSeeInOrder(['id="hero-typing"', '<span class="typing-text">', 'here.</span></h1>'], false);
     $response->assertSee('alt="Laravel Cloud" class="inline-block h-6 w-auto invert dark:invert-0"', false);
     $response->assertSeeInOrder(['end: &#039;top 45%&#039;', 'id="about"', 'My Tool Kit', 'end: &#039;top 45%&#039;'], false);
     $response->assertSee('marquee-track', false);
@@ -104,7 +110,21 @@ it('returns a welcome page', function () {
     $response->assertSee('Also in the toolbox');
     $response->assertSee('Say Hi, Stranger');
     $response->assertSeeInOrder(['id="kit"', 'Daily Driver', 'Space Black, running the macOS 27 developer beta.', 'Zed', 'My daily editor by the new year', 'JetBrains', 'AI Companions', 'Cursor', 'Claude', 'Paraframe', 'Junie', 'Ghostty', 'Iosevka', 'HTTPie', 'AirPods Max', 'LG 5K UltraFine', 'Magic Keyboard', 'Bear &amp; Obsidian', 'Creative Stack', 'Pakt Everyday 22L'], false);
-    $response->assertSee('md:[mask-image:linear-gradient(to_left,#000_58%,transparent)]', false);
+    $response->assertDontSee('mask-image:linear-gradient(to_left,#000_58%,transparent)', false);
+    $response->assertDontSee('mask-image:linear-gradient(to_bottom,#000_48%,transparent)', false);
+    $response->assertDontSee('from-pale-night-teal/40', false);
+    $response->assertSee('md:dark:bg-[radial-gradient(ellipse_at_68%_50%,rgba(199,146,234,0.13),transparent_58%)]', false);
+    $response->assertSee('relative mx-auto w-full max-w-md transition-transform duration-700 group-hover:scale-105 md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[60%]', false);
+    $response->assertSee('text-left outline-none transition-colors', false);
+    expect(file_get_contents(resource_path('css/app.css')))->toContain(':focus-visible:not(dialog, [role="dialog"], [role="tab"])');
+    $response->assertSee('-ml-4 -indent-4 pl-4 text-sm leading-5', false);
+    $response->assertSee("selected === 'laravel' ? 'max-lg:flex! lg:visible!' : 'max-lg:hidden! lg:invisible'", false);
+    $response->assertSee('lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:grid lg:grid-rows-subgrid', false);
+    expect(substr_count($response->getContent(), "'max-lg:hidden lg:invisible'"))->toBe(0);
+    expect(substr_count($response->getContent(), 'max-lg:hidden lg:invisible"'))->toBe(6);
+    $response->assertSee("window.dispatchEvent(new CustomEvent('expertise:shown'))", false);
+    expect(file_get_contents(resource_path('js/expertise-animations.js')))->toContain("addEventListener('expertise:shown'")
+        ->and(file_get_contents(resource_path('js/expertise-animations.js')))->toContain("getComputedStyle(container).visibility !== 'hidden'");
     $response->assertDontSee('md:w-3/5 dark:from-pale-night-purple/40', false);
     $response->assertDontSee('PhpStorm.svg', false);
     $response->assertDontSee('GPU-accelerated terminal experience');
@@ -133,10 +153,18 @@ it('returns a welcome page', function () {
     expect(file_exists(public_path('images/kit/claude.svg')))->toBeTrue()
         ->and(file_exists(public_path('images/kit/paraframe.svg')))->toBeTrue();
     $response->assertSee('Drop a pin and say hey!');
-    $response->assertSeeInOrder(['Brands I&#039;ve Shipped For', 'sized/American_Express_logo-knockout.webp', 'United_logo-flat.svg', 'Also in the toolbox'], false);
+    $response->assertSeeInOrder(['Also in the toolbox', 'Brands I&#039;ve Shipped For', 'sized/American_Express_logo-knockout.webp', 'United_logo-flat.svg', 'Say Hi, Stranger'], false);
+    $response->assertDontSee('Core Expertise &amp; Systems', false);
+    $response->assertSee('<section id="expertise" class="relative -mt-[calc(3rem+1px)] mb-12" aria-labelledby="expertise-heading">', false);
+    $response->assertSee('<h2 id="expertise-heading" class="sr-only">Expertise</h2>', false);
+    $response->assertSeeInOrder(['id="about"', '-mt-16 mb-12', 'id="expertise"'], false);
     $response->assertSee('width="92" height="92"', false);
     $response->assertSee('width="300" height="72"', false);
-    $response->assertSee('min-h-[calc(46px*var(--logo-scale))]', false);
+    $response->assertSee('min-h-[calc(50px*var(--logo-scale))]', false);
+    $response->assertSee('alt="Uber"', false);
+    $response->assertSee('style="height: calc(25px * var(--logo-scale)); --logo-tone: 0.89"', false);
+    $response->assertSee('style="height: calc(20px * var(--logo-scale)); --logo-tone: 0.91"', false);
+    $response->assertSee('style="height: calc(50px * var(--logo-scale)); --logo-tone: 1.22"', false);
     $response->assertSee('anticipatePin: 1', false);
     expect(file_exists(public_path('images/brands/sized/American_Express_logo-knockout.webp')))->toBeTrue()
         ->and(file_exists(public_path('images/brands/sized/Singapore_Airlines_Logo.svg.webp')))->toBeTrue();
@@ -154,7 +182,7 @@ it('returns a welcome page', function () {
     $response->assertSee('data-expertise-connector', false);
     $response->assertDontSee('connectorPath()', false);
     $response->assertDontSee('text-2xl font-bold md:text-4xl', false);
-    expect(substr_count($response->getContent(), 'text-xl font-bold md:text-3xl'))->toBe(3);
+    expect(substr_count($response->getContent(), 'text-xl font-bold md:text-3xl'))->toBe(2);
     $response->assertSee('justify-between gap-8 relative" id="guestbook-header"', false);
     $response->assertDontSee('border-zinc-200 min-[1360px]:block dark:border-white/10', false);
     expect(file_get_contents(resource_path('css/app.css')))->toContain('--color-frame: #3E4251;')
@@ -200,7 +228,12 @@ it('returns a welcome page', function () {
     $response->assertSee('inline-flex h-11 items-center font-brand text-xl', false);
     $response->assertSee('flex size-11 items-center justify-center rounded-full', false);
     $response->assertSee('inline-flex size-11 items-center justify-center text-pale-night-black/70', false);
-    $response->assertSee('inline-flex min-h-11 items-center text-pale-night-black', false);
+    $response->assertDontSee('inline-flex min-h-11 items-center text-pale-night-black', false);
+    $response->assertSeeInOrder(['Currently Exploring', '-indent-4 pl-4 text-sm leading-5', '&gt;</span>Go, Kubernetes and Rust', 'after:-inset-y-3', 'the new official Go framework.<span aria-hidden="true" class="bg-ink-green/70 dark:bg-pale-night-green/70'], false);
+    $response->assertSee('not-aria-selected:hover:bg-pale-night-black/[2.5%] aria-selected:bg-pale-night-black/8 dark:not-aria-selected:hover:bg-white/[3.5%] dark:aria-selected:bg-white/10', false);
+    $response->assertDontSee("&& 'bg-pale-night-black/5 dark:bg-white/6'", false);
+    $response->assertSeeInOrder(['Deploy-Aware Dashboards', '</dl>', 'mt-8 border-t border-zinc-200 pt-7 lg:pt-8 dark:border-frame" data-toolbox', 'Also in the toolbox', 'Grafana', 'id="expertise-panel-devops"'], false);
+    $response->assertDontSee('lg:min-h-24 lg:border-t lg:border-zinc-200', false);
     $response->assertSee('min-h-11 items-center gap-1.5 px-2 text-[13px]', false);
     $response->assertSee('viewBox="0 0 160 160"', false);
     $response->assertDontSee('viewBox="255 175 135 135"', false);
@@ -214,21 +247,26 @@ it('returns a welcome page', function () {
         'Building for the web since 2008',
         'enterprise Laravel platforms',
         'tests under everything.',
-        'md:grid-cols-[max-content_max-content] md:gap-x-14 xl:grid-cols-[repeat(4,max-content)] xl:gap-x-10 py-6"',
-        'Shipping for the web',
-        '2008',
-        'Client launches',
+        'md:grid-cols-[max-content_max-content] md:gap-x-14 xl:grid-cols-[repeat(3,max-content)] xl:gap-x-10 py-6"',
+        'Product development',
         'Enterprise',
         'Idea to launch',
         '0 → 1',
         'Ownership',
         'End to end',
-        'href="#expertise"',
-        'See What I Build',
         'href="#guestbook"',
         'Say Hi',
+        'href="#kit"',
+        'See My Setup',
         'alt="Brandon Hamm"',
     ], false);
+    $response->assertDontSee('See What I Build');
+    $marquee = file_get_contents(resource_path('views/components/marquee.blade.php'));
+    expect($marquee)->toContain("img.loading = 'eager';")
+        ->and($marquee)->toContain('new IntersectionObserver(');
+    $finale = file_get_contents(resource_path('views/components/scroll-scaled-image.blade.php'));
+    expect($finale)->toContain('maskFocus.x = stem.x - ((stem.x - 1000) * drift) / scale;')
+        ->and($finale)->not->toContain('t / 0.1');
     $response->assertDontSee('About Me');
     $response->assertSee('typing-animation visible text-pale-night-black', false);
     expect(file_get_contents(resource_path('js/app.js')))->not->toContain('typeHeading')
@@ -237,7 +275,6 @@ it('returns a welcome page', function () {
     $response->assertDontSee('dot-matrix-container', false);
     $response->assertDontSee('avatar-container', false);
     $response->assertSee('grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)]', false);
-    $response->assertSee('<section id="expertise" class="relative mb-12">', false);
     $response->assertSee('py-12 dark:border-frame">', false);
     $response->assertSee('<p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm', false);
     $response->assertSee('terminal-window relative overflow-hidden border-t', false);
@@ -246,7 +283,7 @@ it('returns a welcome page', function () {
     $response->assertSee('--logo-tone: 1.25', false);
     $response->assertSee('dark:opacity-[calc(0.55*var(--logo-tone))]', false);
     $response->assertSee('md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]', false);
-    $response->assertSeeInOrder(['id="app"', 'max-w-7xl -translate-x-1/2 border-x', 'id="experience" class="mx-auto max-w-7xl"', '-mt-12 mb-12', 'id="expertise"', '-mt-12 mb-12', 'id="guestbook"', '-mt-12 mb-12', 'id="kit"', '-mt-12 mb-12', 'alt="Ship It!"'], false);
+    $response->assertSeeInOrder(['id="app"', 'max-w-7xl -translate-x-1/2 border-x', 'id="expertise"', '-mt-12 mb-12', 'id="experience" class="mx-auto max-w-7xl"', '-mt-12 mb-12', 'id="guestbook"', '-mt-12 mb-12', 'id="kit"', '-mt-12 mb-12', 'alt="Ship It!"'], false);
     expect(file_get_contents(resource_path('css/app.css')))->toContain('scroll-padding-top: 5rem;');
     $response->assertSee('<img class="relative block h-auto w-full max-w-none md:h-135 md:w-auto" src="/images/me2-1024.webp"', false);
     $response->assertDontSee('Primary Stack');

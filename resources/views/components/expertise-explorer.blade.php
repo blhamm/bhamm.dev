@@ -158,7 +158,10 @@
         },
         init() {
             this.$watch('selected', (key) => {
-                this.$nextTick(() => requestAnimationFrame(() => this.updateConnector()));
+                this.$nextTick(() => {
+                    window.dispatchEvent(new CustomEvent('expertise:shown'));
+                    requestAnimationFrame(() => this.updateConnector());
+                });
                 if (!this.hashSync) this.writeAreaHash(key);
             });
             new ResizeObserver(() => this.updateConnector()).observe(this.$root);
@@ -279,8 +282,7 @@
                         :aria-selected="selected === '{{ $area['key'] }}'"
                         :tabindex="selected === '{{ $area['key'] }}' ? 0 : -1"
                         x-on:click="showArea('{{ $area['key'] }}')"
-                        class="grid cursor-pointer grid-cols-[minmax(0,1fr)_1rem] items-start gap-x-3 px-6 py-2.5 text-left transition-colors hover:bg-pale-night-black/5 dark:hover:bg-white/5"
-                        :class="selected === '{{ $area['key'] }}' && 'bg-pale-night-black/5 dark:bg-white/6'"
+                        class="grid cursor-pointer grid-cols-[minmax(0,1fr)_1rem] items-start gap-x-3 px-6 py-2.5 text-left outline-none transition-colors not-aria-selected:hover:bg-pale-night-black/[2.5%] aria-selected:bg-pale-night-black/8 dark:not-aria-selected:hover:bg-white/[3.5%] dark:aria-selected:bg-white/10"
                     >
                         <span class="flex min-w-0 flex-col gap-0.5">
                             <span
@@ -305,8 +307,11 @@
             <span class="bg-pale-night-green mt-1.5 size-2 shrink-0 rounded-full ring-4 ring-pale-night-green/15"></span>
             <div>
                 <p class="text-ink-green dark:text-pale-night-green mb-1 text-[13px] tracking-[0.2em] uppercase dark:opacity-80">Currently Exploring</p>
-                <p class="text-pale-night-black/70 dark:text-pale-night-white/70 text-sm">
-                    Go, Kubernetes and Rust, plus <a href="https://pkg.go.dev/go.laravel.com" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center text-pale-night-black underline decoration-pale-night-black/30 underline-offset-2 transition-colors hover:decoration-current dark:text-pale-night-white dark:decoration-white/30">Laravel for Go</a>, the new official Go framework.
+                {{-- Terminal output with a resting cursor. The prompt hangs out into the gutter under the
+                     dot, so the text itself lines up with the label. The link's hit area reaches 44px
+                     through ::after, so it doesn't open up the tight lines. --}}
+                <p class="text-pale-night-black/70 dark:text-pale-night-white/70 -ml-4 -indent-4 pl-4 text-sm leading-5">
+                    <span aria-hidden="true" class="text-ink-green/70 dark:text-pale-night-green/60 inline-block w-4 indent-0">&gt;</span>Go, Kubernetes and Rust, plus <a href="https://pkg.go.dev/go.laravel.com" target="_blank" rel="noopener" class="relative text-pale-night-black underline decoration-pale-night-black/30 underline-offset-2 transition-colors after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] hover:decoration-current dark:text-pale-night-white dark:decoration-white/30">Laravel for Go</a>, the new official Go framework.<span aria-hidden="true" class="bg-ink-green/70 dark:bg-pale-night-green/70 ml-1 inline-block h-3.5 w-[7px] -translate-y-px align-middle indent-0"></span>
                 </p>
             </div>
         </div>
@@ -325,17 +330,20 @@
         <rect x="0" :y="connector.top" width="3" :height="connector.size" fill="currentColor"/>
     </svg>
 
-    {{-- Detail panel --}}
+    {{-- Detail panel. On desktop every panel shares one cell and the unselected ones are only
+         invisible, so the explorer keeps the tallest panel's height and the page below doesn't
+         jump when switching areas. Phones show one panel at a time, so there they're display: none. --}}
     <div x-ref="detail" id="expertise-detail" :class="open && 'max-lg:flex!'" class="flex min-w-0 flex-col max-lg:hidden lg:col-start-2 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
         @foreach ($areas as $area)
+            {{-- Alpine leaves server-rendered classes in place, so the shown panel overrides them. --}}
             <div
                 role="tabpanel"
                 id="expertise-panel-{{ $area['key'] }}"
                 aria-labelledby="expertise-tab-{{ $area['key'] }}"
-                :class="selected !== '{{ $area['key'] }}' && 'hidden!'"
+                :class="selected === '{{ $area['key'] }}' ? 'max-lg:flex! lg:visible!' : 'max-lg:hidden! lg:invisible'"
                 @class([
-                    'relative flex flex-1 flex-col overflow-hidden bg-pale-night-white p-6 sm:p-10 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:overflow-visible lg:p-0 dark:bg-pale-night-black',
-                    'hidden' => ! $loop->first,
+                    'relative flex flex-1 flex-col overflow-hidden bg-pale-night-white p-6 sm:p-10 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:grid lg:grid-rows-subgrid lg:overflow-visible lg:p-0 dark:bg-pale-night-black',
+                    'max-lg:hidden lg:invisible' => ! $loop->first,
                 ])
             >
                 {{-- Path bar: with traffic lights and cd .. on phones; on desktop just the path, level with the list's bar. --}}
@@ -373,15 +381,16 @@
                         </div>
                     @endforeach
                 </dl>
-                </div>
 
-                <div class="mt-8 lg:m-0 lg:min-h-24 lg:border-t lg:border-zinc-200 lg:bg-pale-night-black/[2.5%] lg:px-10 lg:pt-4 lg:pb-4.5 dark:lg:border-frame dark:lg:bg-black/10" data-toolbox>
-                    <p class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mb-2.5 text-[13px] tracking-[0.2em] uppercase">Also in the toolbox</p>
+                {{-- Ruled off right under the specs it belongs to, rather than in the bottom band. --}}
+                <div class="mt-8 border-t border-zinc-200 pt-7 lg:pt-8 dark:border-frame" data-toolbox>
+                    <p class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 mb-3 text-[13px] tracking-[0.2em] uppercase">Also in the toolbox</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($area['tags'] as $tag)
                             <x-tag subtle>{{ $tag }}</x-tag>
                         @endforeach
                     </div>
+                </div>
                 </div>
 
                 <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 py-4 sm:-mx-10 sm:-mb-10 lg:hidden dark:border-frame dark:bg-black/10">

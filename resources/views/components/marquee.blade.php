@@ -17,19 +17,28 @@
             this.$el.appendChild(clone);
             this.$el.dataset.running = 'true';
         };
-        const pending = [...content.querySelectorAll('img')].filter((img) => !img.complete);
+        // Logos past the strip's right edge are clipped by overflow: hidden, so Chrome and
+        // Firefox never count them as near the viewport and never load them lazily. Once the
+        // strip itself is close, ask for every logo, then start when they're in.
+        new IntersectionObserver((entries, observer) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
 
-        if (pending.length === 0) {
-            start();
-            return;
-        }
+            const pending = [...content.querySelectorAll('img')].filter((img) => !img.complete);
 
-        let loaded = 0;
-        pending.forEach((img) => {
-            const done = () => ++loaded >= pending.length && start();
-            img.addEventListener('load', done, { once: true });
-            img.addEventListener('error', done, { once: true });
-        });
+            if (pending.length === 0) {
+                start();
+                return;
+            }
+
+            let loaded = 0;
+            pending.forEach((img) => {
+                const done = () => ++loaded >= pending.length && start();
+                img.addEventListener('load', done, { once: true });
+                img.addEventListener('error', done, { once: true });
+                img.loading = 'eager';
+            });
+        }, { rootMargin: '400px 0px' }).observe(this.$el);
     }
 }"
     style="--marquee-duration: {{ $speed }}s"
