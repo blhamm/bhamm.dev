@@ -2,16 +2,12 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollToPlugin from 'gsap/ScrollToPlugin';
-import Draggable from 'gsap/Draggable';
-import MotionPathPlugin from 'gsap/MotionPathPlugin';
 
 // Expose to window for global access (Livewire components, Alpine.js)
 // Done before other imports to ensure availability
 window.gsap = gsap;
 window.ScrollTrigger = ScrollTrigger;
 window.ScrollToPlugin = ScrollToPlugin;
-window.Draggable = Draggable;
-window.MotionPathPlugin = MotionPathPlugin;
 window.Lenis = Lenis;
 
 import { isSafari, motionTier, onMotionTier, sampleFrame } from '@/performance.js';
@@ -68,7 +64,7 @@ if (new URLSearchParams(window.location.search).get('debug') === 'trace') {
   }));
 }
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Draggable, MotionPathPlugin);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 // Disable lag smoothing in GSAP to prevent lag/stutter in scroll animations with Lenis
 gsap.ticker.lagSmoothing(0);
