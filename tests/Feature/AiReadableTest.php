@@ -6,6 +6,8 @@ it('serves llms.txt correctly', function () {
     $response->assertStatus(200);
     $response->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
     $response->assertSee('Brandon Hamm', false);
+    $response->assertSeeInOrder(['## Candidate Profile', 'Senior Product Engineer', '18+ years', 'Leadership:', 'Industries:', 'agency and enterprise client work', 'Selected impact:', 'Currently deepening: Go and Kubernetes', 'learning Rust', 'Forward Deployed Engineer', 'Remote preferred', 'Contact: LinkedIn', '## About'], false);
+    $response->assertDontSee('mailto:', false);
 });
 
 it('serves llms-full.txt correctly', function () {
@@ -16,6 +18,7 @@ it('serves llms-full.txt correctly', function () {
     $response->assertSee('Brandon Hamm: Senior Product Engineer', false);
     $response->assertDontSee('Senior Software Engineer', false);
     $response->assertDontSee('#work', false);
+    $response->assertSeeInOrder(['## Candidate Summary', '18+ years', '## Selected Impact', 'millions of records a day', '## Skills'], false);
 });
 
 it('includes the llms.txt discovery link in head', function () {

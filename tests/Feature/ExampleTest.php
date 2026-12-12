@@ -348,6 +348,8 @@ test('site copy follows the release pass', function () {
 
     $response->assertSee('Brandon Hamm is a Senior Product Engineer building enterprise Laravel platforms: APIs, queues, observability, and the interfaces that tie them together.', false);
     $response->assertSee("queues that don't stall", false);
+    $response->assertSee('"hasOccupation":{"@type":"Occupation","name":"Senior Product Engineer","occupationalCategory":"15-1252.00 Software Developers"', false);
+    $response->assertSee('"knowsAbout":["PHP","Laravel"', false);
     $response->assertSee('<circle class="api-packet" cx="25" cy="80" r="3"', false);
     $response->assertSee('<circle class="db-query text-blh-red dark:text-pale-night-red" cx="133" cy="-4" r="3"', false);
     $response->assertDontSee('<circle class="api-response text-cyan-600 dark:text-pale-night-teal" r="3"', false);

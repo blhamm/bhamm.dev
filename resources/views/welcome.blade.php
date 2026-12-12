@@ -32,7 +32,14 @@
 			'url' => $seoUrl,
 			'image' => $seoImage,
 			'description' => $seoDescription,
-			'knowsAbout' => ['Laravel', 'PHP', 'API design', 'Databases', 'Observability', 'DevOps', 'Frontend engineering'],
+			'knowsAbout' => ['PHP', 'Laravel', 'Livewire', 'TypeScript', 'Vue', 'React', 'Tailwind CSS', 'PostgreSQL', 'MySQL', 'Redis', 'REST API design', 'OAuth2', 'Event-driven architecture', 'Docker', 'AWS', 'Terraform', 'CI/CD', 'Observability', 'OpenTelemetry', 'Design systems', 'Pest', 'PHPStan'],
+			'hasOccupation' => [
+				'@type' => 'Occupation',
+				'name' => 'Senior Product Engineer',
+				'occupationalCategory' => '15-1252.00 Software Developers',
+				'description' => 'Full-stack product engineer leading enterprise Laravel platforms end to end, 18+ years building for the web.',
+				'skills' => 'PHP, Laravel, TypeScript, Vue, React, PostgreSQL, Redis, AWS, Docker, Terraform, CI/CD, observability, API design, OAuth2',
+			],
 			'sameAs' => ['https://github.com/blhamm', 'https://www.linkedin.com/in/blhamm/'],
 		];
 	@endphp

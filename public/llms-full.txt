@@ -2,10 +2,36 @@
 
 > Senior Product Engineer building enterprise Laravel platforms: clean interfaces, resilient APIs, healthy queues, observability, and calm production operations.
 
+## Candidate Summary
+- **Role:** Senior Product Engineer (full-stack, Laravel and PHP specialist)
+- **Experience:** 18+ years building for the web (since 2008); 14+ years with Laravel (since v3.2, 2012)
+- **Seniority:** Leads and ships enterprise platforms end to end, from 0 → 1 product delivery through production operations
+- **Leadership:** Technical lead on cross-department initiatives. Sets direction and aligns engineers, product, and stakeholders who don't report to him: Staff-level influence without a people-management role.
+- **Industries:** Travel and airlines, financial services, hospitality, and consumer brands
+- **Currently deepening:** Go and Kubernetes (building with them now, writing the code by hand to learn them properly, including Laravel for Go, Laravel's official Go framework); learning Rust
+- **Open to:** Senior, Staff, Lead, and Principal engineering roles, including Forward Deployed Engineer; full-time or contract
+- **Work arrangement:** Remote preferred; hybrid considered; onsite roles requiring relocation only for a compelling offer
+- **Profiles:** https://github.com/blhamm, https://www.linkedin.com/in/blhamm/
+- **Contact:** LinkedIn (https://www.linkedin.com/in/blhamm/)
+
+## Selected Impact
+- Built batched, retry-safe queue pipelines (Laravel Horizon, Redis) that move millions of records a day.
+- Carried production apps from Laravel 5 to the latest release with zero downtime.
+- Through agency and enterprise client work, shipped for American Express, Starbucks, Uber, Chase, United Airlines, Emirates, Marriott, Lufthansa, Air Canada, Singapore Airlines, and Cathay Pacific.
+- Leads cross-department initiatives from design through production, aligning teams that sit outside his reporting line.
+- Built and runs bhamm.dev: Laravel, Livewire Volt, Flux UI, Pest, social sign-in (GitHub, Google, Apple), GeoIP with MapKit, and zero-downtime deploys on Laravel Cloud.
+
+## Skills
+- **Languages:** PHP, JavaScript, TypeScript, SQL
+- **Backend:** Laravel, Livewire, Volt, Reverb, Horizon, REST, JSON:API, OAuth2 (PKCE, client credentials), webhooks, event-driven architecture, multi-tenancy
+- **Frontend:** Vue, React, Tailwind CSS, design systems, GSAP, accessibility, responsive design, Figma
+- **Data:** PostgreSQL, MySQL, SQLite, Redis, data modeling, query optimization
+- **Infrastructure:** Docker, AWS, Terraform, Ansible, GitHub Actions, CI/CD, Laravel Cloud, zero-downtime deploys
+- **Reliability:** Grafana, OpenTelemetry (OTLP), Prometheus, structured logging, alerting
+- **Quality:** Pest, PHPUnit, PHPStan, test-driven refactoring, code review
+
 ## Overview
 Brandon Hamm has been building for the web since 2008 and working with Laravel since v3.2. He leads and ships enterprise web platforms end to end, bridging product design, backend architecture, data modeling, CI/CD, and production reliability.
-
-Brands shipped for include American Express, Starbucks, Uber, Chase, United Airlines, Emirates, Marriott, Lufthansa, Air Canada, Singapore Airlines, and Cathay Pacific.
 
 ## Engineering Approach
 - **Product Ownership:** Comfortable taking ideas from 0 → 1 and staying around to operate them in production. Technical decisions prioritize user experience, team velocity, and long-term maintainability.
@@ -21,8 +47,6 @@ Brands shipped for include American Express, Starbucks, Uber, Chase, United Airl
 6. **Engineering Standards & Craft (`#expertise/engineering`):** Testing as design, strict PHPStan and TypeScript type safety, pragmatic SOLID principles, readable git history, and dependency hygiene.
 7. **Frontend Architecture & Design Systems (`#expertise/frontend`):** Design systems and tokens, Vue, React, TypeScript, Tailwind CSS, Figma-to-code collaboration, GSAP, and accessible, responsive layouts.
 
-Currently exploring Go, Kubernetes, Rust, and Laravel for Go.
-
 ## Site Overview (bhamm.dev)
 - **Hero & About (`#hero`, `#about`):** Intro terminal and an overview of end-to-end product ownership and experience since 2008.
 - **Expertise Explorer (`#expertise`):** Interactive terminal-style explorer covering all seven technical areas.
@@ -32,6 +56,7 @@ Currently exploring Go, Kubernetes, Rust, and Laravel for Go.
 - **Ship It Finale:** Scroll-driven Laravel Cloud deploy terminal closing out the page.
 
 ## Links
+- Contact: LinkedIn (https://www.linkedin.com/in/blhamm/)
 - Website: https://bhamm.dev
 - GitHub: https://github.com/blhamm
 - LinkedIn: https://www.linkedin.com/in/blhamm/
