@@ -53,6 +53,9 @@ it('returns a welcome page', function () {
         ->and($shipIt)->toContain('pop?.pause(0);')
         ->and($shipIt)->not->toContain('letterT')
         ->and(file_get_contents(resource_path('js/app.js')))->toContain('initShipIt();');
+    $appJs = file_get_contents(resource_path('js/app.js'));
+    expect($appJs)->toContain('if (document.documentElement.scrollHeight === settledHeight) return;')
+        ->and($appJs)->toContain('}).observe(document.body);');
     $response->assertDontSee('elephantBob.style.transform', false);
     $response->assertDontSee('text-[120px]', false);
     $response->assertSee('window.innerWidth < 1024', false);

@@ -122,6 +122,24 @@ window.addEventListener('load', () => {
     });
 });
 
+// ScrollTrigger measures only on refresh, but content can change height after
+// load: on a phone, opening an expertise area swaps the list for a panel of a
+// different height. Left stale, the SHIP IT pin starts late and, fixed in
+// place, covers the footer. Refresh when the page's height changes on its own;
+// the height a refresh settles on (pin spacing included) doesn't count.
+let settledHeight = 0;
+let heightTimer;
+ScrollTrigger.addEventListener('refresh', () => {
+    settledHeight = document.documentElement.scrollHeight;
+});
+new ResizeObserver(() => {
+    clearTimeout(heightTimer);
+    heightTimer = setTimeout(() => {
+        if (document.documentElement.scrollHeight === settledHeight) return;
+        ScrollTrigger.refresh();
+    }, 150);
+}).observe(document.body);
+
 const avatar = document.getElementById('avatar');
 const gradient = document.querySelector('.gradient');
 const container = document.querySelector('.avatar-container');
