@@ -60,32 +60,11 @@ window.guestbookMap = function (points) {
                 });
                 const mapkit = window.mapkit;
 
+                // Light or dark tiles to match the site. Filters and a blend on the map's
+                // canvas (in app.css) recolor them so the oceans are the page background.
                 this.applyThemeStyles = (isDark) => {
                     if (!this.map) return;
-                    
-                    const waterColor = isDark ? "#292D3E" : "#fefefe";
                     this.map.colorScheme = isDark ? mapkit.ColorScheme.Dark : mapkit.ColorScheme.Light;
-
-                    try {
-                        // Attempt MapKit JS v6 custom styling for water
-                        if (mapkit.MapStyle) {
-                            const style = new mapkit.MapStyle({
-                                overrides: {
-                                    water: {
-                                        fillColor: waterColor
-                                    }
-                                }
-                            });
-                            
-                            if (mapkit.StandardMapConfiguration) {
-                                this.map.configuration = new mapkit.StandardMapConfiguration({ style });
-                            } else if (this.map.configuration) {
-                                this.map.configuration.style = style;
-                            }
-                        }
-                    } catch (e) {
-                        console.warn('MapKit custom styling failed:', e);
-                    }
                 };
 
                 // Initialize map

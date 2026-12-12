@@ -141,3 +141,17 @@ test('guestbook map segments cache by feature flag state', function () {
     expect(Cache::has('guestbook_map_points_with_signees'))->toBeTrue()
         ->and($componentWithFeature->viewData('points'))->toHaveCount(1);
 });
+
+test('guestbook map recolors only the base map canvas so its oceans match the page', function () {
+    expect(file_get_contents(resource_path('css/app.css')))
+        ->toContain("html.dark .guestbook-map-container canvas.syrup-canvas {\n  filter: grayscale(1) contrast(1.783) brightness(0.2524);\n  mix-blend-mode: screen;")
+        ->toContain("html.dark .guestbook-map-container .mk-map-view {\n  background-color: var(--color-pale-night-black);")
+        ->toContain('  mix-blend-mode: multiply;')
+        ->not->toContain('canvas.rt-root {');
+
+    expect(file_get_contents(resource_path('views/livewire/guestbook-map.blade.php')))
+        ->not->toContain("@push('styles')")
+        ->not->toContain('bg-black/5 dark:bg-black/20');
+
+    expect(file_get_contents(resource_path('js/guestbook-map.js')))->not->toContain('mapkit.MapStyle');
+});

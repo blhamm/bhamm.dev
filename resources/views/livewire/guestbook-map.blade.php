@@ -198,9 +198,10 @@ new class extends Component {
         <div x-ref="map" class="absolute inset-0 h-full w-full bg-pale-night-white dark:bg-pale-night-black overflow-hidden z-0" wire:ignore style="contain: paint;"></div>
 
         {{-- The map ignores scroll and drag until it is opened, so the page scrolls past it. A real
-             button, so a keyboard can open it too; the click bubbles up to the container. --}}
+             button, so a keyboard can open it too; the click bubbles up to the container. It does not
+             dim the map, so the oceans stay the page color; the pill is the cue. --}}
         <button type="button" x-show="!isActivated"
-             class="absolute inset-0 z-20 flex items-center justify-center bg-black/5 dark:bg-black/20 cursor-pointer group transition-all duration-300"
+             class="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group transition-all duration-300"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0"
              x-transition:enter-end="opacity-100"
@@ -248,36 +249,5 @@ new class extends Component {
             </button>
         </div>
     </div>
-
-    @push('styles')
-        <style>
-            /* MapKit JS Custom Styles */
-            .guestbook-map-container {
-                overflow: hidden !important;
-                clip-path: inset(0) !important;
-                -webkit-clip-path: inset(0) !important;
-                contain: paint !important;
-                isolation: isolate;
-            }
-
-            .guestbook-map-container [x-ref="map"],
-            .guestbook-map-container .mk-map-view,
-            .guestbook-map-container canvas {
-                background: transparent !important;
-                overflow: hidden !important;
-                /* WebKit specific mask clipping */
-                -webkit-mask-image: linear-gradient(white, white);
-                /* Firefox fix for overflow: hidden with hardware acceleration */
-                mask-image: linear-gradient(white, white);
-                /* Modern browsers clip path */
-                clip-path: inset(0) !important;
-                -webkit-clip-path: inset(0) !important;
-                /* Paint containment */
-                contain: paint !important;
-                /* Force composite layer */
-                transform: translateZ(0);
-            }
-        </style>
-    @endpush
 
 </div>

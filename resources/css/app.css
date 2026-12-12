@@ -217,6 +217,35 @@ html.dark canvas#particles {
   background-color: var(--color-pale-night-black);
 }
 
+/* MapKit has no style API, so the guestbook's base map is recolored with
+   blend math until its oceans are the page itself. The map canvas goes grey
+   and its levels are stretched so water lands exactly on black (dark) or
+   white (light, inverted first so land reads darker than sea). Blended over
+   the page color, black under screen and white under multiply give that color
+   back unchanged: water is the background, land a step off it in the same hue.
+   The numbers come from Apple's water and land greys (56 and ~90 dark, 200 and
+   ~216 light). Only the map canvas takes it; pins and labels draw on their own
+   layer. If Apple renames the canvas, the map shows its own colors again.
+   (Styles pushed from the Livewire map never reached <head>, which renders
+   first, so this lives here.) */
+.guestbook-map-container .mk-map-view {
+  background-color: var(--color-pale-night-white);
+}
+
+.guestbook-map-container canvas.syrup-canvas {
+  filter: grayscale(1) invert(1) contrast(0.3893) brightness(2.5686);
+  mix-blend-mode: multiply;
+}
+
+html.dark .guestbook-map-container .mk-map-view {
+  background-color: var(--color-pale-night-black);
+}
+
+html.dark .guestbook-map-container canvas.syrup-canvas {
+  filter: grayscale(1) contrast(1.783) brightness(0.2524);
+  mix-blend-mode: screen;
+}
+
 /* Own layer so the .dev color cycle does not re-blur the sticky header. */
 .header-blur {
   transform: translateZ(0);
