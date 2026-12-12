@@ -3,20 +3,13 @@
         mobileMenuOpen: false,
         currentSection: 'hero',
         init() {
-            const ids = ['hero', 'about', 'expertise', 'guestbook', 'kit'];
-            // The last section whose top has crossed the marker wins. An
-            // intersection observer let a later callback paint Home again
-            // while the SHIP IT finale (which has no nav item) was on screen.
+            // The last section whose edge has reached the header's bottom
+            // border wins: the same line nav links land a section on, so the
+            // item lights the moment its section meets the nav. See
+            // section-scroll.js. An intersection observer let a later callback
+            // paint Home again while the SHIP IT finale was on screen.
             const update = () => {
-                const line = window.innerHeight * 0.4;
-                let current = 'hero';
-                for (const id of ids) {
-                    const section = document.getElementById(id);
-                    if (section && section.getBoundingClientRect().top <= line) {
-                        current = id;
-                    }
-                }
-                this.currentSection = current;
+                if (window.sectionScroll) this.currentSection = window.sectionScroll.currentSection();
             };
             update();
             window.addEventListener('scroll', update, { passive: true });

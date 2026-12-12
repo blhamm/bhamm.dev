@@ -68,14 +68,23 @@ it('returns a welcome page', function () {
     $response->assertSeeInOrder(['AI Companions', 'grid gap-px border-t border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4 dark:border-frame dark:bg-frame', 'hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8', 'Cursor'], false);
     expect(substr_count($response->getContent(), 'hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8'))->toBe(4);
     expect(file_get_contents(resource_path('css/app.css')))->toContain('@utility hover-cell-tint');
-    $response->assertSee("window.scrollTo({ top: this.\$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' })", false);
+    $response->assertDontSee('scrollY - 80', false);
+    $response->assertSee("window.sectionScroll?.scrollToSection('expertise', { immediate: true });", false);
+    $response->assertSee('aria-hidden="true" data-section-rule', false);
+    $sectionScroll = file_get_contents(resource_path('js/section-scroll.js'));
+    expect($sectionScroll)->toContain("export const SECTION_IDS = ['hero', 'about', 'expertise', 'guestbook', 'kit'];")
+        ->and($sectionScroll)->toContain('section.style.scrollMarginTop')
+        ->and($sectionScroll)->toContain('window.scrollY + cachedLine + 0.5')
+        ->and(file_get_contents(resource_path('js/app.js')))->toContain('initSectionScroll();');
+    $response->assertSee('if (window.sectionScroll) this.currentSection = window.sectionScroll.currentSection();', false);
+    $response->assertDontSee('window.innerHeight * 0.4', false);
     $response->assertSee('style="--marquee-duration: 40s"', false);
     $response->assertSeeInOrder(['id="hero-typing"', '<span class="typing-text">', 'here.</span></h1>'], false);
     $response->assertSee('alt="Laravel Cloud" class="inline-block h-6 w-auto invert dark:invert-0"', false);
     $response->assertSeeInOrder(['end: &#039;top 45%&#039;', 'id="about"', 'My Tool Kit', 'end: &#039;top 45%&#039;'], false);
     $response->assertSee('marquee-track', false);
     $response->assertDontSee('xPercent: -100', false);
-    $response->assertSee('offset: -80, immediate: true', false);
+    $response->assertDontSee('offset: -80, immediate: true', false);
     $response->assertDontSee('offset: -80 })', false);
 
     $response->assertSee('aria-label="Expertise areas"', false);
@@ -207,8 +216,8 @@ it('returns a welcome page', function () {
     $response->assertSee('Catching issues before users do');
     $response->assertSee('Deploy-Aware Dashboards');
     $response->assertSee('x-bind:data-current="currentSection === \'expertise\'"', false);
-    $response->assertSee("['hero', 'about', 'expertise', 'guestbook', 'kit']", false);
-    $response->assertSee('section.getBoundingClientRect().top <= line', false);
+    $response->assertDontSee("const ids = ['hero', 'about', 'expertise', 'guestbook', 'kit']", false);
+    $response->assertDontSee('section.getBoundingClientRect().top <= line', false);
     $response->assertDontSee("rootMargin: '-45% 0px -50% 0px'", false);
     $response->assertSeeInOrder(['href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10', 'href="#kit" class="h-10', 'href="#hero" class="h-10', 'href="#about" class="h-10', 'href="#expertise" class="h-10', 'href="#guestbook" class="h-10', 'href="#kit" class="h-10'], false);
     $response->assertSee('x-on:keydown.escape.window="mobileMenuOpen = false"', false);
@@ -284,7 +293,7 @@ it('returns a welcome page', function () {
     $response->assertSee('dark:opacity-[calc(0.55*var(--logo-tone))]', false);
     $response->assertSee('md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]', false);
     $response->assertSeeInOrder(['id="app"', 'max-w-7xl -translate-x-1/2 border-x', 'id="expertise"', '-mt-12 mb-12', 'id="experience" class="mx-auto max-w-7xl"', '-mt-12 mb-12', 'id="guestbook"', '-mt-12 mb-12', 'id="kit"', '-mt-12 mb-12', 'alt="Ship It!"'], false);
-    expect(file_get_contents(resource_path('css/app.css')))->toContain('scroll-padding-top: 5rem;');
+    expect(file_get_contents(resource_path('css/app.css')))->toContain('scroll-padding-top: calc(4rem - 1px);');
     $response->assertSee('<img class="relative block h-auto w-full max-w-none md:h-135 md:w-auto" src="/images/me2-1024.webp"', false);
     $response->assertDontSee('Primary Stack');
     $response->assertSee('dark:bg-[radial-gradient(circle,rgba(130,170,255,0.05),rgba(130,170,255,0.015)_45%,transparent_70%)]', false);

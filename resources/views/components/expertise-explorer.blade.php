@@ -167,11 +167,10 @@
             new ResizeObserver(() => this.updateConnector()).observe(this.$root);
             document.fonts?.ready.then(() => this.updateConnector());
             if (this.applyAreaHash()) {
-                requestAnimationFrame(() => {
-                    const section = document.getElementById('expertise');
-                    if (!section) return;
-                    window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
-                });
+                const land = () => window.sectionScroll?.scrollToSection('expertise', { immediate: true });
+                requestAnimationFrame(land);
+                document.fonts?.ready.then(land);
+                window.addEventListener('load', land, { once: true });
             }
             window.addEventListener('hashchange', () => this.applyAreaHash());
             window.addEventListener('popstate', () => {
@@ -233,7 +232,7 @@
         },
         scrollToTop() {
             if (this.$root.getBoundingClientRect().top >= 64) return;
-            window.lenis ? window.lenis.scrollTo(this.$root, { offset: -80, immediate: true }) : window.scrollTo({ top: this.$root.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
+            window.sectionScroll?.scrollToSection('expertise', { immediate: true });
         },
     }"
     class="relative z-10 mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-y-0 min-[1360px]:border-x dark:border-frame dark:bg-frame"

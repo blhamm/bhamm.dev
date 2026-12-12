@@ -20,6 +20,9 @@ import { isTracing, startFrameTrace, traceFrame, traceMark } from '@/frame-trace
 import { initExpertiseAnimations } from '@/expertise-animations.js';
 import { initDotMatrix } from '@/dot-matrix.js';
 import '@/guestbook-map.js';
+import { initSectionScroll } from '@/section-scroll.js';
+
+initSectionScroll();
 
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 

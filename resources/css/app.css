@@ -2,10 +2,11 @@
 @import 'lenis/dist/lenis.css';
 @import "tailwindcss";
 
-/* Nav links jump to section ids. Clear the 4rem sticky header plus a little
-   air, so a section's top edge lands in view instead of under the header. */
+/* section-scroll.js lands nav targets with their edge on the header's bottom
+   border. This is the fallback for focus scrolling and links it does not
+   handle: clear the 4rem sticky header. */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(4rem - 1px);
 }
 
 html.lenis,

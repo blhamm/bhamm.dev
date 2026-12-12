@@ -4,7 +4,7 @@
      small crosses; narrower, it runs edge to edge without them. It sits
      halfway into the 6rem section gap, so it adds no height. Flush
      sits it right on the bottom of a section with a 4rem gap below it. --}}
-<div aria-hidden="true" @class([
+<div aria-hidden="true" data-section-rule @class([
     'pointer-events-none relative mx-auto h-px w-full max-w-7xl bg-zinc-200 dark:bg-frame',
     '-mt-12 mb-12' => ! $flush,
     '-mt-16 mb-12' => $flush,
