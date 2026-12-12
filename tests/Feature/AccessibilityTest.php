@@ -68,6 +68,16 @@ it('nests the privacy policy headings under its title', function () {
     $this->get('/')->assertSeeInOrder(['<h2', 'Privacy Policy', '<h3', 'What I Collect', '<h3', 'Cookies'], false);
 });
 
+it('lets a keyboard focus the privacy policy so it can be scrolled', function () {
+    $html = $this->get('/')->getContent();
+
+    expect($html)->toMatch(
+        '/<div\b(?=[^>]*\btabindex="0")(?=[^>]*\brole="region")(?=[^>]*\baria-labelledby="privacy-modal-heading")(?=[^>]*\bclass="terminal-scrollbar overflow-y-auto)[^>]*>/',
+    );
+
+    expect($html)->toContain('<h2 id="privacy-modal-heading"');
+});
+
 it('frames the privacy policy and sign-in menu as terminal windows with decorative markup hidden', function () {
     $html = $this->get('/')->getContent();
 

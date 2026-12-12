@@ -30,8 +30,10 @@
             </flux:modal.close>
         </div>
 
-        <div class="terminal-scrollbar overflow-y-auto overscroll-contain px-5 py-6 text-sm leading-relaxed md:px-8 md:py-7" data-lenis-prevent>
-            <h2 class="font-brand text-pale-night-black dark:text-pale-night-white text-xl"><span class="pr-[0.25em] text-[#0090f7]" aria-hidden="true">&gt;</span>{{ $title }}</h2>
+        {{-- The body scrolls on its own and holds no controls, so it takes a tab stop.
+             Otherwise a keyboard cannot move through it (WCAG 2.1.1). --}}
+        <div tabindex="0" role="region" aria-labelledby="{{ $name }}-heading" class="terminal-scrollbar overflow-y-auto overscroll-contain px-5 py-6 text-sm leading-relaxed md:px-8 md:py-7" data-lenis-prevent>
+            <h2 id="{{ $name }}-heading" class="font-brand text-pale-night-black dark:text-pale-night-white text-xl"><span class="pr-[0.25em] text-[#0090f7]" aria-hidden="true">&gt;</span>{{ $title }}</h2>
             @if ($subtitle)
                 <p class="font-brand text-pale-night-black/50 dark:text-pale-night-white/50 mt-1 text-xs md:text-[13px]">{{ $subtitle }}</p>
             @endif

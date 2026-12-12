@@ -459,3 +459,11 @@ html:not(.dark) :is(
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+/* The terminal window's scroller is keyboard-focusable so its text can be
+   scrolled. Overflow clips an outset outline, so the same 2px currentColor
+   ring is offset inward and stays on the scroller's edge. */
+.terminal-scrollbar:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
