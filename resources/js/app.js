@@ -141,23 +141,25 @@ function typingComplete() {
 }
 
 /**
- * Types text into a .typing-animation element. The whole line goes into its
- * .typing-text span once and a clip-path on that span reveals it one
- * monospace character at a time, while the caret rides a transform. Rewriting the text per character made Safari
- * lay out and repaint the gradient-clipped hero text inside the blurred
- * terminal 12 times a second, which stalled the whole page (particles
- * included) for ~130ms about every second while a line typed.
+ * Types a line into a .typing-animation element.
+ *
+ * Every keystroke used to change the whole line: first its text, then a
+ * clip-path over it, with the caret walking on CSS variables. Inside the
+ * blurred terminal that made WebKit restyle and repaint the line on every
+ * step, and on iPhone it added up to a ~140ms stall about every second while
+ * a line typed, gone the moment typing stopped. Now each keystroke shows one
+ * glyph (a repaint the size of a character) and moves a caret that is its own
+ * compositor layer (a transform, no repaint at all). Nothing on the heading
+ * itself changes until the line is done, when it goes back to plain text.
  */
 function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = null, charDelay = 0.08) {
-  if (el._typingTimeline) {
-    el._typingTimeline.kill();
-    el._typingTimeline = null;
-  }
+  el._typingTimeline?.kill();
+  el._typingTimeline = null;
+  el.querySelector('.typing-caret')?.remove();
 
   el.classList.add('visible');
 
-  const rawText = textOverride || el.getAttribute('data-typing-text') || el.textContent;
-  const text = rawText ? rawText.trim() : '';
+  const text = (textOverride || el.getAttribute('data-typing-text') || el.textContent || '').trim();
 
   // Only set data-typing-text if we're not using an override (to preserve original text for sections)
   if (!el.hasAttribute('data-typing-text') && !textOverride) {
@@ -171,42 +173,59 @@ function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = nul
     el.replaceChildren(line);
   }
 
-  // Same task as the first reveal(0), so the full line never paints unclipped.
+  // Screen readers get the whole line at once; the glyphs are for the eye.
+  const spoken = document.createElement('span');
+  spoken.className = 'sr-only';
+  spoken.textContent = text;
+
+  const glyphs = document.createElement('span');
+  glyphs.setAttribute('aria-hidden', 'true');
+  const chars = [...text].map((char) => {
+    const glyph = document.createElement('span');
+    glyph.textContent = char;
+    glyph.style.visibility = 'hidden';
+    return glyph;
+  });
+  glyphs.append(...chars);
+
+  const caret = document.createElement('span');
+  caret.className = 'typing-caret';
+  caret.setAttribute('aria-hidden', 'true');
+
+  // One DOM write for the line, then one layout read. The brand face is
+  // monospace, but the bold is synthesized from the regular file, so measure
+  // the real advance rather than trusting 1ch. The caret's 0.22em gap matches
+  // where the resting caret (right: -0.3em) sits once the line is complete.
   el.classList.add('is-typing');
-  if (line.textContent !== text) {
-    line.textContent = text;
-  }
+  line.replaceChildren(spoken, glyphs);
+  el.appendChild(caret);
 
-  // One layout read per line. The brand face is monospace, but the bold is
-  // synthesized from the regular file, so measure the real advance rather
-  // than trusting 1ch.
-  const lineWidth = line.offsetWidth;
-  const charWidth = text.length ? lineWidth / text.length : 0;
-  el.style.setProperty('--char-width', `${charWidth}px`);
-  el.style.setProperty('--line-start', `${line.offsetLeft}px`);
+  const charWidth = chars.length ? glyphs.offsetWidth / chars.length : 0;
+  const caretStart = line.offsetLeft + parseFloat(getComputedStyle(el).fontSize) * 0.22;
+  const moveCaret = (count) => {
+    caret.style.transform = `translate3d(${caretStart + count * charWidth}px, 0, 0)`;
+  };
+  moveCaret(0);
 
-  // The clip goes straight on the span. Safari does not always repaint a
-  // child's clip-path when an inherited custom property changes, so a
-  // var() driven clip fell behind the caret there.
   const reveal = (count) => {
     const start = performance.now();
-    el.style.setProperty('--typed', String(count));
-    line.style.clipPath = `inset(-0.5em ${lineWidth - count * charWidth}px -0.5em -0.5em)`;
-    traceMark(`type ${count}/${text.length}`, performance.now() - start);
+    chars[count - 1].style.visibility = '';
+    moveCaret(count);
+    traceMark(`type ${count}/${chars.length}`, performance.now() - start);
   };
-  reveal(0);
 
   const tl = gsap.timeline({ delay: initialDelay });
   el._typingTimeline = tl;
 
-  for (let i = 1; i <= text.length; i++) {
+  for (let i = 1; i <= chars.length; i++) {
     tl.call(() => reveal(i), null, (i - 1) * charDelay);
   }
 
-  // Drop the clip once typed, so a glyph wider than its cell is never cut off.
+  // Back to plain text, and the blinking resting caret takes over.
   tl.call(() => {
+    line.textContent = text;
+    caret.remove();
     el.classList.remove('is-typing');
-    line.style.clipPath = '';
   }, null, `+=${charDelay}`);
 
   if (onComplete) {

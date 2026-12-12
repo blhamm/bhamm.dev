@@ -98,3 +98,18 @@ it('starts MapKit when the guestbook is on screen or clicked, not a viewport ear
         ->and($source)->toContain('if (active) start();')
         ->and($source)->not->toContain("rootMargin: '100% 0px'");
 });
+
+it('types the hero one glyph at a time with a compositor-only caret', function () {
+    $app = file_get_contents(resource_path('js/app.js'));
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    expect($app)
+        ->toContain("chars[count - 1].style.visibility = '';")
+        ->toContain('caret.style.transform = `translate3d(')
+        ->not->toContain('clipPath')
+        ->not->toContain("setProperty('--typed'")
+        ->and($css)
+        ->toContain(".typing-caret {\n  position: absolute;")
+        ->toContain('will-change: transform;')
+        ->not->toContain('var(--typed');
+});

@@ -274,20 +274,28 @@ html.dark .header-dev {
     opacity: 1;
 }
 
-/* WebKit ignores clip-path on a plain inline box, which left the whole
-   line showing in Safari while the caret walked across it. */
+/* An inline-block box, so typeText() can read where the line starts. */
 .typing-text {
   display: inline-block;
 }
 
-/* While typing, the full line is in the DOM and typeText() clips the
-   .typing-text span to the typed characters. The caret follows on a
-   transform from the --line-start, --char-width and --typed it measures.
-   +0.22em matches where right: -0.3em puts it once the line is complete. */
-.typing-animation.is-typing::after {
-  right: auto;
+/* The caret while a line types (see typeText()): its own compositor layer,
+   moved by transform, so a keystroke never repaints the line. Solid while
+   typing, as in a real terminal; the blinking ::after returns once the line
+   is done. */
+.typing-caret {
+  position: absolute;
+  top: 0.1em;
   left: 0;
-  transform: translateX(calc(var(--line-start, 0px) + var(--typed, 0) * var(--char-width, 1ch) + 0.22em));
+  width: 0.08em;
+  height: 1.1em;
+  background: linear-gradient(180deg, #ba62fc, #f2416b, #FA4616, #ba62fc);
+  background-size: 100% 400%;
+  will-change: transform;
+}
+
+.typing-animation.is-typing::after {
+  display: none;
 }
 
 /* A second typed line under the same heading keeps the prompt's width, so
@@ -335,14 +343,6 @@ html.dark ::backdrop {
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-100%); }
-}
-
-/* Lite motion tier, set by resources/js/performance.js when the device cannot
-   hold its frame rate (Low Power Mode, slow hardware). Same design, less work
-   per frame: the hero gradient holds
-   still instead of repainting the clipped text every frame. */
-html[data-motion="lite"] #hero-typing .typing-text {
-  animation-play-state: paused;
 }
 
 /* Secondary ink below 70% misses WCAG AA on #fefefe. 65% is 4.48:1 there and
