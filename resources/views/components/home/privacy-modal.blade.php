@@ -53,7 +53,7 @@
 
     <x-slot:footer>
         <flux:modal.close>
-            <x-button class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">
+            <x-button class="bg-pale-night-green hover:bg-pale-night-green/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">
                 I Understand
             </x-button>
         </flux:modal.close>

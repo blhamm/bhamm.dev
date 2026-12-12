@@ -155,3 +155,28 @@ test('guestbook map recolors only the base map canvas so its oceans match the pa
 
     expect(file_get_contents(resource_path('js/guestbook-map.js')))->not->toContain('mapkit.MapStyle');
 });
+
+test('guestbook map marks signees in pale night purple and visitors in blue, legend included', function () {
+    expect(file_get_contents(resource_path('js/guestbook-map.js')))
+        ->toContain('color: isSignee ? "#c792ea" : "#82aaff",');
+
+    expect(file_get_contents(resource_path('views/livewire/guestbook-map.blade.php')))
+        ->toContain('rounded-full bg-pale-night-purple mr-2')
+        ->toContain('rounded-full bg-pale-night-blue mr-2 animate-pulse')
+        ->not->toContain('bg-pale-night-green mr-2');
+});
+
+test('guestbook buttons use pale night green', function () {
+    foreach (['livewire/guestbook-map', 'livewire/guestbook-form', 'components/home/privacy-modal'] as $view) {
+        expect(file_get_contents(resource_path("views/{$view}.blade.php")))
+            ->toContain('bg-pale-night-green hover:bg-pale-night-green/80')
+            ->not->toContain('bg-pale-night-purple hover:bg-pale-night-purple/80')
+            ->not->toContain('bg-pale-night-blue hover:bg-pale-night-blue/80');
+    }
+});
+
+test('guestbook privacy link sits close under the sign button', function () {
+    expect(file_get_contents(resource_path('views/livewire/guestbook-map.blade.php')))
+        ->toContain('<div class="relative z-10 flex flex-col items-center justify-center gap-1 w-full md:w-auto">')
+        ->toContain('inline-flex min-h-11 items-center gap-1.5 px-2 text-[13px]');
+});

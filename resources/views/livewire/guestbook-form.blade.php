@@ -103,7 +103,7 @@ new class extends Component {
                 Star on GitHub
             </x-button>
         @endif
-        <x-button type="submit" wire:loading.attr="disabled" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">
+        <x-button type="submit" wire:loading.attr="disabled" class="bg-pale-night-green hover:bg-pale-night-green/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">
             <span wire:loading.remove>Post to Guestbook</span>
             <span wire:loading>Posting…</span>
         </x-button>

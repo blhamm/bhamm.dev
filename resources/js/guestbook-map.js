@@ -193,7 +193,8 @@ window.guestbookMap = function (points) {
                 const annotation = new mapkit.MarkerAnnotation(coordinate, {
                     title: isSignee ? point.name : (point.city ? `${point.city}, ${point.state || ''}` : 'Global Visitor'),
                     subtitle: isSignee ? (point.message || 'Stopped by to say hi.') : 'Recently active on the site.',
-                    color: isSignee ? "#82aaff" : "#c3e88d",
+                    // Pale Night purple for signees, blue for visitors, matching the legend.
+                    color: isSignee ? "#c792ea" : "#82aaff",
                     glyphText: "●",
                     displayPriority: isSignee ? mapkit.AnnotationDisplayPriority.High : mapkit.AnnotationDisplayPriority.Low
                 });
