@@ -228,6 +228,9 @@ const heroStrings = [
 ];
 let heroIndex = 0;
 let heroTypingTimer = null;
+// One pass through the lines, then home to the greeting the page loads with,
+// and rest there. A line that types forever never lets the hero settle.
+let heroPassDone = false;
 
 function cycleHeroText(firstDelay = null) {
   if (!heroText) return;
@@ -246,13 +249,18 @@ function cycleHeroText(firstDelay = null) {
   const delay = firstDelay !== null ? firstDelay : (heroIndex === 0 ? 0.75 : 0.5);
   
   typeText(heroText, () => {
+    if (heroIndex === 0 && heroPassDone) {
+      return;
+    }
+
     if (heroIndex === 0) {
       typingComplete();
     }
-    
+
     // Wait for a bit before clearing and typing next
     heroTypingTimer = gsap.delayedCall(2.5, () => {
         heroIndex = (heroIndex + 1) % heroStrings.length;
+        heroPassDone = heroPassDone || heroIndex === 0;
         cycleHeroText();
     });
   }, delay, heroStrings[heroIndex]);

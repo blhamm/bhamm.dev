@@ -204,7 +204,7 @@ new class extends Component {
             <div
                 class="bg-pale-night-white/90 dark:bg-pale-night-black/90 px-6 py-3 rounded-full border border-pale-night-black/10 dark:border-white/10 shadow-2xl flex items-center gap-3 transform group-hover:scale-105 transition-all duration-300">
                 <flux:icon.hand-raised class="size-5 text-pale-night-blue animate-pulse"/>
-                <span class="text-sm font-medium text-pale-night-black dark:text-pale-night-white">Click to explore the map</span>
+                <span class="text-sm font-medium text-pale-night-black dark:text-pale-night-white">Explore the map</span>
             </div>
         </button>
 

@@ -25,7 +25,10 @@ it('opens with the name, the title and a greeting the typewriter starts from', f
         ->assertSeeInOrder(['Brandon Hamm', 'Senior Product Engineer', 'id="hero-typing"', "Hey, glad you're here."], false)
         ->assertDontSee('Scroll to learn more');
 
-    expect(file_get_contents(resource_path('js/app.js')))->toContain('"I build things people rely on.",');
+    expect(file_get_contents(resource_path('js/app.js')))
+        ->toContain('"I build things people rely on.",')
+        ->toContain('heroPassDone = heroPassDone || heroIndex === 0;')
+        ->toContain("if (heroIndex === 0 && heroPassDone) {\n      return;\n    }");
 });
 
 it('introduces the work in about, with stats and two ways onward', function () {

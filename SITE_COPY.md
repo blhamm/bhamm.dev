@@ -226,7 +226,7 @@ Source: `resources/views/livewire/guestbook-map.blade.php`, `resources/js/guestb
 
 | Kind | Copy | Shown when | Source |
 |---|---|---|---|
-| Overlay pill | Click to explore the map | map not active | map.blade.php:206 |
+| Overlay pill | Explore the map | map not active | map.blade.php:206 |
 | aria-label | Close map | map active | :213 |
 | Legend toggle | Signee | flag `guestbook-signees` on | :232 |
 | Legend toggle | Recent Visitor | always | :240 |

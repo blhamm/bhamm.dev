@@ -48,7 +48,7 @@ it('serves every local image the page asks for', function () {
 
 it('opens the map with a real button, so a keyboard can reach it', function () {
     $this->get('/')
-        ->assertSeeInOrder(['<button type="button" x-show="!isActivated"', 'Click to explore the map'], false)
+        ->assertSeeInOrder(['<button type="button" x-show="!isActivated"', 'Explore the map'], false)
         ->assertSee('aria-label="Close map"', false);
 });
 
