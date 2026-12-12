@@ -64,8 +64,9 @@
 	<x-frame-rails/>
 	{{-- Intro Section --}}
 	<section id="hero" class="relative flex h-screen flex-col items-center justify-end overflow-hidden">
-		{{-- Avatar and Helper text container --}}
-		<div class="z-20 mb-8 md:mb-4 flex flex-col items-center gap-4 text-center">
+		{{-- Avatar and name. pb-15 holds the room the old scroll chevron took (44px plus the 16px gap),
+		     so the name and the terminal below stay where they were. --}}
+		<div class="z-20 mb-8 md:mb-4 flex flex-col items-center gap-4 pb-15 text-center">
 			{{-- Avatar off for a look without it; the JS skips the reveal when it's missing.
 			<div class="avatar-container relative w-40 h-40 md:w-48 md:h-48 scale-0 opacity-0">
 				<div class="gradient opacity-0"></div>
@@ -84,9 +85,6 @@
 				<p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm<span aria-hidden="true" class="text-pale-night-blue ml-2 md:ml-3">]</span></p>
 				<p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-2 text-sm font-medium md:text-base">Senior Product Engineer</p>
 			</div>
-			<a href="#about" aria-label="Scroll to learn more" class="scroll-helper-text motion-reduce:animate-none border-pale-night-black/15 text-pale-night-black/60 hover:text-pale-night-black hover:border-pale-night-black/30 dark:text-pale-night-white/60 dark:hover:text-pale-night-white flex size-11 items-center justify-center rounded-full border opacity-0 transition-colors dark:border-white/15 dark:hover:border-white/30">
-				<flux:icon.chevron-down variant="mini" class="size-5"/>
-			</a>
 		</div>
 
 		{{-- Terminal Window --}}

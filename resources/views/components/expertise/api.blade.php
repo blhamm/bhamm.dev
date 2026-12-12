@@ -1,4 +1,6 @@
-{{-- API: requests travel client → gateway → service, the gateway authorizes, responses ride back. --}}
+{{-- API: requests travel client → gateway → service, the gateway authorizes, responses ride back.
+     The moving dots carry a real cx and cy: switching areas reverts the scene, and GSAP restores
+     whatever was there, which was an empty value Chrome logged as an error. --}}
 <div class="expertise-animation-container absolute inset-0 text-blue-600 dark:text-pale-night-blue" data-type="api">
     <svg viewBox="0 0 160 160" class="size-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <g class="opacity-25" stroke="currentColor" stroke-width="1.25">
@@ -32,9 +34,9 @@
             <path class="api-lock" d="M74 80h12v9a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2zM76.5 80v-3.5a3.5 3.5 0 0 1 7 0V80" stroke="currentColor" stroke-width="1.5"/>
         </g>
 
-        <circle class="api-packet" r="3" fill="currentColor" opacity="0"/>
-        <circle class="api-packet" r="3" fill="currentColor" opacity="0"/>
-        <circle class="api-response text-cyan-600 dark:text-pale-night-teal" r="3" fill="currentColor" opacity="0"/>
-        <circle class="api-response text-cyan-600 dark:text-pale-night-teal" r="3" fill="currentColor" opacity="0"/>
+        <circle class="api-packet" cx="25" cy="80" r="3" fill="currentColor" opacity="0"/>
+        <circle class="api-packet" cx="25" cy="80" r="3" fill="currentColor" opacity="0"/>
+        <circle class="api-response text-cyan-600 dark:text-pale-night-teal" cx="130" cy="80" r="3" fill="currentColor" opacity="0"/>
+        <circle class="api-response text-cyan-600 dark:text-pale-night-teal" cx="130" cy="80" r="3" fill="currentColor" opacity="0"/>
     </svg>
 </div>

@@ -156,7 +156,9 @@ it('returns a welcome page', function () {
     $response->assertDontSee('natual');
     $response->assertDontSee('shadow-[inset_2px_0_0', false);
     $response->assertSeeInOrder(['data-keyboard-hint', 'focusArea(-1)', 'focusArea(1)', 'to browse'], false);
-    $response->assertSeeInOrder(['class="hero-identity', 'Brandon Hamm', 'Senior Product Engineer', 'aria-label="Scroll to learn more"'], false);
+    $response->assertSeeInOrder(['flex flex-col items-center gap-4 pb-15 text-center', 'class="hero-identity', 'Brandon Hamm', 'Senior Product Engineer'], false);
+    $response->assertDontSee('Scroll to learn more');
+    $response->assertDontSee('scroll-helper-text', false);
     $response->assertSee('<title>Brandon Hamm | Senior Product Engineer</title>', false);
     $response->assertSee('<meta name="description"', false);
     $response->assertSee('<link rel="canonical"', false);
@@ -254,7 +256,6 @@ it('returns a welcome page', function () {
     $response->assertDontSee('border-pale-night-purple', false);
     $response->assertSee('text-ink-orange dark:text-orange-on-dark mb-3 text-[13px] font-bold tracking-[0.2em] uppercase', false);
     $response->assertSee('inline-flex h-11 items-center font-brand text-xl', false);
-    $response->assertSee('flex size-11 items-center justify-center rounded-full', false);
     $response->assertSee('inline-flex size-11 items-center justify-center text-pale-night-black/70', false);
     $response->assertDontSee('inline-flex min-h-11 items-center text-pale-night-black', false);
     $response->assertSeeInOrder(['Currently Exploring', '-indent-4 pl-4 text-sm leading-5', '&gt;</span>Go, Kubernetes, and Rust', 'after:-inset-y-3', 'Laravel&#039;s own Go framework.<span aria-hidden="true" class="bg-ink-green/70 dark:bg-pale-night-green/70'], false);
@@ -333,8 +334,6 @@ it('returns a welcome page', function () {
     $response->assertSee('x-bind:aria-pressed="darkMode"', false);
     $response->assertSee('x-bind:aria-expanded="mobileMenuOpen"', false);
     $response->assertSee('aria-label="Close map"', false);
-    $response->assertSee('aria-label="Scroll to learn more"', false);
-    $response->assertSee('<a href="#about" aria-label="Scroll to learn more"', false);
     $response->assertSee('srcset="/images/me2-1024.webp 1024w, /images/me2.webp 2030w"', false);
     expect(file_exists(public_path('images/me2-1024.webp')))->toBeTrue();
     $response->assertDontSee('final boss');
@@ -349,6 +348,10 @@ test('site copy follows the release pass', function () {
 
     $response->assertSee('Brandon Hamm is a Senior Product Engineer building enterprise Laravel platforms: APIs, queues, observability, and the interfaces that tie them together.', false);
     $response->assertSee("queues that don't stall", false);
+    $response->assertSee('<circle class="api-packet" cx="25" cy="80" r="3"', false);
+    $response->assertSee('<circle class="db-query text-blh-red dark:text-pale-night-red" cx="133" cy="-4" r="3"', false);
+    $response->assertDontSee('<circle class="api-response text-cyan-600 dark:text-pale-night-teal" r="3"', false);
+    $response->assertSee('class="relative h-svh w-full overflow-x-clip"', false);
     $response->assertSeeInOrder(['<footer', 'absolute inset-y-0 left-1/2 hidden w-full max-w-7xl -translate-x-1/2 border-x', 'href="https://github.com/blhamm"'], false);
     $response->assertSee('leading-tight text-[clamp(1.125rem,5vw,3.5rem)] font-bold"', false);
     $response->assertDontSee('never go cold');

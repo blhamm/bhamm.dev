@@ -19,11 +19,14 @@
 
     The markup is the finished frame, so reduced motion and no-JS get the
     completed deploy; ship-it.js sets the opening state and drives the rest.
+
+    Clipped sideways only: on short screens the window sits near the bottom
+    edge, and clipping that edge cut its shadow off in a hard line.
 --}}
 <section
     data-ship-it
     aria-labelledby="ship-it-heading"
-    class="relative h-svh w-full overflow-hidden"
+    class="relative h-svh w-full overflow-x-clip"
 >
     <h2 id="ship-it-heading" class="sr-only">Ship It!</h2>
     <div data-ship-stage class="relative mx-auto flex h-full w-full max-w-7xl items-center justify-center px-4 pt-16 sm:px-6 lg:px-8">

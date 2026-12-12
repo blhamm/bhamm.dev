@@ -29,6 +29,6 @@
             <path d="M126 43l7-3.5 7 3.5-7 3.5zM126 49l7 3.5 7-3.5" stroke="currentColor" stroke-width="1.5"/>
         </g>
 
-        <circle class="db-query text-blh-red dark:text-pale-night-red" r="3" fill="currentColor" opacity="0"/>
+        <circle class="db-query text-blh-red dark:text-pale-night-red" cx="133" cy="-4" r="3" fill="currentColor" opacity="0"/>
     </svg>
 </div>

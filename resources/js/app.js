@@ -156,17 +156,8 @@ function typingComplete() {
   }
 
   if (!avatarShown) {
-    showScrollHelperText();
     showAvatar();
     avatarShown = true;
-  }
-}
-
-function showScrollHelperText() {
-  const scrollHelperText = document.querySelector('.scroll-helper-text');
-  if (scrollHelperText) {
-    gsap.fromTo(scrollHelperText, { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, ease: 'circ' });
-    scrollHelperText.classList.add('animate-pulse');
   }
 }
 
@@ -320,7 +311,6 @@ function startHeroIntro() {
 
     if (!avatarShown) {
       showAvatar();
-      showScrollHelperText();
       avatarShown = true;
     }
 
