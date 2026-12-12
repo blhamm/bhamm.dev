@@ -2,15 +2,14 @@
 
 > Senior Product Engineer building enterprise Laravel platforms: clean interfaces, resilient APIs, healthy queues, observability, and calm production operations.
 
-## Candidate Summary
+## Summary
 - **Role:** Senior Product Engineer (full-stack, Laravel and PHP specialist)
 - **Experience:** 18+ years building for the web (since 2008); 14+ years with Laravel (since v3.2, 2012)
 - **Seniority:** Leads and ships enterprise platforms end to end, from 0 → 1 product delivery through production operations
 - **Leadership:** Technical lead on cross-department initiatives. Sets direction and aligns engineers, product, and stakeholders who don't report to him: Staff-level influence without a people-management role.
 - **Industries:** Travel and airlines, financial services, hospitality, and consumer brands
 - **Currently deepening:** Go and Kubernetes (building with them now, writing the code by hand to learn them properly, including Laravel for Go, Laravel's official Go framework); learning Rust
-- **Open to:** Senior, Staff, Lead, and Principal engineering roles, including Forward Deployed Engineer; full-time or contract
-- **Work arrangement:** Remote preferred; hybrid considered; onsite roles requiring relocation only for a compelling offer
+- **Availability:** Not actively looking; open to a conversation about the right Staff-level or Forward Deployed Engineer role. Remote preferred
 - **Profiles:** https://github.com/blhamm, https://www.linkedin.com/in/blhamm/
 - **Contact:** LinkedIn (https://www.linkedin.com/in/blhamm/)
 

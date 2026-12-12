@@ -95,7 +95,7 @@
             <x-kit-card name="Bear & Obsidian" line="Where notes, specs, and half-finished ideas live.">
                 <x-slot:mark>
                     <a href="https://bear.app/" target="_blank" rel="noopener" class="transition-transform hover:scale-110"><img src="/images/kit/bear-icon.webp" alt="Bear" class="size-10"/></a>
-                    <a href="https://obsidian.md/" target="_blank" rel="noopener" class="transition-transform hover:scale-110"><img src="https://cdn.simpleicons.org/obsidian/c792ea" alt="Obsidian" class="size-9"/></a>
+                    <a href="https://obsidian.md/" target="_blank" rel="noopener" class="transition-transform hover:scale-110"><img src="/images/kit/obsidian.svg" alt="Obsidian" class="size-9"/></a>
                 </x-slot:mark>
             </x-kit-card>
 

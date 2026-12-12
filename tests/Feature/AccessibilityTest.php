@@ -59,3 +59,11 @@ it('respects reduced motion in every scripted animation', function (string $scri
     'deploy finale' => 'js/ship-it.js',
     'expertise art' => 'js/expertise-animations.js',
 ]);
+
+it('lets a keyboard skip past the hero and header to the content', function () {
+    $this->get('/')->assertSeeInOrder(['<body', '<a href="#about"', 'Skip to content', '<main'], false);
+});
+
+it('nests the privacy policy headings under its title', function () {
+    $this->get('/')->assertSeeInOrder(['<h2', 'Privacy Policy', '<h3', 'What I Collect', '<h3', 'Cookies'], false);
+});

@@ -27,9 +27,9 @@ it('labels the area list for screen readers and keeps a heading for the section'
 it('can be driven by keyboard, swipe and the back button', function () {
     $this->get('/')
         ->assertSee('x-on:keydown.down.prevent="focusArea(1)"', false)
-        ->assertSee('aria-label="Back to all areas"', false)
+        ->assertSee('aria-label="cd .., back to all areas"', false)
         ->assertSee('x-on:touchstart.passive="swipeStart($event)"', false)
-        ->assertSee('aria-label="Next area: API &amp; Backend System Design"', false)
+        ->assertSee('aria-label="api: next area, API &amp; Backend System Design"', false)
         ->assertSee('x-data="expertiseExplorer(', false);
 
     expect(file_get_contents(resource_path('js/expertise-explorer.js')))
@@ -62,4 +62,18 @@ it('starts every moving dot at a real position, so reverting a scene restores a 
 
     expect($dots[0])->toHaveCount(5)
         ->each(fn ($dot) => $dot->toMatch('/ cx="-?\d+" cy="-?\d+"/'));
+});
+
+it('starts every step button label with the text it shows, for voice control', function () {
+    $html = $this->get('/')->getContent();
+
+    preg_match_all('/<button\\b[^>]*aria-label="([^"]+)"[^>]*>(.*?)<\\/button>/s', $html, $buttons, PREG_SET_ORDER);
+
+    $stepButtons = array_filter($buttons, fn (array $button) => str_contains($button[1], 'area') && trim(strip_tags($button[2])) !== '');
+
+    expect($stepButtons)->not->toBeEmpty();
+
+    foreach ($stepButtons as [, $label, $visible]) {
+        expect(html_entity_decode($label))->toStartWith(html_entity_decode(trim(strip_tags($visible))));
+    }
 });

@@ -12,3 +12,18 @@ it('points crawlers at the sitemap from robots.txt', function () {
         ->toContain('Sitemap: https://bhamm.dev/sitemap.xml')
         ->toContain("Disallow:\n");
 });
+
+it('dates every sitemap entry and lists the llms files', function () {
+    $sitemap = simplexml_load_file(public_path('sitemap.xml'));
+
+    $urls = [];
+    foreach ($sitemap->url as $url) {
+        $urls[] = (string) $url->loc;
+    }
+
+    expect($urls)->toBe(['https://bhamm.dev/', 'https://bhamm.dev/llms.txt', 'https://bhamm.dev/llms-full.txt']);
+
+    foreach ($sitemap->url as $url) {
+        expect((string) $url->lastmod)->toMatch('/^\d{4}-\d{2}-\d{2}$/');
+    }
+});

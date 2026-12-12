@@ -22,6 +22,7 @@
 	<x-home.seo/>
 </head>
 <body class="min-h-screen antialiased">
+<a href="#about" class="bg-pale-night-blue text-pale-night-black sr-only z-[100] px-4 py-3 font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
 <canvas id="particles" class="pointer-events-none absolute top-0 left-0 h-screen w-full z-0" aria-hidden="true"></canvas>
 
 <main id="app" class="relative z-10">

@@ -66,7 +66,7 @@
         <button
             type="button"
             x-on:click="stepArea(-1)"
-            aria-label="Previous area: {{ $previous['title'] }}"
+            aria-label="{{ $previous['key'] }}: previous area, {{ $previous['title'] }}"
             class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white flex min-h-11 min-w-0 cursor-pointer items-center gap-1 px-3 transition-colors"
         >
             <flux:icon.chevron-left variant="micro" class="size-4 shrink-0"/>
@@ -75,13 +75,13 @@
         <button
             type="button"
             x-on:click="showList()"
-            aria-label="Back to all areas"
+            aria-label="cd .., back to all areas"
             class="text-ink-green dark:text-pale-night-green flex min-h-11 shrink-0 cursor-pointer items-center px-3"
         >cd ..</button>
         <button
             type="button"
             x-on:click="stepArea(1)"
-            aria-label="Next area: {{ $next['title'] }}"
+            aria-label="{{ $next['key'] }}: next area, {{ $next['title'] }}"
             class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white flex min-h-11 min-w-0 cursor-pointer items-center gap-1 px-3 transition-colors"
         >
             <span class="truncate">{{ $next['key'] }}</span>
