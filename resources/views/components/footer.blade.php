@@ -1,4 +1,25 @@
-<footer class="bg-pale-night-white dark:bg-pale-night-darker mt-auto border-t border-zinc-200 py-12 dark:border-frame">
+{{-- overflow-x-clip keeps the elephant's entrance from the right edge from scrolling the page sideways; overflow-y stays visible so it can stand above the border. --}}
+<footer class="bg-pale-night-white dark:bg-pale-night-darker relative mt-auto overflow-x-clip border-t border-zinc-200 py-12 dark:border-frame">
+    {{-- The PHP elephant, standing on the footer's top line at the page's center: body center (43% across the image, the tail trails right) on the middle, feet on the line. ship-it.js runs it in from the right as the footer arrives. --}}
+    <div data-footer-elephant class="pointer-events-none absolute bottom-[calc(100%+1px)] left-[calc(50%-36px*0.86)] w-[72px] md:left-[calc(50%-48px*0.86)] md:w-24" aria-hidden="true">
+        {{-- What it says once it stops: a bubble above its head, the tail pointing down at it. --}}
+        <span data-footer-elephant-bubble class="font-brand bg-pale-night-black text-pale-night-white dark:bg-pale-night-white dark:text-pale-night-black absolute bottom-[calc(100%+10px)] left-[-18%] block origin-bottom-left rounded-md px-2 py-1 text-xs leading-none font-bold whitespace-nowrap md:text-sm">
+            ship it!
+            <span class="bg-pale-night-black dark:bg-pale-night-white absolute -bottom-1 left-4 block size-2 rotate-45"></span>
+        </span>
+        <img
+            data-footer-elephant-body
+            src="/images/php-elephant-400.webp"
+            srcset="/images/php-elephant-400.webp 400w, /images/php-elephant.webp 1200w"
+            sizes="(min-width: 768px) 96px, 72px"
+            width="400"
+            height="274"
+            loading="lazy"
+            decoding="async"
+            alt=""
+            class="block h-auto w-full origin-bottom"
+        />
+    </div>
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-8">
             <div class="md:flex md:items-center md:justify-between">

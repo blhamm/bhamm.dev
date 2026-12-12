@@ -374,12 +374,7 @@
 			<x-frame-rule/>
 
 			{{-- Ship It closer, the last beat before the footer --}}
-			<x-scroll-scaled-image
-				src="/images/gradial.webp"
-				srcset="/images/gradial-2048.webp 2048w, /images/gradial.webp 3024w"
-				sizes="94vw"
-				alt="Ship It!"
-			/>
+			<x-ship-it-finale/>
 
 			{{-- Example of Video Component --}}
 			{{-- <x-video-component src="/videos/scroll-bg.mp4">

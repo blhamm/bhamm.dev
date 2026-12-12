@@ -206,11 +206,17 @@ html.dark, html.dark body {
   position: relative;
 }
 
-/* Paint-contain the masked frame so the elephant's transform doesn't
-   invalidate the SVG mask (and the mask doesn't repaint the elephant).
-   The frame already clips with overflow:hidden. */
-.ship-it-frame {
-  contain: paint;
+/* SHIP IT finale: the waiting prompt's caret. */
+.ship-it-caret {
+  animation: ship-it-caret 1.06s steps(1) infinite;
+}
+
+@keyframes ship-it-caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ship-it-caret { animation: none; }
 }
 
 canvas#particles {

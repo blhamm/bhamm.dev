@@ -21,6 +21,7 @@ import { initExpertiseAnimations } from '@/expertise-animations.js';
 import { initDotMatrix } from '@/dot-matrix.js';
 import '@/guestbook-map.js';
 import { initSectionScroll } from '@/section-scroll.js';
+import { initShipIt } from '@/ship-it.js';
 
 initSectionScroll();
 
@@ -346,3 +347,4 @@ if (terminalWrapper) {
 
 // Initialize Expertise animations
 initExpertiseAnimations();
+initShipIt();

@@ -10,52 +10,56 @@ it('returns a welcome page', function () {
     $response->assertSee('dev/null');
     $response->assertSee('viewBox="1.6 1.5 45 45"', false);
     $response->assertDontSee('pinkary.com');
-    $response->assertSee('maskUnits="userSpaceOnUse"', false);
-    $response->assertSee('maskContentUnits="userSpaceOnUse"', false);
-    $response->assertSee('x="-200"', false);
-    $response->assertSee('width="2400"', false);
     $response->assertSee('bg-pale-night-white dark:bg-pale-night-black', false);
-    $response->assertSee('class="absolute inset-px overflow-hidden"', false);
-    $response->assertSee('class="block h-full w-full overflow-visible"', false);
-    $response->assertSee('srcset="/images/gradial-2048.webp 2048w, /images/gradial.webp 3024w"', false);
-    $response->assertSee('sizes="94vw"', false);
-    expect(file_exists(public_path('images/gradial-2048.webp')))->toBeTrue();
-    $response->assertSee('x-ref="maskText"', false);
-    $response->assertSee('pointer-events-none absolute -inset-2 z-10', false);
-    $response->assertSee('srcset="/images/fast_elephant-768.webp 768w, /images/fast_elephant.webp 3024w"', false);
-    $response->assertSee('sizes="(min-width: 768px) 208px, 128px"', false);
-    expect(file_exists(public_path('images/fast_elephant-768.webp')))->toBeTrue();
-    $response->assertSee('const maskScale = { value: 1 };', false);
-    $response->assertSee('const maskFocus = { x: 1000, y: 500 };', false);
-    $response->assertSee('visW / placed.stemW', false);
-    $response->assertSee('label.indexOf(\'P\')', false);
     $response->assertDontSee('x-ref="shipCover"', false);
     $response->assertDontSee('maskScale.value = 16', false);
-    $response->assertSee('scrub: 0.2,', false);
-    $response->assertSee('Math.round(window.innerHeight * 1.5)', false);
-    $response->assertSee('if (reduceMotion)', false);
     $response->assertSee("matchMedia('(prefers-reduced-motion: reduce)')", false);
     $response->assertDontSee('clamp(+=350%)', false);
-    $response->assertSee('overflow-x-clip overflow-y-hidden min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]', false);
-    $response->assertSee('min-h-screen w-full flex-col', false);
-    $response->assertSeeInOrder(['id="about"', '-mt-16 mb-12', 'id="expertise"', 'id="experience"', 'id="guestbook"', 'id="kit"', 'alt="Ship It!"', '<footer'], false);
-    $response->assertSee('const renderRun = (progress) =>', false);
+    $response->assertSeeInOrder(['id="about"', '-mt-16 mb-12', 'id="expertise"', 'id="experience"', 'id="guestbook"', 'id="kit"', 'data-ship-it', '<footer'], false);
+    $response->assertDontSee('<x-scroll-scaled-image', false);
+    $response->assertDontSee('maskUnits="userSpaceOnUse"', false);
+    $response->assertDontSee('x-ref="maskText"', false);
+    $response->assertSee('<h2 id="ship-it-heading" class="sr-only">Ship It!</h2>', false);
+    $response->assertSee('data-text="cloud deploy bhamm-dev production"', false);
+    $response->assertSeeInOrder(['Building image', 'composer install --no-dev', 'npm run build', 'php artisan migrate --force', 'Switching traffic', 'LIVE', 'bhamm.dev deployed to production'], false);
+    expect(substr_count($response->getContent(), 'data-ship-step'))->toBe(5);
+    $response->assertDontSee('php artisan ship --production', false);
+    $response->assertDontSee('data-ship-fill', false);
+    $response->assertDontSee('data-ship-ground', false);
+    $response->assertDontSee('data-ship-percent', false);
+    $response->assertSeeInOrder(['data-ship-it', 'bhamm.dev · zsh', 'data-ship-command', 'data-ship-live', 'data-ship-next', 'ship-it-caret', '</section>'], false);
+    $response->assertDontSee('data-ship-final', false);
+    $response->assertDontSee('data-ship-letter', false);
+    $response->assertDontSee('data-ship-elephant', false);
+    $response->assertDontSee('shipped, with php.', false);
+    $response->assertDontSee('fast_elephant', false);
+    $response->assertSeeInOrder(['</section>', '<footer', 'data-footer-elephant', 'data-footer-elephant-bubble', 'ship it!', 'data-footer-elephant-body', 'srcset="/images/php-elephant-400.webp 400w, /images/php-elephant.webp 1200w"', '&copy;'], false);
+    $response->assertSee('overflow-x-clip border-t', false);
+    $response->assertSee('bottom-[calc(100%+1px)] left-[calc(50%-36px*0.86)] w-[72px] md:left-[calc(50%-48px*0.86)] md:w-24', false);
+    expect(file_exists(public_path('images/php-elephant.webp')))->toBeTrue()
+        ->and(file_exists(public_path('images/php-elephant-400.webp')))->toBeTrue();
+    $shipItCss = file_get_contents(resource_path('css/app.css'));
+    expect($shipItCss)->toContain('.ship-it-caret {')
+        ->and($shipItCss)->not->toContain('--ship-elephant-width')
+        ->and($shipItCss)->not->toContain('--ship-gradient')
+        ->and($shipItCss)->not->toContain('.ship-it-frame');
+    $shipIt = file_get_contents(resource_path('js/ship-it.js'));
+    expect($shipIt)->toContain("window.matchMedia('(prefers-reduced-motion: reduce)').matches")
+        ->and($shipIt)->toContain('scrub: 0.2,')
+        ->and($shipIt)->toContain('pin: true,')
+        ->and($shipIt)->toContain("start: 'top 90%',")
+        ->and($shipIt)->toContain('onEnter: () => tween.play(),')
+        ->and($shipIt)->toContain('onComplete: () => pop?.play(),')
+        ->and($shipIt)->toContain('pop?.pause(0);')
+        ->and($shipIt)->not->toContain('letterT')
+        ->and(file_get_contents(resource_path('js/app.js')))->toContain('initShipIt();');
     $response->assertDontSee('elephantBob.style.transform', false);
-    $response->assertSee('const FOOT_Y_RATIO = 1963 / 1964;', false);
-    $response->assertSee('alignElephantFeet', false);
-    $response->assertSee('const fitShipIt = () =>', false);
-    $response->assertSee('text.dataset.textWidth = textWidth.toFixed(2);', false);
     $response->assertDontSee('text-[120px]', false);
     $response->assertSee('window.innerWidth < 1024', false);
     $response->assertSee('window.innerWidth >= 1024', false);
     $response->assertSee("open && 'max-lg:hidden'", false);
-    $response->assertSee('x-ref="maskMeasure"', false);
-    $response->assertSee("transformOrigin: '50% 100%'", false);
     $response->assertDontSee('y: -28', false);
     $response->assertDontSee('will-change-transform opacity-0', false);
-    $response->assertSee('maskText.setAttribute(', false);
-    $response->assertSee("'transform'", false);
-    $response->assertSee('dy=".35em"', false);
     $response->assertDontSee('scale: 0.96', false);
     $response->assertDontSee('svgOrigin:', false);
     $response->assertDontSee('rounded-[2.5rem]', false);
@@ -174,7 +178,7 @@ it('returns a welcome page', function () {
     $response->assertSee('style="height: calc(25px * var(--logo-scale)); --logo-tone: 0.89"', false);
     $response->assertSee('style="height: calc(20px * var(--logo-scale)); --logo-tone: 0.91"', false);
     $response->assertSee('style="height: calc(50px * var(--logo-scale)); --logo-tone: 1.22"', false);
-    $response->assertSee('anticipatePin: 1', false);
+    expect(file_get_contents(resource_path('js/ship-it.js')))->toContain('anticipatePin: 1');
     expect(file_exists(public_path('images/brands/sized/American_Express_logo-knockout.webp')))->toBeTrue()
         ->and(file_exists(public_path('images/brands/sized/Singapore_Airlines_Logo.svg.webp')))->toBeTrue();
     $response->assertDontSee('md:my-auto', false);
@@ -273,9 +277,7 @@ it('returns a welcome page', function () {
     $marquee = file_get_contents(resource_path('views/components/marquee.blade.php'));
     expect($marquee)->toContain("img.loading = 'eager';")
         ->and($marquee)->toContain('new IntersectionObserver(');
-    $finale = file_get_contents(resource_path('views/components/scroll-scaled-image.blade.php'));
-    expect($finale)->toContain('maskFocus.x = stem.x - ((stem.x - 1000) * drift) / scale;')
-        ->and($finale)->not->toContain('t / 0.1');
+
     $response->assertDontSee('About Me');
     $response->assertSee('typing-animation visible text-pale-night-black', false);
     expect(file_get_contents(resource_path('js/app.js')))->not->toContain('typeHeading')
@@ -292,7 +294,7 @@ it('returns a welcome page', function () {
     $response->assertSee('--logo-tone: 1.25', false);
     $response->assertSee('dark:opacity-[calc(0.55*var(--logo-tone))]', false);
     $response->assertSee('md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]', false);
-    $response->assertSeeInOrder(['id="app"', 'max-w-7xl -translate-x-1/2 border-x', 'id="expertise"', '-mt-12 mb-12', 'id="experience" class="mx-auto max-w-7xl"', '-mt-12 mb-12', 'id="guestbook"', '-mt-12 mb-12', 'id="kit"', '-mt-12 mb-12', 'alt="Ship It!"'], false);
+    $response->assertSeeInOrder(['id="app"', 'max-w-7xl -translate-x-1/2 border-x', 'id="expertise"', '-mt-12 mb-12', 'id="experience" class="mx-auto max-w-7xl"', '-mt-12 mb-12', 'id="guestbook"', '-mt-12 mb-12', 'id="kit"', '-mt-12 mb-12', 'data-ship-it'], false);
     expect(file_get_contents(resource_path('css/app.css')))->toContain('scroll-padding-top: calc(4rem - 1px);');
     $response->assertSee('<img class="relative block h-auto w-full max-w-none md:h-135 md:w-auto" src="/images/me2-1024.webp"', false);
     $response->assertDontSee('Primary Stack');
@@ -304,7 +306,7 @@ it('returns a welcome page', function () {
     $response->assertDontSee('round 1.5rem', false);
     $response->assertSee('style="height: 600px; clip-path: inset(0); contain: paint;"', false);
     $response->assertSee('<section id="guestbook" class="relative mx-auto mb-12 w-full', false);
-    $response->assertSee('min-[1360px]:[clip-path:inset(-100vh_calc((100%_-_80rem)/2_+_1px))]', false);
+    $response->assertSee('data-ship-stage class="relative mx-auto flex h-full w-full max-w-7xl items-center justify-center px-4 pt-16', false);
     $response->assertSee('<div class="relative mx-auto mb-16 w-full max-w-7xl px-4 pt-[2.2rem] sm:px-6 md:pt-[3.3rem] lg:px-8">', false);
     $response->assertSee('<div class="relative -mx-4 flex items-end justify-end overflow-hidden sm:-mx-6 md:mx-0 md:-mr-6 lg:-mr-8">', false);
     $response->assertSee('class="sticky top-0 z-50 w-full"', false);
