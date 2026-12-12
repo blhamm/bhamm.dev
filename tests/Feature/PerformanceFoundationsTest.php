@@ -113,3 +113,11 @@ it('types the hero one glyph at a time with a compositor-only caret', function (
         ->toContain('will-change: transform;')
         ->not->toContain('var(--typed');
 });
+
+it('runs the hero terminal parallax on a scroll timeline where the browser has one', function () {
+    expect(file_get_contents(resource_path('css/app.css')))
+        ->toContain('animation-timeline: scroll(root block);')
+        ->toContain('@keyframes hero-terminal-rise')
+        ->and(file_get_contents(resource_path('js/app.js')))
+        ->toContain("if (terminalWrapper && !reduceMotionQuery.matches && !CSS.supports('animation-timeline: scroll()')) {");
+});

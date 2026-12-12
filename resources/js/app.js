@@ -314,8 +314,12 @@ if (heroText) {
 // from the GSAP ticker repainted background-clip text on every ProMotion frame
 // and shared that ticker with Lenis and the particles.
 
-// Hero Terminal Parallax
-if (terminalWrapper) {
+// Hero terminal parallax. Where the browser can run it as a scroll-driven
+// animation (Safari, Chrome), app.css does: it moves in step with the scroll
+// on the compositor. Driven from here, iOS Safari's native scroll ran ahead of
+// the main thread and the terminal caught up in visible steps. Firefox has no
+// scroll timelines yet, so it keeps this one. Reduced motion skips it in both.
+if (terminalWrapper && !reduceMotionQuery.matches && !CSS.supports('animation-timeline: scroll()')) {
   gsap.to(terminalWrapper, {
     y: -120,
     ease: "none",

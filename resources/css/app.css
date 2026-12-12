@@ -274,6 +274,24 @@ html.dark .header-dev {
     opacity: 1;
 }
 
+/* The hero terminal rises 120px over the hero's height of scroll, on the
+   compositor, in step with the scroll itself (see the parallax note in
+   app.js). It animates transform, which stacks with the translate the
+   markup sets. The JS version covers browsers without scroll timelines. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .terminal-parallax-wrapper {
+      animation: hero-terminal-rise linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes hero-terminal-rise {
+  to { transform: translateY(-120px); }
+}
+
 /* An inline-block box, so typeText() can read where the line starts. */
 .typing-text {
   display: inline-block;
