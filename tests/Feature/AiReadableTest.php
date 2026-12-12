@@ -3,7 +3,7 @@
 it('serves llms.txt correctly', function () {
     $response = $this->get('/llms.txt');
 
-    $response->assertStatus(200);
+    $response->assertSuccessful();
     $response->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
     $response->assertSee('Brandon Hamm', false);
     $response->assertSeeInOrder(['## Candidate Profile', 'Senior Product Engineer', '18+ years', 'Leadership:', 'Industries:', 'agency and enterprise client work', 'Selected impact:', 'Currently deepening: Go and Kubernetes', 'learning Rust', 'Forward Deployed Engineer', 'Remote preferred', 'Contact: LinkedIn', '## About'], false);
@@ -13,7 +13,7 @@ it('serves llms.txt correctly', function () {
 it('serves llms-full.txt correctly', function () {
     $response = $this->get('/llms-full.txt');
 
-    $response->assertStatus(200);
+    $response->assertSuccessful();
     $response->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
     $response->assertSee('Brandon Hamm: Senior Product Engineer', false);
     $response->assertDontSee('Senior Software Engineer', false);
@@ -21,10 +21,15 @@ it('serves llms-full.txt correctly', function () {
     $response->assertSeeInOrder(['## Candidate Summary', '18+ years', '## Selected Impact', 'millions of records a day', '## Skills'], false);
 });
 
+it('serves only the two llms files from the root', function () {
+    $this->get('/robots-full.txt')->assertNotFound();
+    $this->get('/llms-extra.txt')->assertNotFound();
+});
+
 it('includes the llms.txt discovery link in head', function () {
     $response = $this->get('/');
 
-    $response->assertStatus(200);
+    $response->assertSuccessful();
     $response->assertSee('href="/llms.txt"', false);
     $response->assertSee('rel="help"', false);
     $response->assertSee('type="text/markdown"', false);
@@ -35,7 +40,7 @@ it('negotiates markdown content for AI crawlers', function () {
         'Accept' => 'text/markdown',
     ])->get('/');
 
-    $response->assertStatus(200);
+    $response->assertSuccessful();
     $response->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
     $response->assertSee('Brandon Hamm: Senior Product Engineer', false);
 

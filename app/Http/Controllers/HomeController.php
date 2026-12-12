@@ -53,12 +53,16 @@ class HomeController extends Controller
     {
         $signee = Auth::guard('signee')->user();
 
-        if (! $signee && ! $this->opensGuestbookForm($request)) {
+        if ($signee instanceof Signee) {
+            return $signee->alt_id ?? (string) $signee->id;
+        }
+
+        if (! $this->opensGuestbookForm($request)) {
             return null;
         }
 
-        $id = $signee?->alt_id ?? $signee?->id ?? $request->query('alt_id') ?? $request->query('user_id');
+        $requestedId = $request->query('alt_id') ?? $request->query('user_id');
 
-        return $id === null ? null : (string) $id;
+        return is_string($requestedId) ? $requestedId : null;
     }
 }
