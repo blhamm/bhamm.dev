@@ -71,6 +71,7 @@ new class extends Component {
     @if(empty($user->name) || $user->name === 'Anonymous')
         <flux:input
             wire:model="name"
+            class="font-brand"
             label="Name (optional)"
             placeholder="What should I call you?"
             description="Your sign-in didn't share a name. Add one, or you'll show up as Anonymous."
@@ -79,6 +80,7 @@ new class extends Component {
 
     <flux:textarea
         wire:model="message"
+        class="font-brand"
         label="Message"
         placeholder="What's on your mind?"
         rows="4"

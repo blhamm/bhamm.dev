@@ -58,3 +58,12 @@ it('opens the form in a terminal window with the place right before the period',
 
     expect(resource_path('views/components/modal.blade.php'))->not->toBeFile();
 });
+
+it('types the message in the brand font', function () {
+    $visitor = signee();
+    Auth::guard('signee')->login($visitor);
+
+    $html = $this->get('/?guestbook&alt_id='.$visitor->alt_id)->getContent();
+
+    expect($html)->toMatch('/<textarea[^>]*class="[^"]*\\bfont-brand\\b[^"]*"[^>]*wire:model="message"|<textarea[^>]*wire:model="message"[^>]*class="[^"]*\\bfont-brand\\b/s');
+});
