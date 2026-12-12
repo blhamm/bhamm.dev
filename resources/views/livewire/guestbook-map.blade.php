@@ -125,29 +125,35 @@ new class extends Component {
                             Sign the Guestbook
                         </x-button>
 
-                        <flux:menu class="min-w-48">
+                        {{-- A small terminal window, like the rest of the site; on phones it is a sheet that slides up from the bottom edge with larger rows. Flux adds its own classes and positions the menu inline, so these overrides are marked important. --}}
+                        @php($providerItemClasses = 'font-brand rounded-none! px-4! py-2.5! text-[13px]! font-normal! max-sm:min-h-13! max-sm:px-5! max-sm:text-[15px]! text-pale-night-black/80! data-active:bg-pale-night-blue/15! data-active:text-pale-night-black! dark:text-pale-night-white/80! dark:data-active:bg-pale-night-blue/10! dark:data-active:text-pale-night-white!')
+                        <flux:menu class="font-brand min-w-64 rounded-none! border-zinc-200! bg-pale-night-white! p-0! pb-1.5! shadow-[0_20px_50px_-20px_rgba(41,45,62,0.45)]! dark:border-frame! dark:bg-pale-night-black! dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)]! max-sm:fixed! max-sm:inset-x-0! max-sm:top-auto! max-sm:bottom-0! max-sm:w-full! max-sm:max-w-none! max-sm:border-x-0! max-sm:border-b-0! max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]! max-sm:shadow-[0_-20px_50px_-20px_rgba(41,45,62,0.45)]! dark:max-sm:shadow-[0_-20px_50px_-20px_rgba(0,0,0,0.7)]! max-sm:transition-[translate] max-sm:duration-300 max-sm:ease-out max-sm:starting:translate-y-full motion-reduce:transition-none">
+                            <div class="mb-1.5 flex items-center gap-2 border-b border-zinc-200 px-3 py-2 text-xs max-sm:px-5 max-sm:py-3 max-sm:text-[13px] dark:border-frame" aria-hidden="true">
+                                <x-window-controls size="size-2" gap="gap-1.5"/>
+                                <span class="text-pale-night-black/50 dark:text-pale-night-white/50 flex-1 pr-8 text-center">auth</span>
+                            </div>
                             @feature('auth-github')
-                            <flux:menu.item href="{{ route('social.redirect', 'github') }}">
+                            <flux:menu.item href="{{ route('social.redirect', 'github') }}" class="{{ $providerItemClasses }}">
                                 <x-slot name="icon">
-                                    <flux:icon.github variant="micro" class="me-2"/>
+                                    <flux:icon.github variant="micro" class="me-3"/>
                                 </x-slot>
                                 Sign in with GitHub
                             </flux:menu.item>
                             @endfeature
 
                             @feature('auth-google')
-                            <flux:menu.item href="{{ route('social.redirect', 'google') }}">
+                            <flux:menu.item href="{{ route('social.redirect', 'google') }}" class="{{ $providerItemClasses }}">
                                 <x-slot name="icon">
-                                    <flux:icon.google variant="micro" class="me-2"/>
+                                    <flux:icon.google variant="micro" class="me-3"/>
                                 </x-slot>
                                 Sign in with Google
                             </flux:menu.item>
                             @endfeature
 
                             @feature('auth-apple')
-                            <flux:menu.item href="{{ route('social.redirect', 'apple') }}">
+                            <flux:menu.item href="{{ route('social.redirect', 'apple') }}" class="{{ $providerItemClasses }}">
                                 <x-slot name="icon">
-                                    <flux:icon.apple variant="micro" class="me-2"/>
+                                    <flux:icon.apple variant="micro" class="me-3"/>
                                 </x-slot>
                                 Sign in with Apple
                             </flux:menu.item>

@@ -81,6 +81,30 @@ html.lenis body {
    }
  }
 
+ /* A slim scrollbar in the frame's own colors for the terminal windows that
+    scroll (the privacy policy). Firefox and Chrome read scrollbar-color;
+    Safari only styles the -webkit- pseudo-elements. */
+ @utility terminal-scrollbar {
+   scrollbar-width: thin;
+   scrollbar-color: rgb(41 45 62 / 0.25) transparent;
+   :where(.dark) & {
+     scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+   }
+   &::-webkit-scrollbar {
+     width: 10px;
+   }
+   &::-webkit-scrollbar-track {
+     background: transparent;
+   }
+   &::-webkit-scrollbar-thumb {
+     background: rgb(41 45 62 / 0.25) padding-box;
+     border: 3px solid transparent;
+   }
+   :where(.dark) &::-webkit-scrollbar-thumb {
+     background-color: rgb(255 255 255 / 0.18);
+   }
+ }
+
  /* Tool Kit cells sit on the grid's line color, so a see-through hover fill
     would show the lines through it. Mix the tint into the opaque cell color,
     and leave rings to the featured card. */
@@ -170,7 +194,9 @@ canvas#particles {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100vh;
+  /* svh, the hero's own height. At 100vh the canvas ran past the hero on phones,
+     behind the header and About, by the height of the browser's bars. */
+  height: 100svh;
   z-index: 0;
   pointer-events: none;
   background-color: var(--color-pale-night-white);

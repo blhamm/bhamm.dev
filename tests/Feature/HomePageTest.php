@@ -112,3 +112,11 @@ it('keeps the hero inside the visible screen and lets about appear without an en
 it('keeps the deploy duration on the same line as the word before it', function () {
     homePage()->assertSee('<span data-ship-live-tail class="whitespace-nowrap">production <span class="text-pale-night-black/50 dark:text-pale-night-white/50">· 52s</span></span>', false);
 });
+
+it('keeps the particle canvas inside the hero on phones', function () {
+    homePage()->assertSee('<canvas id="particles" class="pointer-events-none absolute top-0 left-0 h-svh', false);
+
+    expect(file_get_contents(resource_path('css/app.css')))
+        ->toContain("height: 100svh;\n  z-index: 0;")
+        ->not->toContain("height: 100vh;\n  z-index: 0;");
+});

@@ -67,3 +67,22 @@ it('lets a keyboard skip past the hero and header to the content', function () {
 it('nests the privacy policy headings under its title', function () {
     $this->get('/')->assertSeeInOrder(['<h2', 'Privacy Policy', '<h3', 'What I Collect', '<h3', 'Cookies'], false);
 });
+
+it('frames the privacy policy and sign-in menu as terminal windows with decorative markup hidden', function () {
+    $html = $this->get('/')->getContent();
+
+    expect($html)
+        ->toContain('privacy.md</span>')
+        ->toContain('<span class="pr-[0.25em] text-[#0090f7]" aria-hidden="true">&gt;</span>Privacy Policy</h2>')
+        ->toContain('<span class="text-ink-purple dark:text-pale-night-purple" aria-hidden="true">## </span>What I Collect</h3>')
+        ->toContain('<button type="button" aria-label="Close"')
+        ->toContain('auth</span>')
+        ->toContain('rounded-none! border-zinc-200! bg-pale-night-white!')
+        ->toContain('max-sm:fixed! max-sm:inset-x-0! max-sm:top-auto! max-sm:bottom-0!')
+        ->toContain('max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]!')
+        ->toContain('class="terminal-scrollbar overflow-y-auto');
+
+    expect(file_get_contents(resource_path('css/app.css')))
+        ->toContain('@utility terminal-scrollbar {')
+        ->toContain('scrollbar-width: thin;');
+});
