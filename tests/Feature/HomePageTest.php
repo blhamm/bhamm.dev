@@ -1,0 +1,97 @@
+<?php
+
+use Illuminate\Testing\TestResponse;
+
+function homePage(): TestResponse
+{
+    return test()->get('/')->assertSuccessful();
+}
+
+it('renders every section in reading order', function () {
+    homePage()->assertSeeInOrder([
+        'id="hero"',
+        'id="about"',
+        'id="expertise"',
+        'id="experience"',
+        'id="guestbook"',
+        'id="kit"',
+        'data-ship-it',
+        '<footer',
+    ], false);
+});
+
+it('opens with the name, the title and a greeting the typewriter starts from', function () {
+    homePage()
+        ->assertSeeInOrder(['Brandon Hamm', 'Senior Product Engineer', 'id="hero-typing"', "Hey, glad you're here."], false)
+        ->assertDontSee('Scroll to learn more');
+
+    expect(file_get_contents(resource_path('js/app.js')))->toContain('"I build things people rely on.",');
+});
+
+it('introduces the work in about, with stats and two ways onward', function () {
+    homePage()->assertSeeInOrder([
+        'I design it, build it,',
+        'and keep it running.',
+        'Building for the web since 2008',
+        "queues that don't stall",
+        'Platform scale',
+        'Enterprise',
+        'Idea to launch',
+        'Product ownership',
+        'End-to-end',
+        'href="#guestbook"',
+        'Say Hi',
+        'href="#kit"',
+        'See My Tool Kit',
+        'alt="Brandon Hamm"',
+    ], false);
+});
+
+it('links the header to each section on desktop and in the mobile menu', function () {
+    $sections = ['#hero', '#about', '#expertise', '#guestbook', '#kit'];
+
+    $html = homePage()->getContent();
+
+    foreach ($sections as $section) {
+        expect(substr_count($html, 'href="'.$section.'"'))->toBeGreaterThanOrEqual(2);
+    }
+
+    homePage()
+        ->assertSee('aria-label="Primary"', false)
+        ->assertSee('aria-label="Mobile"', false)
+        ->assertSee('x-bind:aria-expanded="mobileMenuOpen"', false)
+        ->assertSee('x-on:keydown.escape.window="mobileMenuOpen = false"', false);
+});
+
+it('credits the stack and links the profiles in the footer', function () {
+    homePage()->assertSeeInOrder([
+        '<footer',
+        'href="https://github.com/blhamm"',
+        'href="https://www.linkedin.com/in/blhamm/"',
+        'href="https://dev-null.sh/@blhamm"',
+        '&copy;',
+        'href="https://cloud.laravel.com"',
+        'alt="Laravel Cloud"',
+    ], false);
+});
+
+it('ends with the deploy terminal and its five steps', function () {
+    $response = homePage()
+        ->assertSee('<h2 id="ship-it-heading" class="sr-only">Ship It!</h2>', false)
+        ->assertSee('data-text="cloud deploy bhamm-dev production"', false)
+        ->assertSeeInOrder([
+            'Building image',
+            'composer install --no-dev',
+            'npm run build',
+            'php artisan migrate --force',
+            'Switching traffic',
+            'LIVE',
+            'bhamm.dev deployed to production',
+        ], false);
+
+    expect(substr_count($response->getContent(), 'data-ship-step'))->toBe(5);
+});
+
+it('lets the deploy terminal shadow fall below the section', function () {
+    homePage()->assertSee('class="relative h-svh w-full overflow-x-clip"', false);
+});

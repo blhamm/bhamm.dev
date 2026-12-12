@@ -81,66 +81,12 @@ html.lenis body {
    }
  }
 
- @utility glass-pane {
-    @apply bg-pale-night-white/5 dark:bg-pale-night-black/8 backdrop-blur-xs border border-pale-night-black/10 dark:border-pale-night-white/5 ring-1 ring-inset ring-white/10 dark:ring-pale-night-black/20;
- }
-
- @utility bg-animated-gradient {
-    background: linear-gradient(-45deg, #0021A5, #FA4616, #ba62fc, #f2416b, #82aaff, #c792ea, #f07178, #ffcb6b);
-    background-size: 400% 400%;
-    animation: gradient-flow 10s ease infinite;
- }
-
- @utility text-gradient-api {
-    @apply bg-gradient-to-r from-pale-night-blue via-pale-night-purple to-pale-night-teal bg-clip-text text-transparent;
- }
- @utility text-gradient-db {
-    @apply bg-gradient-to-r from-pale-night-yellow to-blh-orange bg-clip-text text-transparent;
- }
- @utility text-gradient-obs {
-    @apply bg-gradient-to-r from-pale-night-red via-blh-red to-pale-night-red bg-clip-text text-transparent;
- }
- @utility text-gradient-devops {
-    @apply bg-gradient-to-r from-pale-night-green via-pale-night-teal to-pale-night-blue bg-clip-text text-transparent;
- }
- @utility text-gradient-laravel {
-    @apply bg-gradient-to-r from-blh-orange to-blh-red bg-clip-text text-transparent;
- }
- @utility text-gradient-eng {
-    @apply bg-gradient-to-r from-pale-night-blue via-pale-night-purple to-blh-purple bg-clip-text text-transparent;
- }
- @utility text-gradient-fe {
-    @apply bg-gradient-to-r from-pale-night-teal via-pale-night-blue to-pale-night-purple bg-clip-text text-transparent;
- }
-
- @utility bg-gradient-api { @apply bg-gradient-to-r from-pale-night-blue via-pale-night-purple to-pale-night-teal; }
- @utility bg-gradient-db { @apply bg-gradient-to-r from-pale-night-yellow to-blh-orange; }
- @utility bg-gradient-obs { @apply bg-gradient-to-r from-pale-night-red via-blh-red to-pale-night-red; }
- @utility bg-gradient-devops { @apply bg-gradient-to-r from-pale-night-green via-pale-night-teal to-pale-night-blue; }
- @utility bg-gradient-laravel { @apply bg-gradient-to-r from-blh-orange to-blh-red; }
- @utility bg-gradient-eng { @apply bg-gradient-to-r from-pale-night-blue via-pale-night-purple to-blh-purple; }
- @utility bg-gradient-fe { @apply bg-gradient-to-r from-pale-night-teal via-pale-night-blue to-pale-night-purple; }
-
- @utility hover-theme-api { @apply hover:bg-pale-night-blue hover:text-pale-night-black hover:opacity-100; }
- @utility hover-theme-db { @apply hover:bg-pale-night-yellow hover:text-pale-night-black hover:opacity-100; }
- @utility hover-theme-obs { @apply hover:bg-pale-night-red hover:text-pale-night-black hover:opacity-100; }
- @utility hover-theme-devops { @apply hover:bg-pale-night-green hover:text-pale-night-black hover:opacity-100; }
- @utility hover-theme-laravel { @apply hover:bg-pale-night-red hover:text-pale-night-black hover:opacity-100; }
- @utility hover-theme-eng { @apply hover:bg-pale-night-purple hover:text-pale-night-black hover:opacity-100; }
- @utility hover-theme-fe { @apply hover:bg-pale-night-teal hover:text-pale-night-black hover:opacity-100; }
-
  /* Tool Kit cells sit on the grid's line color, so a see-through hover fill
     would show the lines through it. Mix the tint into the opaque cell color,
     and leave rings to the featured card. */
  @utility hover-cell-tint {
     &:hover { background-color: color-mix(in oklab, var(--color-pale-night-white), var(--color-pale-night-black) 4%); }
     &:where(.dark, .dark *):hover { background-color: color-mix(in oklab, var(--color-pale-night-black), var(--color-pale-night-white) 4%); }
- }
-
- @keyframes gradient-flow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
  }
 
  @theme {
@@ -283,7 +229,6 @@ html.dark .header-dev {
 @media (prefers-reduced-motion: reduce) {
   .header-dev,
   .typing-animation::after,
-  .slow-spin,
   .marquee[data-running] > .marquee-track {
     animation: none;
   }
@@ -291,64 +236,6 @@ html.dark .header-dev {
   canvas#particles.is-ready {
     transition: none;
   }
-}
-
-.panel-content {
-  position: relative;
-}
-
-.avatar-container {
-  width: 160px;
-  height: 160px;
-  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15));
-}
-
-html.dark .avatar-container {
-  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
-}
-
-@media (min-width: 768px) {
-  .avatar-container {
-    width: 192px;
-    height: 192px;
-  }
-}
-
-.gradient {
-  position: absolute;
-  inset: 0;
-  border-radius: 100%;
-  margin: 9px;
-  padding: 9px;
-  background-image: linear-gradient(108deg,#0090f7 8.25%,#ba62fc,#f2416b 66%,#FA4616);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  z-index: 1;
-}
-
-.slow-spin {
-  animation: slow-spin 1.5s linear infinite;
-}
-
-#avatar {
-  position: absolute;
-  top: 9px;
-  left: 9px;
-  width: calc(100% - 18px);
-  height: calc(100% - 18px);
-  border-radius: 50%;
-  overflow: hidden;
-  background: transparent;
-  z-index: 2;
-}
-
-#avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  z-index: 200;
 }
 
 .typing-animation {
@@ -425,46 +312,6 @@ html.dark .avatar-container {
 }
 
 
-@keyframes phase {
-  from, to { transform: translateY(0); }
-  50% { transform: translateY(-10%); }
-}
-
-.panel-content > .arrow > p::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 2px;
-  height: 100%;
-  background-color: rgb(199, 146, 234);
-  transform: scaleY(0);
-  transform-origin: top;
-  animation: draw-line 2s ease-out infinite;
-}
-
-@keyframes draw-line {
-  0% { transform: scaleY(0); }
-  50% { transform: scaleY(1); }
-  100% { transform: scaleY(0); }
-}
-
-@keyframes phase {
-  from, to { background: transparent; }
-  50% {background: rgb(199, 146, 234);}
-}
-
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-@keyframes slow-spin {
-  from { transform: rotate(0deg);}
-  to {transform: rotate(359deg);}
-  /*to {transform: rotate(0deg);}*/
-}
-
 /* Modal Backdrop Fix */
 ::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
@@ -481,6 +328,10 @@ html.dark ::backdrop {
   animation: marquee var(--marquee-duration, 40s) linear infinite;
 }
 
+.marquee[data-paused] > .marquee-track {
+  animation-play-state: paused;
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-100%); }
@@ -488,13 +339,8 @@ html.dark ::backdrop {
 
 /* Lite motion tier, set by resources/js/performance.js when the device cannot
    hold its frame rate (Low Power Mode, slow hardware). Same design, less work
-   per frame: no blur over the repeated cards, and the hero gradient holds
+   per frame: the hero gradient holds
    still instead of repainting the clipped text every frame. */
-html[data-motion="lite"] .glass-pane {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
 html[data-motion="lite"] #hero-typing .typing-text {
   animation-play-state: paused;
 }

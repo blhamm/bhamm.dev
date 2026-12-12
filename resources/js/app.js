@@ -15,10 +15,9 @@ window.MotionPathPlugin = MotionPathPlugin;
 window.Lenis = Lenis;
 
 import { isSafari, motionTier, onMotionTier, sampleFrame } from '@/performance.js';
-import { emitParticles, particleUp, emitFromElement, heroInView, particleTotal } from '@/particles.js';
+import { emitParticles, particleUp, heroInView, particleTotal } from '@/particles.js';
 import { isTracing, startFrameTrace, traceFrame, traceMark } from '@/frame-trace.js';
 import { initExpertiseAnimations } from '@/expertise-animations.js';
-import { initDotMatrix } from '@/dot-matrix.js';
 import '@/guestbook-map.js';
 import { initSectionScroll } from '@/section-scroll.js';
 import { initShipIt } from '@/ship-it.js';
@@ -118,7 +117,6 @@ gsap.ticker.add((time, deltaTime) => {
 window.addEventListener('load', () => {
     requestAnimationFrame(() => {
         ScrollTrigger.refresh();
-        initDotMatrix();
     });
 });
 
@@ -140,48 +138,9 @@ new ResizeObserver(() => {
     }, 150);
 }).observe(document.body);
 
-const avatar = document.getElementById('avatar');
-const gradient = document.querySelector('.gradient');
-const container = document.querySelector('.avatar-container');
-
-let avatarShown = false;
 function typingComplete() {
   particlesOn = true;
-  
-  // Emit from the avatar position
-  if (container) {
-    emitFromElement(container);
-  } else {
-    emitParticles();
-  }
-
-  if (!avatarShown) {
-    showAvatar();
-    avatarShown = true;
-  }
-}
-
-function showAvatar() {
-  if (container && gradient && avatar) {
-    // drive primarily by container scale with moderate overshoot
-    gsap.to(container, {
-      scale: 1,
-      autoAlpha: 1,
-      duration: 0.7,
-      ease: "back.out(1.2)"
-    });
-
-    // Fade in children with a slight stagger to ensure they feel connected but layered
-    gsap.to([gradient, avatar], {
-      autoAlpha: 1,
-      duration: 0.5,
-      stagger: 0.1,
-      ease: "power2.out",
-      onComplete: () => {
-        gradient.classList.add('slow-spin');
-      }
-    });
-  }
+  emitParticles();
 }
 
 /**
@@ -308,11 +267,6 @@ function startHeroIntro() {
   // take over. Reduced motion leaves the finished line alone.
   const begin = () => {
     particlesOn = true;
-
-    if (!avatarShown) {
-      showAvatar();
-      avatarShown = true;
-    }
 
     if (reduceMotionQuery.matches) {
       heroText.classList.add('visible');

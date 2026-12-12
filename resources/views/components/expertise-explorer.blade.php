@@ -272,9 +272,7 @@
     {{-- Terminal list --}}
     <div :class="open && 'max-lg:hidden'" class="font-brand flex flex-col overflow-hidden bg-pale-night-white lg:col-start-1 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:overflow-visible dark:bg-pale-night-black">
         <div class="flex h-13 items-center gap-2 border-b border-zinc-200 px-5 dark:border-frame">
-            <div class="h-3 w-3 rounded-full bg-[#ff5f56]"></div>
-            <div class="h-3 w-3 rounded-full bg-[#ffbd2e]"></div>
-            <div class="h-3 w-3 rounded-full bg-[#27c93f]"></div>
+            <x-window-controls/>
             <span class="text-pale-night-black/40 dark:text-pale-night-white/40 ml-auto text-[13px] lg:hidden">{{ count($areas) }} areas</span>
             <div class="ml-auto hidden items-center gap-1 lg:flex" aria-hidden="true" data-keyboard-hint>
                 <button type="button" tabindex="-1" aria-label="Previous area" x-on:click="focusArea(-1)" :class="pressed === -1 && 'translate-y-px text-pale-night-black! shadow-none! dark:text-pale-night-white!'" class="inline-flex size-5 cursor-pointer items-center justify-center rounded-md border border-pale-night-black/15 bg-white/70 text-pale-night-black/70 shadow-[0_1px_0_rgba(0,0,0,0.08)] transition hover:text-pale-night-black dark:border-white/15 dark:bg-white/5 dark:text-pale-night-white/75 dark:shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:hover:text-pale-night-white">
@@ -387,9 +385,7 @@
             >
                 {{-- Path bar: with traffic lights and cd .. on phones; on desktop just the path, level with the list's bar. --}}
                 <div class="font-brand -mx-6 -mt-6 mb-6 flex h-13 shrink-0 items-center gap-2 border-b border-zinc-200 px-5 sm:-mx-10 sm:-mt-10 sm:mb-10 lg:m-0 lg:px-10 dark:border-frame">
-                    <div class="h-3 w-3 rounded-full bg-[#ff5f56] lg:hidden"></div>
-                    <div class="h-3 w-3 rounded-full bg-[#ffbd2e] lg:hidden"></div>
-                    <div class="h-3 w-3 rounded-full bg-[#27c93f] lg:hidden"></div>
+                    <x-window-controls class="lg:hidden"/>
                     <span class="text-pale-night-black/50 dark:text-pale-night-white/50 ml-3 min-w-0 truncate text-sm lg:ml-0">~/expertise/{{ $area['key'] }}</span>
                     <button
                         type="button"

@@ -32,9 +32,7 @@
     <div data-ship-stage class="relative mx-auto flex h-full w-full max-w-7xl items-center justify-center px-4 pt-16 sm:px-6 lg:px-8">
         <div data-ship-enter class="font-brand text-pale-night-black/90 dark:text-pale-night-white/90 bg-pale-night-white dark:bg-pale-night-black relative w-full max-w-4xl border border-zinc-200 text-[13px] leading-7 shadow-[0_30px_80px_-30px_rgba(41,45,62,0.35)] md:text-lg md:leading-8 lg:text-[22px] lg:leading-10 dark:border-frame dark:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)]" aria-hidden="true">
             <div class="flex items-center gap-2 border-b border-zinc-200 px-4 py-3 leading-normal dark:border-frame">
-                <span class="size-3 rounded-full bg-[#ff5f57]"></span>
-                <span class="size-3 rounded-full bg-[#febc2e]"></span>
-                <span class="size-3 rounded-full bg-[#28c840]"></span>
+                <x-window-controls/>
                 <span class="text-pale-night-black/50 dark:text-pale-night-white/50 flex-1 pr-12 text-center text-xs md:text-[13px]">bhamm.dev · zsh</span>
             </div>
 

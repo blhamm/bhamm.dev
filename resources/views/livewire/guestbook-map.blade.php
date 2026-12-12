@@ -191,8 +191,9 @@ new class extends Component {
 
         <div x-ref="map" class="absolute inset-0 h-full w-full bg-pale-night-white dark:bg-pale-night-black overflow-hidden z-0" wire:ignore style="contain: paint;"></div>
 
-        {{-- Click to Interact Overlay --}}
-        <div x-show="!isActivated"
+        {{-- The map ignores scroll and drag until it is opened, so the page scrolls past it. A real
+             button, so a keyboard can open it too; the click bubbles up to the container. --}}
+        <button type="button" x-show="!isActivated"
              class="absolute inset-0 z-20 flex items-center justify-center bg-black/5 dark:bg-black/20 cursor-pointer group transition-all duration-300"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0"
@@ -205,10 +206,10 @@ new class extends Component {
                 <flux:icon.hand-raised class="size-5 text-pale-night-blue animate-pulse"/>
                 <span class="text-sm font-medium text-pale-night-black dark:text-pale-night-white">Click to explore the map</span>
             </div>
-        </div>
+        </button>
 
         {{-- Deactivate Button --}}
-        <button x-show="isActivated"
+        <button type="button" x-show="isActivated"
                 x-on:click.stop="isActivated = false"
                 aria-label="Close map"
                 class="absolute top-6 right-6 z-30 bg-pale-night-white/80 dark:bg-pale-night-black/80 backdrop-blur-md rounded-lg p-2 text-pale-night-black dark:text-white border border-pale-night-black/10 dark:border-white/10 shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"

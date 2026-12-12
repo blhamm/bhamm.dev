@@ -1,0 +1,48 @@
+<?php
+
+use App\Models\Signee;
+use Illuminate\Support\Facades\Auth;
+
+function signee(string $email = 'visitor@example.com'): Signee
+{
+    return Signee::create([
+        'name' => 'Visitor',
+        'email' => $email,
+        'social_auth_type' => 'github',
+    ]);
+}
+
+it('leaves the guestbook form out for a visitor who has not signed in', function () {
+    $this->get('/')
+        ->assertSuccessful()
+        ->assertDontSee('data-modal="guestbook-modal"', false);
+});
+
+it('renders the form, closed, for a signed-in visitor', function () {
+    Auth::guard('signee')->login(signee());
+
+    $this->get('/')
+        ->assertSuccessful()
+        ->assertSee('data-modal="guestbook-modal"', false)
+        ->assertSee('Sign the Guestbook');
+});
+
+it('opens the form when the sign-in redirect names the visitor', function () {
+    $visitor = signee();
+    Auth::guard('signee')->login($visitor);
+
+    $this->get('/?guestbook&alt_id='.$visitor->alt_id)
+        ->assertSuccessful()
+        ->assertSee('data-modal="guestbook-modal"', false);
+});
+
+it('sends a visitor home when the link names someone else', function () {
+    Auth::guard('signee')->login(signee());
+    $someoneElse = signee('someone@example.com');
+
+    $this->get('/?guestbook&alt_id='.$someoneElse->alt_id)->assertRedirect(route('home'));
+});
+
+it('sends a visitor home when the link is opened without signing in', function () {
+    $this->get('/?guestbook&alt_id='.signee()->alt_id)->assertRedirect(route('home'));
+});
