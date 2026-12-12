@@ -89,7 +89,9 @@ it('ends with the deploy terminal and its five steps', function () {
             'php artisan migrate --force',
             'Switching traffic',
             'LIVE',
-            'bhamm.dev deployed to production',
+            'bhamm.dev deployed to',
+            'production',
+            '· 52s',
         ], false);
 
     expect(substr_count($response->getContent(), 'data-ship-step'))->toBe(5);
@@ -105,4 +107,8 @@ it('keeps the hero inside the visible screen and lets about appear without an en
         ->assertDontSee('<section id="hero" class="relative flex h-screen', false);
 
     expect(file_get_contents(resource_path('views/components/home/about.blade.php')))->not->toContain('x-gsap-wrapper');
+});
+
+it('keeps the deploy duration on the same line as the word before it', function () {
+    homePage()->assertSee('<span data-ship-live-tail class="whitespace-nowrap">production <span class="text-pale-night-black/50 dark:text-pale-night-white/50">· 52s</span></span>', false);
 });

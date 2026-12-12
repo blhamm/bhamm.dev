@@ -53,8 +53,8 @@
                 </ol>
                 <p data-ship-live class="mt-3">
                     <span class="bg-ink-green dark:bg-pale-night-green text-pale-night-white dark:text-pale-night-black px-1.5 font-bold">LIVE</span>
-                    <span class="ml-2">bhamm.dev deployed to production</span>
-                    <span class="text-pale-night-black/50 dark:text-pale-night-white/50 whitespace-nowrap">· 52s</span>
+                    {{-- "production · 52s" is one unbreakable run, so on narrow phones the line wraps at an earlier word, never right before the duration. --}}
+                    <span class="ml-2">bhamm.dev deployed to <span data-ship-live-tail class="whitespace-nowrap">production <span class="text-pale-night-black/50 dark:text-pale-night-white/50">· 52s</span></span></span>
                 </p>
                 <p data-ship-next class="mt-3 whitespace-nowrap">
                     <span class="text-ink-green dark:text-pale-night-green">~/bhamm.dev</span>
