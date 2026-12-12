@@ -230,6 +230,38 @@
             this.open = false;
             this.$nextTick(() => this.scrollToTop());
         },
+        swipe: null,
+        stepArea(step) {
+            const current = this.keys.indexOf(this.selected);
+            this.selected = this.keys[(current + step + this.keys.length) % this.keys.length];
+            this.$nextTick(() => {
+                this.scrollToTop();
+                this.slideIn(step);
+            });
+        },
+        slideIn(step) {
+            if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const panel = document.getElementById('expertise-panel-' + this.selected);
+            window.gsap.fromTo(panel, { x: 28 * step, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity' });
+        },
+        swipeStart(event) {
+            this.swipe = null;
+            if (window.innerWidth >= 1024 || event.touches.length !== 1) return;
+            const touch = event.touches[0];
+            // The screen edges belong to the browser and the OS: iOS and Android swipe in from them for back and forward.
+            if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;
+            this.swipe = { x: touch.clientX, y: touch.clientY };
+        },
+        swipeEnd(event) {
+            if (!this.swipe) return;
+            const touch = event.changedTouches[0];
+            const dx = touch.clientX - this.swipe.x;
+            const dy = touch.clientY - this.swipe.y;
+            this.swipe = null;
+            // Clearly sideways only, so a scroll that drifts never flips the panel.
+            if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            this.stepArea(dx < 0 ? 1 : -1);
+        },
         scrollToTop() {
             if (this.$root.getBoundingClientRect().top >= 64) return;
             window.sectionScroll?.scrollToSection('expertise', { immediate: true });
@@ -332,7 +364,15 @@
     {{-- Detail panel. On desktop every panel shares one cell and the unselected ones are only
          invisible, so the explorer keeps the tallest panel's height and the page below doesn't
          jump when switching areas. Phones show one panel at a time, so there they're display: none. --}}
-    <div x-ref="detail" id="expertise-detail" :class="open && 'max-lg:flex!'" class="flex min-w-0 flex-col max-lg:hidden lg:col-start-2 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+    {{-- On phones a sideways swipe steps through the areas. touch-action hands horizontal moves to the swipe and keeps vertical scrolling and pinch zoom native. --}}
+    <div
+        x-ref="detail"
+        id="expertise-detail"
+        :class="open && 'max-lg:flex!'"
+        x-on:touchstart.passive="swipeStart($event)"
+        x-on:touchend="swipeEnd($event)"
+        x-on:touchcancel="swipe = null"
+        class="flex min-w-0 flex-col max-lg:hidden max-lg:touch-pan-y max-lg:touch-pinch-zoom max-lg:overflow-x-clip lg:col-start-2 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
         @foreach ($areas as $area)
             {{-- Alpine leaves server-rendered classes in place, so the shown panel overrides them. --}}
             <div
@@ -392,14 +432,35 @@
                 </div>
                 </div>
 
-                <div class="font-brand -mx-6 -mb-6 mt-8 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-6 py-4 sm:-mx-10 sm:-mb-10 lg:hidden dark:border-frame dark:bg-black/10">
+                {{-- Phones: step to the neighboring areas (wrapping around), or back to the list. --}}
+                @php
+                    $previousArea = $areas[($loop->index - 1 + $loop->count) % $loop->count];
+                    $nextArea = $areas[($loop->index + 1) % $loop->count];
+                @endphp
+                <div data-expertise-steps class="font-brand -mx-6 -mb-6 mt-8 flex items-center justify-between gap-3 border-t border-zinc-200 bg-pale-night-black/[2.5%] px-3 py-1 text-sm sm:-mx-10 sm:-mb-10 sm:px-7 lg:hidden dark:border-frame dark:bg-black/10">
+                    <button
+                        type="button"
+                        x-on:click="stepArea(-1)"
+                        aria-label="Previous area: {{ $previousArea['title'] }}"
+                        class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white flex min-h-11 min-w-0 cursor-pointer items-center gap-1 px-3 transition-colors"
+                    >
+                        <flux:icon.chevron-left variant="micro" class="size-4 shrink-0"/>
+                        <span class="truncate">{{ $previousArea['key'] }}</span>
+                    </button>
                     <button
                         type="button"
                         x-on:click="showList()"
-                        class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white flex cursor-pointer items-center gap-2 text-sm transition-colors"
+                        aria-label="Back to all areas"
+                        class="text-ink-green dark:text-pale-night-green flex min-h-11 shrink-0 cursor-pointer items-center px-3"
+                    >cd ..</button>
+                    <button
+                        type="button"
+                        x-on:click="stepArea(1)"
+                        aria-label="Next area: {{ $nextArea['title'] }}"
+                        class="text-pale-night-black/80 hover:text-pale-night-black dark:text-pale-night-white/80 dark:hover:text-pale-night-white flex min-h-11 min-w-0 cursor-pointer items-center gap-1 px-3 transition-colors"
                     >
-                        <flux:icon.chevron-left variant="micro" class="size-4"/>
-                        <span><span class="text-ink-green dark:text-pale-night-green">cd ..</span> back to all areas</span>
+                        <span class="truncate">{{ $nextArea['key'] }}</span>
+                        <flux:icon.chevron-right variant="micro" class="size-4 shrink-0"/>
                     </button>
                 </div>
             </div>

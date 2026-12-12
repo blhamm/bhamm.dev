@@ -81,6 +81,14 @@ it('returns a welcome page', function () {
         ->and($sectionScroll)->toContain('window.scrollY + cachedLine + 0.5')
         ->and(file_get_contents(resource_path('js/app.js')))->toContain('initSectionScroll();');
     $response->assertSee('if (window.sectionScroll) this.currentSection = window.sectionScroll.currentSection();', false);
+    $response->assertSee('x-on:touchstart.passive="swipeStart($event)"', false);
+    $response->assertSee('max-lg:touch-pan-y max-lg:touch-pinch-zoom max-lg:overflow-x-clip', false);
+    $response->assertSee('if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;', false);
+    $response->assertSee('if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;', false);
+    expect(substr_count($response->getContent(), 'data-expertise-steps'))->toBe(7);
+    $response->assertSee('aria-label="Previous area: Frontend Architecture &amp; Design Systems"', false);
+    $response->assertSee('aria-label="Next area: API &amp; Backend System Design"', false);
+    $response->assertSeeInOrder(['id="expertise-panel-api"', 'data-expertise-steps', '>laravel<', 'cd ..', '>database<'], false);
     $response->assertDontSee('window.innerHeight * 0.4', false);
     $response->assertSee('style="--marquee-duration: 40s"', false);
     $response->assertSeeInOrder(['id="hero-typing"', '<span class="typing-text">', 'here.</span></h1>'], false);
@@ -109,7 +117,7 @@ it('returns a welcome page', function () {
     $response->assertSee('Currently Exploring');
     $response->assertSee('https://pkg.go.dev/go.laravel.com');
     $response->assertSee('x-on:click="showList()"', false);
-    $response->assertSee('back to all areas');
+    $response->assertSee('aria-label="Back to all areas"', false);
     $response->assertSee('x-on:keydown.down.prevent="focusArea(1)"', false);
     $response->assertDontSee('Laravel 5 to 11');
     $response->assertSee('JSON:API');
