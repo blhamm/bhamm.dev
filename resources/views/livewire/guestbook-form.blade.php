@@ -61,17 +61,10 @@ new class extends Component {
 
 <form wire:submit="save" class="space-y-6">
     <div class="space-y-2">
-        <flux:heading size="lg">Hey, {{ $user->first_name }}!</flux:heading>
-        <p class="text-zinc-500 dark:text-zinc-400 text-sm">
-            You'll show up in <span class="text-pale-night-blue font-bold">
-                @if($user->city && $user->state)
-                    {{ $user->city }}, {{ $user->state }}
-                @elseif($user->city)
-                    {{ $user->city }}
-                @else
-                    {{ $user->place_id ?? 'your general area' }}
-                @endif
-            </span>.
+        <p class="font-brand text-pale-night-black dark:text-pale-night-white text-base">Hey, {{ $user->first_name }}!</p>
+        <p class="text-pale-night-black/60 dark:text-pale-night-white/60 text-sm">
+            @php($place = $user->city ? ($user->state ? "{$user->city}, {$user->state}" : $user->city) : ($user->place_id ?? 'your general area'))
+            You'll show up in <span class="text-ink-blue dark:text-pale-night-blue font-semibold">{{ $place }}</span>.
         </p>
     </div>
 
@@ -98,7 +91,7 @@ new class extends Component {
         description="Private notes are just for me and stay off the map."
     />
 
-    <div class="flex flex-col sm:flex-row sm:justify-end gap-3 mt-8">
+    <div class="mt-8 flex flex-col gap-3 border-t border-zinc-200 pt-5 sm:flex-row sm:justify-end dark:border-frame">
         <flux:modal.close>
             <x-button class="text-pale-night-black dark:text-pale-night-white ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">Cancel</x-button>
         </flux:modal.close>

@@ -46,3 +46,15 @@ it('sends a visitor home when the link names someone else', function () {
 it('sends a visitor home when the link is opened without signing in', function () {
     $this->get('/?guestbook&alt_id='.signee()->alt_id)->assertRedirect(route('home'));
 });
+
+it('opens the form in a terminal window with the place right before the period', function () {
+    $visitor = signee();
+    Auth::guard('signee')->login($visitor);
+
+    $this->get('/?guestbook&alt_id='.$visitor->alt_id)
+        ->assertSee('guestbook</span>', false)
+        ->assertSee('<span class="pr-[0.25em] text-[#0090f7]" aria-hidden="true">&gt;</span>Sign the Guestbook</h2>', false)
+        ->assertSee('font-semibold">your general area</span>.', false);
+
+    expect(resource_path('views/components/modal.blade.php'))->not->toBeFile();
+});
