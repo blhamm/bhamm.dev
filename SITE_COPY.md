@@ -292,6 +292,9 @@ Source: `resources/views/welcome.blade.php:240-366`
 |---|---|---|---|
 | Zed | Fast becoming my daily editor. Nothing else feels this quick. | zed.dev | :260 |
 | JetBrains | PhpStorm and a few sibling IDEs, all in Material Pale Night. | jetbrains.com | :266 |
+| Cursor | For quick multi-file changes when I want AI right in the editor. | cursor.com | tool-kit.blade.php |
+| Claude | Claude Code in my terminal, from refactors to copy edits. | claude.com/claude-code | tool-kit.blade.php |
+| Paraframe | Design frames I can hand straight to Claude to build. | paraframe.app | tool-kit.blade.php |
 | Ghostty | My terminal, fast enough that I forget it's there. | ghostty.org | :311 |
 | Iosevka | The monospace face in my editor, my terminal, and this site. | typeof.net/Iosevka | :323 |
 | HTTPie | How I explore and test APIs while I'm building them. | httpie.io | :327 |
@@ -302,20 +305,10 @@ Source: `resources/views/welcome.blade.php:240-366`
 | LG 5K UltraFine | 27 inches of 5K, with the MacBook up on a Twelve South Curve Flex. | lg.com | tool-kit.blade.php |
 | Magic Keyboard | The black Touch ID model, numeric keypad included. | apple.com | tool-kit.blade.php |
 
-Three cards per row, in that order: Ghostty / Iosevka / HTTPie, then Bear & Obsidian / Creative Stack / Pakt Everyday 22L, then the peripherals.
-
-### AI row
-No separate label. Four tiles: Cursor, Claude, Paraframe, Junie.
-
-| Name | Line | Link |
-|---|---|---|
-| Cursor | For quick multi-file changes when I want AI right in the editor. | cursor.com |
-| Claude | Claude Code in my terminal, from refactors to copy edits. | claude.com/claude-code |
-| Paraframe | Design frames I can hand straight to Claude to build. | paraframe.app |
-| Junie | Extra model access, handy for a second opinion on a tricky change. | junie.jetbrains.com |
+Three cards per row after the cloud row: Cursor / Claude / Paraframe, then Ghostty / Iosevka / HTTPie, then Bear & Obsidian / Creative Stack / Pakt Everyday 22L, then the peripherals.
 
 ### Cloud row
-Directly under the AI row, same four-across grid, no label.
+The only four-across row, directly under the MacBook, Zed, and JetBrains. No label.
 
 | Name | Line | Link |
 |---|---|---|
@@ -377,7 +370,7 @@ These are served as markdown to AI crawlers. `/` returns `llms-full.txt` when th
 - [About](https://bhamm.dev/#about): Background, product ownership, and focus areas.
 - [Expertise](https://bhamm.dev/#expertise): Laravel & PHP, API & Backend System Design, Databases & Data Layer, Observability & System Reliability, Deployment & Infrastructure, Engineering Standards & Craft, and Frontend Architecture & Design Systems.
 - [Guestbook](https://bhamm.dev/#guestbook): Interactive MapKit and GeoIP Laravel demo where visitors can drop a pin and leave a note.
-- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, AI workflow (Cursor, Claude Code, Paraframe, Junie), and cloud (Laravel Cloud by default, AWS and Google Cloud for mission-critical services and control planes, Linux as baseline DevOps).
+- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, AI workflow (Cursor, Claude Code, Paraframe), and cloud (Laravel Cloud by default, AWS and Google Cloud for mission-critical services and control planes, Linux as baseline DevOps).
 
 ## Full Context
 - [Full Site Context (Markdown)](https://bhamm.dev/llms-full.txt): Complete overview of Brandon Hamm's expertise, engineering standards, brands shipped for, and links.
@@ -416,7 +409,7 @@ Currently exploring Go, Kubernetes, Rust, and Laravel for Go.
 - **Expertise Explorer (`#expertise`):** Interactive terminal-style explorer covering all seven technical areas.
 - **Brands Marquee:** Selected global brands shipped for.
 - **Interactive Guestbook (`#guestbook`):** Live Laravel, GeoIP, and MapKit demo with GitHub, Google, and Apple sign-in and optional private messages.
-- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe, Junie). Cloud is its own row: Laravel Cloud for shipping, AWS and Google Cloud for mission-critical services and control planes, and Linux as baseline DevOps. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.
+- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe). Cloud is its own row: Laravel Cloud for shipping, AWS and Google Cloud for mission-critical services and control planes, and Linux as baseline DevOps. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.
 - **Ship It Finale:** Scroll-driven Laravel Cloud deploy terminal closing out the page.
 
 ## Links

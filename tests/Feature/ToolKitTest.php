@@ -8,14 +8,13 @@ it('lists the kit from the daily driver down', function () {
         '14" MacBook Pro M5',
         'Zed',
         'JetBrains',
-        'Cursor',
-        'Claude',
-        'Paraframe',
-        'Junie',
         'Laravel Cloud',
         'AWS',
         'Google Cloud',
         'Linux',
+        'Cursor',
+        'Claude',
+        'Paraframe',
         'Ghostty',
         'Iosevka',
         'HTTPie',
@@ -27,7 +26,9 @@ it('lists the kit from the daily driver down', function () {
         'Magic Keyboard',
     ], false);
 
-    expect($this->get('/')->getContent())->not->toContain('>Tool Kit</h3>');
+    expect($this->get('/')->getContent())
+        ->not->toContain('>Tool Kit</h3>')
+        ->not->toContain('Junie');
 });
 
 it('gives each AI companion a card that links out', function (string $name, string $href, string $line) {
@@ -36,7 +37,6 @@ it('gives each AI companion a card that links out', function (string $name, stri
     'cursor' => ['Cursor', 'https://cursor.com', 'For quick multi-file changes when I want AI right in the editor.'],
     'claude' => ['Claude', 'https://claude.com/claude-code', 'Claude Code in my terminal, from refactors to copy edits.'],
     'paraframe' => ['Paraframe', 'https://paraframe.app', 'Design frames I can hand straight to Claude to build.'],
-    'junie' => ['Junie', 'https://junie.jetbrains.com', 'Extra model access, handy for a second opinion on a tricky change.'],
     'laravel cloud' => ['Laravel Cloud', 'https://cloud.laravel.com', 'My go-to for shipping most things.'],
     'aws' => ['AWS', 'https://aws.amazon.com/', 'For mission-critical services and control planes.'],
     'google cloud' => ['Google Cloud', 'https://cloud.google.com/', 'Same job as AWS, when the stack lives there.'],

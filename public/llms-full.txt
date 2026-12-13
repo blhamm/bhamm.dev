@@ -51,7 +51,7 @@ Brandon Hamm has been building for the web since 2008 and working with Laravel s
 - **Expertise Explorer (`#expertise`):** Interactive terminal-style explorer covering all seven technical areas.
 - **Brands Marquee:** Selected global brands shipped for.
 - **Interactive Guestbook (`#guestbook`):** Live Laravel, GeoIP, and MapKit demo with GitHub, Google, and Apple sign-in and optional private messages.
-- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe, Junie). Cloud is its own row: Laravel Cloud for shipping, AWS and Google Cloud for mission-critical services and control planes, and Linux as baseline DevOps. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.
+- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe). Cloud is its own row: Laravel Cloud for shipping, AWS and Google Cloud for mission-critical services and control planes, and Linux as baseline DevOps. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.
 - **Ship It Finale:** Scroll-driven Laravel Cloud deploy terminal closing out the page.
 
 ## Links

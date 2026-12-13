@@ -27,7 +27,7 @@
 - [About](https://bhamm.dev/#about): Background, product ownership, and focus areas.
 - [Expertise](https://bhamm.dev/#expertise): Laravel & PHP, API & Backend System Design, Databases & Data Layer, Observability & System Reliability, Deployment & Infrastructure, Engineering Standards & Craft, and Frontend Architecture & Design Systems.
 - [Guestbook](https://bhamm.dev/#guestbook): Interactive MapKit and GeoIP Laravel demo where visitors can drop a pin and leave a note.
-- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, AI workflow (Cursor, Claude Code, Paraframe, Junie), and cloud (Laravel Cloud by default, AWS and Google Cloud for mission-critical services and control planes, Linux as baseline DevOps).
+- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, AI workflow (Cursor, Claude Code, Paraframe), and cloud (Laravel Cloud by default, AWS and Google Cloud for mission-critical services and control planes, Linux as baseline DevOps).
 
 ## Full Context
 - [Full Site Context (Markdown)](https://bhamm.dev/llms-full.txt): Complete overview of Brandon Hamm's expertise, engineering standards, brands shipped for, and links.
