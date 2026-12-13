@@ -302,8 +302,8 @@ Source: `resources/views/welcome.blade.php:240-366`
 | Creative Stack | Adobe CC and Apple Creator Studio for design work. | adobe.com | :354 |
 | Pakt Everyday 22L | The discontinued natural-color one, still carrying everything. | paktbags.com | :361 |
 
-### Tool Kit (sub-grid)
-- **Label:** Tool Kit
+### Four-up row
+No separate label. The section heading is already My Tool Kit.
 
 | Name | Line | Link | Source |
 |---|---|---|---|
@@ -312,7 +312,7 @@ Source: `resources/views/welcome.blade.php:240-366`
 | Paraframe | Design frames I can hand straight to Claude to build. | paraframe.app | tool-kit.blade.php |
 | Cloud & Infrastructure | How I deploy and run production systems. | aws.amazon.com, cloud.google.com, cloud.laravel.com, kernel.org | tool-kit.blade.php |
 
-Marks on the Cloud & Infrastructure tile: AWS and Google Cloud as words, the Laravel Cloud icon taken from the footer logo, and Tux (accessible name Linux). DigitalOcean, Azure, Laravel Forge, and the Apple Developer Program are in `llms.txt`, `llms-full.txt`, and the JSON-LD `knowsAbout` list, not in the tile sentence.
+Marks on the Cloud & Infrastructure tile, in order: the Laravel Cloud icon taken from the footer logo, AWS, Google Cloud, and Tux (accessible name Linux). DigitalOcean, Azure, Laravel Forge, and the Apple Developer Program are in `llms.txt`, `llms-full.txt`, and the JSON-LD `knowsAbout` list, not in the tile sentence.
 
 ## 8. Ship It finale (deploy terminal)
 

@@ -2,12 +2,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <script>
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        document.documentElement.classList.remove('dark');
-    } else {
-        document.documentElement.classList.add('dark');
-    }
+    (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('theme'); } catch (e) {}
+        var media = window.matchMedia('(prefers-color-scheme: dark)');
+        var explicit = stored === 'light' || stored === 'dark';
+        document.documentElement.classList.toggle('dark', explicit ? stored === 'dark' : media.matches);
+        media.addEventListener('change', function () {
+            var current = null;
+            try { current = localStorage.getItem('theme'); } catch (e) {}
+            if (current === 'light' || current === 'dark') return;
+            document.documentElement.classList.toggle('dark', media.matches);
+            document.documentElement.dispatchEvent(new CustomEvent('theme-system', { detail: media.matches }));
+        });
+    })();
 </script>
 
 @stack('styles')

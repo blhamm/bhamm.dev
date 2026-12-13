@@ -66,6 +66,17 @@ it('links the header to each section on desktop and in the mobile menu', functio
         ->assertSee('x-on:keydown.escape.window="mobileMenuOpen = false"', false);
 });
 
+it('follows the system color scheme until the toggle stores one', function () {
+    $html = homePage()->getContent();
+
+    expect($html)
+        ->toContain("localStorage.getItem('theme')")
+        ->toContain("matchMedia('(prefers-color-scheme: dark)')")
+        ->toContain("addEventListener('change'")
+        ->toContain("localStorage.setItem('theme', darkMode ? 'dark' : 'light')")
+        ->not->toContain("document.documentElement.classList.add('dark')");
+});
+
 it('credits the stack and links the profiles in the footer', function () {
     homePage()->assertSeeInOrder([
         '<footer',

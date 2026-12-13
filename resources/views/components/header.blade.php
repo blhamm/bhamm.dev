@@ -44,7 +44,7 @@
 
         <div class="relative z-30 flex items-center gap-2">
             <x-button
-                x-on:click="darkMode = ! darkMode"
+                x-on:click="darkMode = ! darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light')"
                 aria-label="Toggle dark mode"
                 x-bind:aria-pressed="darkMode"
                 class="size-11 p-0 text-pale-night-black dark:text-white ring-transparent hover:bg-pale-night-black/5 dark:hover:bg-white/5"

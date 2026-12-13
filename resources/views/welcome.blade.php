@@ -5,14 +5,14 @@
 	x-data="{
         darkMode: document.documentElement.classList.contains('dark'),
         init() {
+            // The head script paints the class before Alpine. This only keeps the
+            // class in step afterwards. The toggle writes localStorage; a system
+            // change must not, or it would become a permanent override.
             this.$watch('darkMode', (val) => {
-                if (val) {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('theme', 'light');
-                }
+                document.documentElement.classList.toggle('dark', val);
+            });
+            document.documentElement.addEventListener('theme-system', (event) => {
+                this.darkMode = event.detail;
             });
         },
     }"

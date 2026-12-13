@@ -8,7 +8,6 @@ it('lists the kit from the daily driver down', function () {
         '14" MacBook Pro M5',
         'Zed',
         'JetBrains',
-        'Tool Kit',
         'Cloud & Infrastructure',
         'Ghostty',
         'Iosevka',
@@ -20,6 +19,8 @@ it('lists the kit from the daily driver down', function () {
         'Creative Stack',
         'Pakt Everyday 22L',
     ], false);
+
+    expect($this->get('/')->getContent())->not->toContain('>Tool Kit</h3>');
 });
 
 it('gives each AI companion a card that links out', function (string $name, string $href, string $line) {

@@ -32,10 +32,11 @@
                 </x-slot:mark>
             </x-kit-card>
 
-            {{-- Ruled like the gear grid: each tool is its own cell on the grid's line color. --}}
+            {{-- Ruled like the gear grid: each tool is its own cell on the grid's line color.
+                 No row label. The section heading above already names the kit, and the
+                 parent grid's gap is the line along the top of these cells. --}}
             <div class="bg-pale-night-white dark:bg-pale-night-black md:col-span-12">
-                <h3 class="text-pale-night-black/50 dark:text-pale-night-white/50 px-6 pt-6 pb-6 text-[13px] font-bold tracking-[0.2em] uppercase sm:px-8 sm:pt-8">Tool Kit</h3>
-                <div class="grid gap-px border-t border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4 dark:border-frame dark:bg-frame">
+                <div class="grid gap-px bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4 dark:bg-frame">
                     <x-companion-card href="https://cursor.com" name="Cursor" line="For quick multi-file changes when I want AI right in the editor.">
                         <x-slot:mark><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></x-slot:mark>
                     </x-companion-card>
