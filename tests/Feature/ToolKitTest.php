@@ -8,7 +8,7 @@ it('lists the kit from the daily driver down', function () {
         '14" MacBook Pro M5',
         'Zed',
         'JetBrains',
-        'AI Companions',
+        'Tool Kit',
         'Cloud & Infrastructure',
         'Ghostty',
         'Iosevka',
@@ -39,12 +39,11 @@ it('names cloud and infrastructure in the companion row', function () {
             'href="https://cloud.google.com/"',
             'Google Cloud',
             'aria-label="Laravel Cloud"',
-            '/images/kit/laravel-mark-black.svg',
-            '/images/kit/laravel-mark-white.svg',
+            'viewBox="4 4 98 97"',
             'aria-label="Linux"',
             '/images/kit/tux-bw.svg',
             '/images/kit/tux-bw-inverted.svg',
             'Cloud & Infrastructure',
-            'How I deploy and run production systems. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.',
+            'How I deploy and run production systems.',
         ], false);
 });

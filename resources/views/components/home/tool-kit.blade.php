@@ -32,9 +32,9 @@
                 </x-slot:mark>
             </x-kit-card>
 
-            {{-- Ruled like the gear grid: each companion is its own cell on the grid's line color. --}}
+            {{-- Ruled like the gear grid: each tool is its own cell on the grid's line color. --}}
             <div class="bg-pale-night-white dark:bg-pale-night-black md:col-span-12">
-                <h3 class="text-pale-night-black/50 dark:text-pale-night-white/50 px-6 pt-6 pb-6 text-[13px] font-bold tracking-[0.2em] uppercase sm:px-8 sm:pt-8">AI Companions</h3>
+                <h3 class="text-pale-night-black/50 dark:text-pale-night-white/50 px-6 pt-6 pb-6 text-[13px] font-bold tracking-[0.2em] uppercase sm:px-8 sm:pt-8">Tool Kit</h3>
                 <div class="grid gap-px border-t border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4 dark:border-frame dark:bg-frame">
                     <x-companion-card href="https://cursor.com" name="Cursor" line="For quick multi-file changes when I want AI right in the editor.">
                         <x-slot:mark><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-pale-night-black dark:text-pale-night-white size-10"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></x-slot:mark>
@@ -45,16 +45,17 @@
                     <x-companion-card href="https://paraframe.app" name="Paraframe" line="Design frames I can hand straight to Claude to build.">
                         <x-slot:mark><img src="/images/kit/paraframe.svg" alt="" class="size-10"/></x-slot:mark>
                     </x-companion-card>
-                    {{-- Same cell as the companions beside it. Not one link: four marks, each named.
-                         AWS and Google Cloud stay words. Their guidelines allow a factual mention, not an unapproved logo.
-                         Laravel's mark and Tux are the published black-and-white artwork, swapped for the theme. --}}
+                    {{-- Same cell as the tools beside it. Not one link: four marks, each named.
+                         AWS and Google Cloud stay words. Laravel Cloud is the footer logo's icon, in currentColor. --}}
                     <div class="bg-pale-night-white dark:bg-pale-night-black hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8">
                         <div class="flex h-10 items-center gap-2.5">
                             <a href="https://aws.amazon.com/" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white font-brand inline-flex h-10 shrink-0 items-center text-xl font-bold leading-none">AWS</a>
                             <a href="https://cloud.google.com/" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white font-brand inline-flex h-10 w-11 shrink-0 items-center justify-center text-center text-[11px] font-bold leading-[1.05]">Google Cloud</a>
-                            <a href="https://cloud.laravel.com" target="_blank" rel="noopener" aria-label="Laravel Cloud" class="inline-flex h-10 shrink-0 items-center">
-                                <img src="/images/kit/laravel-mark-black.svg" alt="" width="444" height="453" class="block h-8 w-auto dark:hidden"/>
-                                <img src="/images/kit/laravel-mark-white.svg" alt="" width="444" height="453" class="hidden h-8 w-auto dark:block"/>
+                            <a href="https://cloud.laravel.com" target="_blank" rel="noopener" aria-label="Laravel Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
+                                {{-- Icon cropped from public/images/brands/laravel-cloud-logo.png. Chamfered square, three nested brackets, open center. --}}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 98 97" fill="currentColor" fill-rule="evenodd" aria-hidden="true" class="size-8">
+                                    <path d="M36 4H101V69L69 101H4V36ZM37 10H95V69H89V17H37ZM37 23H82V69H76V30H37ZM37 36H69V69H37Z"/>
+                                </svg>
                             </a>
                             <a href="https://www.kernel.org/" target="_blank" rel="noopener" aria-label="Linux" class="inline-flex h-10 shrink-0 items-center">
                                 <img src="/images/kit/tux-bw.svg" alt="" width="299" height="352" class="block h-8 w-auto dark:hidden"/>
@@ -63,7 +64,7 @@
                         </div>
                         <div>
                             <h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Cloud & Infrastructure</h4>
-                            <p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">How I deploy and run production systems. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.</p>
+                            <p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">How I deploy and run production systems.</p>
                         </div>
                     </div>
                 </div>

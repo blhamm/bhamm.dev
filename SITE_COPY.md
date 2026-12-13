@@ -302,15 +302,17 @@ Source: `resources/views/welcome.blade.php:240-366`
 | Creative Stack | Adobe CC and Apple Creator Studio for design work. | adobe.com | :354 |
 | Pakt Everyday 22L | The discontinued natural-color one, still carrying everything. | paktbags.com | :361 |
 
-### AI Companions (sub-grid)
-- **Label:** AI Companions
+### Tool Kit (sub-grid)
+- **Label:** Tool Kit
 
 | Name | Line | Link | Source |
 |---|---|---|---|
-| Cursor | For quick multi-file changes when I want AI right in the editor. | cursor.com | :279-280 |
-| Claude | Claude Code in my terminal, from refactors to copy edits. | claude.com/claude-code | :286-287 |
-| Paraframe | Design frames I can hand straight to Claude to build. | paraframe.app | :293-294 |
-| Junie | Extra model access, handy for a second opinion on a tricky change. | junie.jetbrains.com | :304-305 |
+| Cursor | For quick multi-file changes when I want AI right in the editor. | cursor.com | tool-kit.blade.php |
+| Claude | Claude Code in my terminal, from refactors to copy edits. | claude.com/claude-code | tool-kit.blade.php |
+| Paraframe | Design frames I can hand straight to Claude to build. | paraframe.app | tool-kit.blade.php |
+| Cloud & Infrastructure | How I deploy and run production systems. | aws.amazon.com, cloud.google.com, cloud.laravel.com, kernel.org | tool-kit.blade.php |
+
+Marks on the Cloud & Infrastructure tile: AWS and Google Cloud as words, the Laravel Cloud icon taken from the footer logo, and Tux (accessible name Linux). DigitalOcean, Azure, Laravel Forge, and the Apple Developer Program are in `llms.txt`, `llms-full.txt`, and the JSON-LD `knowsAbout` list, not in the tile sentence.
 
 ## 8. Ship It finale (deploy terminal)
 
@@ -363,7 +365,7 @@ These are served as markdown to AI crawlers. `/` returns `llms-full.txt` when th
 - [About](https://bhamm.dev/#about): Background, product ownership, and focus areas.
 - [Expertise](https://bhamm.dev/#expertise): Laravel & PHP, API & Backend System Design, Databases & Data Layer, Observability & System Reliability, Deployment & Infrastructure, Engineering Standards & Craft, and Frontend Architecture & Design Systems.
 - [Guestbook](https://bhamm.dev/#guestbook): Interactive MapKit and GeoIP Laravel demo where visitors can drop a pin and leave a note.
-- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, and AI workflow.
+- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, AI workflow, and cloud infrastructure.
 
 ## Full Context
 - [Full Site Context (Markdown)](https://bhamm.dev/llms-full.txt): Complete overview of Brandon Hamm's expertise, engineering standards, brands shipped for, and links.
@@ -402,7 +404,7 @@ Currently exploring Go, Kubernetes, Rust, and Laravel for Go.
 - **Expertise Explorer (`#expertise`):** Interactive terminal-style explorer covering all seven technical areas.
 - **Brands Marquee:** Selected global brands shipped for.
 - **Interactive Guestbook (`#guestbook`):** Live Laravel, GeoIP, and MapKit demo with GitHub, Google, and Apple sign-in and optional private messages.
-- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe, Junie).
+- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, AI tools (Cursor, Claude Code, Paraframe), and cloud and infrastructure (AWS, Google Cloud, Laravel Cloud, and Linux, plus DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program).
 - **Ship It Finale:** Scroll-driven Laravel Cloud deploy terminal closing out the page.
 
 ## Links
@@ -429,6 +431,5 @@ Social profiles are linked from the site footer.
 ## 12. Still open
 
 1. **Flash messages aren't rendered.** The guestbook "thank you" and the two sign-in errors (section 11) are written but no view shows them, so a failed sign-in gets no feedback on screen.
-2. **Junie may fade out.** If it goes, the AI Companions row drops to three cards (Grok is folded into Cursor, so it isn't a separate card).
-3. **The MacBook card says "macOS 27 developer beta".** Drop "developer beta" once it ships, unless you stay on betas.
-4. **Legend "Signee"** next to "Recent Visitor" was left as is.
+2. **The MacBook card says "macOS 27 developer beta".** Drop "developer beta" once it ships, unless you stay on betas.
+3. **Legend "Signee"** next to "Recent Visitor" was left as is.
