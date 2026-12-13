@@ -35,9 +35,11 @@ it('names cloud and infrastructure in the companion row', function () {
         ->assertDontSee('Junie', false)
         ->assertSeeInOrder([
             'href="https://aws.amazon.com/"',
-            '>AWS<',
+            'aria-label="AWS"',
+            '/images/kit/aws.svg#aws',
             'href="https://cloud.google.com/"',
-            'Google Cloud',
+            'aria-label="Google Cloud"',
+            '/images/kit/google-cloud.svg#google-cloud',
             'aria-label="Laravel Cloud"',
             'viewBox="4 4 98 97"',
             'aria-label="Linux"',

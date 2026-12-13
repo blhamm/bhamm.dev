@@ -46,11 +46,15 @@
                         <x-slot:mark><img src="/images/kit/paraframe.svg" alt="" class="size-10"/></x-slot:mark>
                     </x-companion-card>
                     {{-- Same cell as the tools beside it. Not one link: four marks, each named.
-                         AWS and Google Cloud stay words. Laravel Cloud is the footer logo's icon, in currentColor. --}}
+                         AWS and Google Cloud are the Devicon plain marks, in currentColor. Laravel Cloud is the footer logo's icon. --}}
                     <div class="bg-pale-night-white dark:bg-pale-night-black hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8">
                         <div class="flex h-10 items-center gap-2.5">
-                            <a href="https://aws.amazon.com/" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white font-brand inline-flex h-10 shrink-0 items-center text-xl font-bold leading-none">AWS</a>
-                            <a href="https://cloud.google.com/" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white font-brand inline-flex h-10 w-11 shrink-0 items-center justify-center text-center text-[11px] font-bold leading-[1.05]">Google Cloud</a>
+                            <a href="https://aws.amazon.com/" target="_blank" rel="noopener" aria-label="AWS" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
+                                <svg class="h-8 w-auto" viewBox="0.7 26.15 126.6 75.7" aria-hidden="true"><use href="/images/kit/aws.svg#aws"/></svg>
+                            </a>
+                            <a href="https://cloud.google.com/" target="_blank" rel="noopener" aria-label="Google Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
+                                <svg class="h-8 w-auto" viewBox="5.46 14.4 117.12 93.6" aria-hidden="true"><use href="/images/kit/google-cloud.svg#google-cloud"/></svg>
+                            </a>
                             <a href="https://cloud.laravel.com" target="_blank" rel="noopener" aria-label="Laravel Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
                                 {{-- Icon cropped from public/images/brands/laravel-cloud-logo.png. Chamfered square, three nested brackets, open center. --}}
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 98 97" fill="currentColor" fill-rule="evenodd" aria-hidden="true" class="size-8">
