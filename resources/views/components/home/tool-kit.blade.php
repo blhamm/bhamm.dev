@@ -46,34 +46,39 @@
                     <x-companion-card href="https://paraframe.app" name="Paraframe" line="Design frames I can hand straight to Claude to build.">
                         <x-slot:mark><img src="/images/kit/paraframe.svg" alt="" class="size-10"/></x-slot:mark>
                     </x-companion-card>
-                    {{-- Same cell as the tools beside it. Not one link: four marks, each named.
-                         AWS and Google Cloud are the Devicon plain marks, in currentColor. Laravel Cloud is the footer logo's icon. --}}
-                    <div class="bg-pale-night-white dark:bg-pale-night-black hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8">
-                        <div class="flex h-10 items-center gap-2.5">
-                            <a href="https://cloud.laravel.com" target="_blank" rel="noopener" aria-label="Laravel Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
-                                {{-- Icon cropped from public/images/brands/laravel-cloud-logo.png. Chamfered square, three nested brackets, open center. --}}
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 98 97" fill="currentColor" fill-rule="evenodd" aria-hidden="true" class="size-8">
-                                    <path d="M36 4H101V69L69 101H4V36ZM37 10H95V69H89V17H37ZM37 23H82V69H76V30H37ZM37 36H69V69H37Z"/>
-                                </svg>
-                            </a>
-                            <a href="https://aws.amazon.com/" target="_blank" rel="noopener" aria-label="AWS" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
-                                {{-- The symbol is already cropped. This viewBox is the box the use paints into, not the symbol's own viewBox. --}}
-                                <svg class="h-8 w-auto" viewBox="0 0 126.6 75.7" aria-hidden="true"><use href="/images/kit/aws.svg#aws"/></svg>
-                            </a>
-                            <a href="https://cloud.google.com/" target="_blank" rel="noopener" aria-label="Google Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
-                                <svg class="h-8 w-auto" viewBox="0 0 117.12 93.6" aria-hidden="true"><use href="/images/kit/google-cloud.svg#google-cloud"/></svg>
-                            </a>
-                            <a href="https://www.kernel.org/" target="_blank" rel="noopener" aria-label="Linux" class="inline-flex h-10 shrink-0 items-center">
-                                {{-- h-8 leaves the penguin short of the 32px Laravel mark; the canvas has about 8.5% empty margin. --}}
-                                <img src="/images/kit/tux-bw.svg" alt="" width="299" height="352" class="block h-[35px] w-auto dark:hidden"/>
-                                <img src="/images/kit/tux-bw-inverted.svg" alt="" width="299" height="352" class="hidden h-[35px] w-auto dark:block"/>
-                            </a>
-                        </div>
-                        <div>
-                            <h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Cloud & Infrastructure</h4>
-                            <p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">How I deploy and run production systems.</p>
-                        </div>
-                    </div>
+                    <x-companion-card href="https://junie.jetbrains.com" name="Junie" line="Extra model access, handy for a second opinion on a tricky change.">
+                        <x-slot:mark><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" class="size-10">
+                            <path fill="#48E054" d="M48 16.0127v2.667C48 37.3462 39.9968 47.9999 18.668 48H16V32h2.668c9.3303-.0001 13.3388-3.9935 13.3388-13.333L32 16.0127h16Z"/>
+                            <path fill="#48E054" d="M16 32H0V16l16 .0127V32Z"/>
+                            <path fill="#48E054" d="M32 16.0127H16V0h16v16.0127Z"/>
+                        </svg></x-slot:mark>
+                    </x-companion-card>
+                    {{-- Cloud row, same cells, no label. The titles name the platforms. --}}
+                    <x-companion-card href="https://cloud.laravel.com" name="Laravel Cloud" line="My go-to for shipping most things.">
+                        <x-slot:mark>
+                            {{-- Icon cropped from public/images/brands/laravel-cloud-logo.png. --}}
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 98 97" fill="currentColor" fill-rule="evenodd" class="text-pale-night-black dark:text-pale-night-white size-10">
+                                <path d="M36 4H101V69L69 101H4V36ZM37 10H95V69H89V17H37ZM37 23H82V69H76V30H37ZM37 36H69V69H37Z"/>
+                            </svg>
+                        </x-slot:mark>
+                    </x-companion-card>
+                    <x-companion-card href="https://aws.amazon.com/" name="AWS" line="For mission-critical services and control planes.">
+                        <x-slot:mark>
+                            {{-- The symbol is already cropped. This viewBox is the box the use paints into. --}}
+                            <svg class="text-pale-night-black dark:text-pale-night-white h-10 w-auto" viewBox="0 0 126.6 75.7"><use href="/images/kit/aws.svg#aws"/></svg>
+                        </x-slot:mark>
+                    </x-companion-card>
+                    <x-companion-card href="https://cloud.google.com/" name="Google Cloud" line="Same job as AWS, when the stack lives there.">
+                        <x-slot:mark>
+                            <svg class="text-pale-night-black dark:text-pale-night-white h-10 w-auto" viewBox="0 0 117.12 93.6"><use href="/images/kit/google-cloud.svg#google-cloud"/></svg>
+                        </x-slot:mark>
+                    </x-companion-card>
+                    <x-companion-card href="https://www.kernel.org/" name="Linux" line="Baseline DevOps: servers, shells, and what's under them.">
+                        <x-slot:mark>
+                            <img src="/images/kit/tux-bw.svg" alt="" width="299" height="352" class="block h-10 w-auto dark:hidden"/>
+                            <img src="/images/kit/tux-bw-inverted.svg" alt="" width="299" height="352" class="hidden h-10 w-auto dark:block"/>
+                        </x-slot:mark>
+                    </x-companion-card>
                 </div>
             </div>
 
@@ -101,18 +106,6 @@
                 </x-slot:mark>
             </x-kit-card>
 
-            <x-kit-card href="https://www.apple.com/airpods-max/" name="AirPods Max" line="In Midnight, for heads-down focus and team calls.">
-                <x-slot:mark><flux:icon.headphones stroke-width="1.5" class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
-            </x-kit-card>
-
-            <x-kit-card href="https://www.lg.com/us/monitors/lg-27md5kl-b-5k-uhd-led-monitor" name="LG 5K UltraFine" line="27 inches of 5K, with the MacBook up on a Twelve South Curve Flex.">
-                <x-slot:mark><flux:icon.computer-desktop class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
-            </x-kit-card>
-
-            <x-kit-card href="https://www.apple.com/shop/product/mxk83ll/a/magic-keyboard-with-touch-id-and-numeric-keypad-for-mac-models-with-apple-silicon-usb-c-us-english-black-keys" name="Magic Keyboard" line="The black Touch ID model, numeric keypad included.">
-                <x-slot:mark><flux:icon.finger-print class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
-            </x-kit-card>
-
             <x-kit-card name="Bear & Obsidian" line="Where notes, specs, and half-finished ideas live.">
                 <x-slot:mark>
                     <a href="https://bear.app/" target="_blank" rel="noopener" class="transition-transform hover:scale-110"><img src="/images/kit/bear-icon.webp" alt="Bear" class="size-10"/></a>
@@ -132,6 +125,18 @@
                     <img src="/images/kit/pakt-white.png" alt="" class="hidden h-auto w-12 dark:block"/>
                     <img src="/images/kit/packt-black.webp" alt="" class="block h-auto w-12 dark:hidden"/>
                 </x-slot:mark>
+            </x-kit-card>
+
+            <x-kit-card href="https://www.apple.com/airpods-max/" name="AirPods Max" line="In Midnight, for heads-down focus and team calls.">
+                <x-slot:mark><flux:icon.headphones stroke-width="1.5" class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
+            </x-kit-card>
+
+            <x-kit-card href="https://www.lg.com/us/monitors/lg-27md5kl-b-5k-uhd-led-monitor" name="LG 5K UltraFine" line="27 inches of 5K, with the MacBook up on a Twelve South Curve Flex.">
+                <x-slot:mark><flux:icon.computer-desktop class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
+            </x-kit-card>
+
+            <x-kit-card href="https://www.apple.com/shop/product/mxk83ll/a/magic-keyboard-with-touch-id-and-numeric-keypad-for-mac-models-with-apple-silicon-usb-c-us-english-black-keys" name="Magic Keyboard" line="The black Touch ID model, numeric keypad included.">
+                <x-slot:mark><flux:icon.finger-print class="text-pale-night-black/70 dark:text-pale-night-white/75 size-10"/></x-slot:mark>
             </x-kit-card>
         </x-bento-grid>
     </section>

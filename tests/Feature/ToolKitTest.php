@@ -8,16 +8,23 @@ it('lists the kit from the daily driver down', function () {
         '14" MacBook Pro M5',
         'Zed',
         'JetBrains',
-        'Cloud & Infrastructure',
+        'Cursor',
+        'Claude',
+        'Paraframe',
+        'Junie',
+        'Laravel Cloud',
+        'AWS',
+        'Google Cloud',
+        'Linux',
         'Ghostty',
         'Iosevka',
         'HTTPie',
-        'AirPods Max',
-        'LG 5K UltraFine',
-        'Magic Keyboard',
         'Bear &amp; Obsidian',
         'Creative Stack',
         'Pakt Everyday 22L',
+        'AirPods Max',
+        'LG 5K UltraFine',
+        'Magic Keyboard',
     ], false);
 
     expect($this->get('/')->getContent())->not->toContain('>Tool Kit</h3>');
@@ -29,26 +36,9 @@ it('gives each AI companion a card that links out', function (string $name, stri
     'cursor' => ['Cursor', 'https://cursor.com', 'For quick multi-file changes when I want AI right in the editor.'],
     'claude' => ['Claude', 'https://claude.com/claude-code', 'Claude Code in my terminal, from refactors to copy edits.'],
     'paraframe' => ['Paraframe', 'https://paraframe.app', 'Design frames I can hand straight to Claude to build.'],
+    'junie' => ['Junie', 'https://junie.jetbrains.com', 'Extra model access, handy for a second opinion on a tricky change.'],
+    'laravel cloud' => ['Laravel Cloud', 'https://cloud.laravel.com', 'My go-to for shipping most things.'],
+    'aws' => ['AWS', 'https://aws.amazon.com/', 'For mission-critical services and control planes.'],
+    'google cloud' => ['Google Cloud', 'https://cloud.google.com/', 'Same job as AWS, when the stack lives there.'],
+    'linux' => ['Linux', 'https://www.kernel.org/', 'Baseline DevOps: servers, shells, and what\'s under them.'],
 ]);
-
-it('names cloud and infrastructure in the companion row', function () {
-    $this->get('/')
-        ->assertDontSee('Junie', false)
-        ->assertSeeInOrder([
-            'aria-label="Laravel Cloud"',
-            'viewBox="4 4 98 97"',
-            'href="https://aws.amazon.com/"',
-            'aria-label="AWS"',
-            'viewBox="0 0 126.6 75.7"',
-            '/images/kit/aws.svg#aws',
-            'href="https://cloud.google.com/"',
-            'aria-label="Google Cloud"',
-            'viewBox="0 0 117.12 93.6"',
-            '/images/kit/google-cloud.svg#google-cloud',
-            'aria-label="Linux"',
-            '/images/kit/tux-bw.svg',
-            '/images/kit/tux-bw-inverted.svg',
-            'Cloud & Infrastructure',
-            'How I deploy and run production systems.',
-        ], false);
-});

@@ -295,24 +295,36 @@ Source: `resources/views/welcome.blade.php:240-366`
 | Ghostty | My terminal, fast enough that I forget it's there. | ghostty.org | :311 |
 | Iosevka | The monospace face in my editor, my terminal, and this site. | typeof.net/Iosevka | :323 |
 | HTTPie | How I explore and test APIs while I'm building them. | httpie.io | :327 |
-| AirPods Max | In Midnight, for heads-down focus and team calls. | apple.com | :335 |
-| LG 5K UltraFine | 27 inches of 5K, with the MacBook up on a Twelve South Curve Flex. | lg.com | :339 |
-| Magic Keyboard | The black Touch ID model, numeric keypad included. | apple.com | :343 |
-| Bear & Obsidian | Where notes, specs, and half-finished ideas live. (icon alts: Bear, Obsidian) | bear.app, obsidian.md | :347 |
-| Creative Stack | Adobe CC and Apple Creator Studio for design work. | adobe.com | :354 |
-| Pakt Everyday 22L | The discontinued natural-color one, still carrying everything. | paktbags.com | :361 |
+| Bear & Obsidian | Where notes, specs, and half-finished ideas live. (icon alts: Bear, Obsidian) | bear.app, obsidian.md | tool-kit.blade.php |
+| Creative Stack | Adobe CC and Apple Creator Studio for design work. | adobe.com | tool-kit.blade.php |
+| Pakt Everyday 22L | The discontinued natural-color one, still carrying everything. | paktbags.com | tool-kit.blade.php |
+| AirPods Max | In Midnight, for heads-down focus and team calls. | apple.com | tool-kit.blade.php |
+| LG 5K UltraFine | 27 inches of 5K, with the MacBook up on a Twelve South Curve Flex. | lg.com | tool-kit.blade.php |
+| Magic Keyboard | The black Touch ID model, numeric keypad included. | apple.com | tool-kit.blade.php |
 
-### Four-up row
-No separate label. The section heading is already My Tool Kit.
+Three cards per row, in that order: Ghostty / Iosevka / HTTPie, then Bear & Obsidian / Creative Stack / Pakt Everyday 22L, then the peripherals.
 
-| Name | Line | Link | Source |
-|---|---|---|---|
-| Cursor | For quick multi-file changes when I want AI right in the editor. | cursor.com | tool-kit.blade.php |
-| Claude | Claude Code in my terminal, from refactors to copy edits. | claude.com/claude-code | tool-kit.blade.php |
-| Paraframe | Design frames I can hand straight to Claude to build. | paraframe.app | tool-kit.blade.php |
-| Cloud & Infrastructure | How I deploy and run production systems. | aws.amazon.com, cloud.google.com, cloud.laravel.com, kernel.org | tool-kit.blade.php |
+### AI row
+No separate label. Four tiles: Cursor, Claude, Paraframe, Junie.
 
-Marks on the Cloud & Infrastructure tile, in order: the Laravel Cloud icon taken from the footer logo, AWS, Google Cloud, and Tux (accessible name Linux). DigitalOcean, Azure, Laravel Forge, and the Apple Developer Program are in `llms.txt`, `llms-full.txt`, and the JSON-LD `knowsAbout` list, not in the tile sentence.
+| Name | Line | Link |
+|---|---|---|
+| Cursor | For quick multi-file changes when I want AI right in the editor. | cursor.com |
+| Claude | Claude Code in my terminal, from refactors to copy edits. | claude.com/claude-code |
+| Paraframe | Design frames I can hand straight to Claude to build. | paraframe.app |
+| Junie | Extra model access, handy for a second opinion on a tricky change. | junie.jetbrains.com |
+
+### Cloud row
+Directly under the AI row, same four-across grid, no label.
+
+| Name | Line | Link |
+|---|---|---|
+| Laravel Cloud | My go-to for shipping most things. | cloud.laravel.com |
+| AWS | For mission-critical services and control planes. | aws.amazon.com |
+| Google Cloud | Same job as AWS, when the stack lives there. | cloud.google.com |
+| Linux | Baseline DevOps: servers, shells, and what's under them. | kernel.org |
+
+The Linux mark is Tux. DigitalOcean, Azure, Laravel Forge, and the Apple Developer Program stay in `llms.txt`, `llms-full.txt`, and JSON-LD, not on a tile.
 
 ## 8. Ship It finale (deploy terminal)
 
@@ -365,7 +377,7 @@ These are served as markdown to AI crawlers. `/` returns `llms-full.txt` when th
 - [About](https://bhamm.dev/#about): Background, product ownership, and focus areas.
 - [Expertise](https://bhamm.dev/#expertise): Laravel & PHP, API & Backend System Design, Databases & Data Layer, Observability & System Reliability, Deployment & Infrastructure, Engineering Standards & Craft, and Frontend Architecture & Design Systems.
 - [Guestbook](https://bhamm.dev/#guestbook): Interactive MapKit and GeoIP Laravel demo where visitors can drop a pin and leave a note.
-- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, AI workflow, and cloud infrastructure.
+- [Tool Kit](https://bhamm.dev/#kit): Daily hardware, editors, terminal tools, AI workflow (Cursor, Claude Code, Paraframe, Junie), and cloud (Laravel Cloud by default, AWS and Google Cloud for mission-critical services and control planes, Linux as baseline DevOps).
 
 ## Full Context
 - [Full Site Context (Markdown)](https://bhamm.dev/llms-full.txt): Complete overview of Brandon Hamm's expertise, engineering standards, brands shipped for, and links.
@@ -404,7 +416,7 @@ Currently exploring Go, Kubernetes, Rust, and Laravel for Go.
 - **Expertise Explorer (`#expertise`):** Interactive terminal-style explorer covering all seven technical areas.
 - **Brands Marquee:** Selected global brands shipped for.
 - **Interactive Guestbook (`#guestbook`):** Live Laravel, GeoIP, and MapKit demo with GitHub, Google, and Apple sign-in and optional private messages.
-- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, AI tools (Cursor, Claude Code, Paraframe), and cloud and infrastructure (AWS, Google Cloud, Laravel Cloud, and Linux, plus DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program).
+- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe, Junie). Cloud is its own row: Laravel Cloud for shipping, AWS and Google Cloud for mission-critical services and control planes, and Linux as baseline DevOps. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.
 - **Ship It Finale:** Scroll-driven Laravel Cloud deploy terminal closing out the page.
 
 ## Links

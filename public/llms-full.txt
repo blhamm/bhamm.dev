@@ -25,7 +25,7 @@
 - **Backend:** Laravel, Livewire, Volt, Reverb, Horizon, REST, JSON:API, OAuth2 (PKCE, client credentials), webhooks, event-driven architecture, multi-tenancy
 - **Frontend:** Vue, React, Tailwind CSS, design systems, GSAP, accessibility, responsive design, Figma
 - **Data:** PostgreSQL, MySQL, SQLite, Redis, data modeling, query optimization
-- **Infrastructure:** Docker, AWS (most experience; not day-to-day now), Google Cloud, DigitalOcean, Laravel Cloud, Linux, some Azure, Laravel Forge (account disabled), Terraform, Ansible, GitHub Actions, CI/CD, and zero-downtime deploys. Apple Developer Program for app distribution, not hosting.
+- **Infrastructure:** Laravel Cloud is the default for shipping. AWS and Google Cloud are for mission-critical services and control planes. Linux is baseline DevOps (servers, shells, and what's under them). Also Docker, DigitalOcean, some Azure, Laravel Forge (account disabled), Terraform, Ansible, GitHub Actions, CI/CD, and zero-downtime deploys. Apple Developer Program for app distribution, not hosting.
 - **Reliability:** Grafana, OpenTelemetry (OTLP), Prometheus, structured logging, alerting
 - **Quality:** Pest, PHPUnit, PHPStan, test-driven refactoring, code review
 
@@ -51,7 +51,7 @@ Brandon Hamm has been building for the web since 2008 and working with Laravel s
 - **Expertise Explorer (`#expertise`):** Interactive terminal-style explorer covering all seven technical areas.
 - **Brands Marquee:** Selected global brands shipped for.
 - **Interactive Guestbook (`#guestbook`):** Live Laravel, GeoIP, and MapKit demo with GitHub, Google, and Apple sign-in and optional private messages.
-- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, AI tools (Cursor, Claude Code, Paraframe), and cloud and infrastructure (AWS, Google Cloud, Laravel Cloud, and Linux, plus DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program).
+- **Tool Kit (`#kit`):** Daily setup including a 14" MacBook Pro M5, Zed, JetBrains/PhpStorm, Ghostty, Iosevka, HTTPie, Bear, Obsidian, and AI tools (Cursor, Claude Code, Paraframe, Junie). Cloud is its own row: Laravel Cloud for shipping, AWS and Google Cloud for mission-critical services and control planes, and Linux as baseline DevOps. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.
 - **Ship It Finale:** Scroll-driven Laravel Cloud deploy terminal closing out the page.
 
 ## Links
