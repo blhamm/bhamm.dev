@@ -87,7 +87,7 @@ return [
                 ['title' => 'Docker & CI/CD', 'body' => 'Multi-stage builds, artifact caching, and GitHub Actions that catch bugs before staging.'],
                 ['title' => 'Infrastructure as Code', 'body' => 'Ansible and Terraform keep dev and production in lockstep, with no drift.'],
                 ['title' => 'Zero-Downtime Releases', 'body' => 'Automated deploys that make shipping routine, safe, and completely boring.'],
-                ['title' => 'Cloud Environments', 'body' => 'Containerized services on AWS that behave the same everywhere they run.'],
+                ['title' => 'Cloud Environments', 'body' => 'Laravel Cloud by default; AWS and Google Cloud when it\'s mission-critical.'],
             ],
             'tags' => ['Docker', 'AWS', 'GitHub Actions', 'Ansible', 'Terraform', 'CI/CD'],
             'accentClass' => 'text-ink-green dark:text-pale-night-green',

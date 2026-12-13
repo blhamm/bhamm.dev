@@ -164,7 +164,7 @@ Each area has: list title, list summary, panel eyebrow, headline, description, f
   - **Docker & CI/CD:** Multi-stage builds, artifact caching, and GitHub Actions that catch bugs before staging.
   - **Infrastructure as Code:** Ansible and Terraform keep dev and production in lockstep, with no drift.
   - **Zero-Downtime Releases:** Automated deploys that make shipping routine, safe, and completely boring.
-  - **Cloud Environments:** Containerized services on AWS that behave the same everywhere they run.
+  - **Cloud Environments:** Laravel Cloud by default; AWS and Google Cloud when it's mission-critical.
 - **Tags:** Docker, AWS, GitHub Actions, Ansible, Terraform, CI/CD
 
 #### engineering (`:94-109`)
