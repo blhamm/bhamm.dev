@@ -45,13 +45,27 @@
                     <x-companion-card href="https://paraframe.app" name="Paraframe" line="Design frames I can hand straight to Claude to build.">
                         <x-slot:mark><img src="/images/kit/paraframe.svg" alt="" class="size-10"/></x-slot:mark>
                     </x-companion-card>
-                    <x-companion-card href="https://junie.jetbrains.com" name="Junie" line="Extra model access, handy for a second opinion on a tricky change.">
-                        <x-slot:mark><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" class="size-10">
-                            <path fill="#48E054" d="M48 16.0127v2.667C48 37.3462 39.9968 47.9999 18.668 48H16V32h2.668c9.3303-.0001 13.3388-3.9935 13.3388-13.333L32 16.0127h16Z"/>
-                            <path fill="#48E054" d="M16 32H0V16l16 .0127V32Z"/>
-                            <path fill="#48E054" d="M32 16.0127H16V0h16v16.0127Z"/>
-                        </svg></x-slot:mark>
-                    </x-companion-card>
+                    {{-- Same cell as the companions beside it. Not one link: four marks, each named.
+                         AWS and Google Cloud stay words. Their guidelines allow a factual mention, not an unapproved logo.
+                         Laravel's mark and Tux are the published black-and-white artwork, swapped for the theme. --}}
+                    <div class="bg-pale-night-white dark:bg-pale-night-black hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8">
+                        <div class="flex h-10 items-center gap-2.5">
+                            <a href="https://aws.amazon.com/" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white font-brand inline-flex h-10 shrink-0 items-center text-xl font-bold leading-none">AWS</a>
+                            <a href="https://cloud.google.com/" target="_blank" rel="noopener" class="text-pale-night-black dark:text-pale-night-white font-brand inline-flex h-10 w-11 shrink-0 items-center justify-center text-center text-[11px] font-bold leading-[1.05]">Google Cloud</a>
+                            <a href="https://cloud.laravel.com" target="_blank" rel="noopener" aria-label="Laravel Cloud" class="inline-flex h-10 shrink-0 items-center">
+                                <img src="/images/kit/laravel-mark-black.svg" alt="" width="444" height="453" class="block h-8 w-auto dark:hidden"/>
+                                <img src="/images/kit/laravel-mark-white.svg" alt="" width="444" height="453" class="hidden h-8 w-auto dark:block"/>
+                            </a>
+                            <a href="https://www.kernel.org/" target="_blank" rel="noopener" aria-label="Linux" class="inline-flex h-10 shrink-0 items-center">
+                                <img src="/images/kit/tux-bw.svg" alt="" width="299" height="352" class="block h-8 w-auto dark:hidden"/>
+                                <img src="/images/kit/tux-bw-inverted.svg" alt="" width="299" height="352" class="hidden h-8 w-auto dark:block"/>
+                            </a>
+                        </div>
+                        <div>
+                            <h4 class="text-pale-night-black dark:text-pale-night-white text-base font-semibold">Cloud & Infrastructure</h4>
+                            <p class="text-pale-night-black/60 dark:text-pale-night-white/60 mt-1 text-sm leading-6">How I deploy and run production systems. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 

@@ -40,7 +40,7 @@ it('describes the person, skills and occupation as schema.org data', function ()
             'jobTitle' => 'Senior Product Engineer',
             'sameAs' => ['https://github.com/blhamm', 'https://www.linkedin.com/in/blhamm/'],
         ])
-        ->and($person['knowsAbout'])->toContain('PHP', 'Laravel', 'PostgreSQL', 'Terraform')
+        ->and($person['knowsAbout'])->toContain('PHP', 'Laravel', 'PostgreSQL', 'Terraform', 'AWS', 'Google Cloud', 'DigitalOcean', 'Laravel Cloud', 'Laravel Forge', 'Linux', 'Azure', 'Apple Developer Program')
         ->and($person['hasOccupation'])->toMatchArray([
             '@type' => 'Occupation',
             'name' => 'Senior Product Engineer',

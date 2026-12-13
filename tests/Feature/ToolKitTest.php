@@ -9,6 +9,7 @@ it('lists the kit from the daily driver down', function () {
         'Zed',
         'JetBrains',
         'AI Companions',
+        'Cloud & Infrastructure',
         'Ghostty',
         'Iosevka',
         'HTTPie',
@@ -27,5 +28,23 @@ it('gives each AI companion a card that links out', function (string $name, stri
     'cursor' => ['Cursor', 'https://cursor.com', 'For quick multi-file changes when I want AI right in the editor.'],
     'claude' => ['Claude', 'https://claude.com/claude-code', 'Claude Code in my terminal, from refactors to copy edits.'],
     'paraframe' => ['Paraframe', 'https://paraframe.app', 'Design frames I can hand straight to Claude to build.'],
-    'junie' => ['Junie', 'https://junie.jetbrains.com', 'Extra model access, handy for a second opinion on a tricky change.'],
 ]);
+
+it('names cloud and infrastructure in the companion row', function () {
+    $this->get('/')
+        ->assertDontSee('Junie', false)
+        ->assertSeeInOrder([
+            'href="https://aws.amazon.com/"',
+            '>AWS<',
+            'href="https://cloud.google.com/"',
+            'Google Cloud',
+            'aria-label="Laravel Cloud"',
+            '/images/kit/laravel-mark-black.svg',
+            '/images/kit/laravel-mark-white.svg',
+            'aria-label="Linux"',
+            '/images/kit/tux-bw.svg',
+            '/images/kit/tux-bw-inverted.svg',
+            'Cloud & Infrastructure',
+            'How I deploy and run production systems. Also DigitalOcean, some Azure, Laravel Forge, and the Apple Developer Program.',
+        ], false);
+});
