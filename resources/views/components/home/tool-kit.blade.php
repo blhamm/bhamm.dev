@@ -49,21 +49,23 @@
                          AWS and Google Cloud are the Devicon plain marks, in currentColor. Laravel Cloud is the footer logo's icon. --}}
                     <div class="bg-pale-night-white dark:bg-pale-night-black hover-cell-tint flex flex-col gap-8 p-6 transition-colors sm:p-8">
                         <div class="flex h-10 items-center gap-2.5">
-                            <a href="https://aws.amazon.com/" target="_blank" rel="noopener" aria-label="AWS" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
-                                <svg class="h-8 w-auto" viewBox="0.7 26.15 126.6 75.7" aria-hidden="true"><use href="/images/kit/aws.svg#aws"/></svg>
-                            </a>
-                            <a href="https://cloud.google.com/" target="_blank" rel="noopener" aria-label="Google Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
-                                <svg class="h-8 w-auto" viewBox="5.46 14.4 117.12 93.6" aria-hidden="true"><use href="/images/kit/google-cloud.svg#google-cloud"/></svg>
-                            </a>
                             <a href="https://cloud.laravel.com" target="_blank" rel="noopener" aria-label="Laravel Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
                                 {{-- Icon cropped from public/images/brands/laravel-cloud-logo.png. Chamfered square, three nested brackets, open center. --}}
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 98 97" fill="currentColor" fill-rule="evenodd" aria-hidden="true" class="size-8">
                                     <path d="M36 4H101V69L69 101H4V36ZM37 10H95V69H89V17H37ZM37 23H82V69H76V30H37ZM37 36H69V69H37Z"/>
                                 </svg>
                             </a>
+                            <a href="https://aws.amazon.com/" target="_blank" rel="noopener" aria-label="AWS" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
+                                {{-- The symbol is already cropped. This viewBox is the box the use paints into, not the symbol's own viewBox. --}}
+                                <svg class="h-8 w-auto" viewBox="0 0 126.6 75.7" aria-hidden="true"><use href="/images/kit/aws.svg#aws"/></svg>
+                            </a>
+                            <a href="https://cloud.google.com/" target="_blank" rel="noopener" aria-label="Google Cloud" class="text-pale-night-black dark:text-pale-night-white inline-flex h-10 shrink-0 items-center">
+                                <svg class="h-8 w-auto" viewBox="0 0 117.12 93.6" aria-hidden="true"><use href="/images/kit/google-cloud.svg#google-cloud"/></svg>
+                            </a>
                             <a href="https://www.kernel.org/" target="_blank" rel="noopener" aria-label="Linux" class="inline-flex h-10 shrink-0 items-center">
-                                <img src="/images/kit/tux-bw.svg" alt="" width="299" height="352" class="block h-8 w-auto dark:hidden"/>
-                                <img src="/images/kit/tux-bw-inverted.svg" alt="" width="299" height="352" class="hidden h-8 w-auto dark:block"/>
+                                {{-- h-8 leaves the penguin short of the 32px Laravel mark; the canvas has about 8.5% empty margin. --}}
+                                <img src="/images/kit/tux-bw.svg" alt="" width="299" height="352" class="block h-[35px] w-auto dark:hidden"/>
+                                <img src="/images/kit/tux-bw-inverted.svg" alt="" width="299" height="352" class="hidden h-[35px] w-auto dark:block"/>
                             </a>
                         </div>
                         <div>

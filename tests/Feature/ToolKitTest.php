@@ -34,14 +34,16 @@ it('names cloud and infrastructure in the companion row', function () {
     $this->get('/')
         ->assertDontSee('Junie', false)
         ->assertSeeInOrder([
+            'aria-label="Laravel Cloud"',
+            'viewBox="4 4 98 97"',
             'href="https://aws.amazon.com/"',
             'aria-label="AWS"',
+            'viewBox="0 0 126.6 75.7"',
             '/images/kit/aws.svg#aws',
             'href="https://cloud.google.com/"',
             'aria-label="Google Cloud"',
+            'viewBox="0 0 117.12 93.6"',
             '/images/kit/google-cloud.svg#google-cloud',
-            'aria-label="Laravel Cloud"',
-            'viewBox="4 4 98 97"',
             'aria-label="Linux"',
             '/images/kit/tux-bw.svg',
             '/images/kit/tux-bw-inverted.svg',
