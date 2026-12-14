@@ -328,7 +328,7 @@ Source: `resources/views/components/ship-it-finale.blade.php`, animated by `reso
 | Heading (screen readers only) | Ship It! | :186 |
 | Window title | bhamm.dev · zsh | :193 |
 | Command (typed by js) | ~/bhamm.dev $ cloud deploy bhamm-dev production | :198-200 |
-| Steps (label / meta) | Building image / php 8.5 · 38s | :166 |
+| Steps (label / meta) | Building image / php 8.6 · 38s | :8 |
 | | composer install --no-dev / 6.2s | :167 |
 | | npm run build / vite · 4.1s | :168 |
 | | php artisan migrate --force / 3 migrations | :169 |
@@ -344,10 +344,11 @@ Source: `resources/views/components/footer.blade.php`
 
 | Kind | Copy | Source |
 |---|---|---|
-| Elephant speech bubble (animated in by js) | ship it! | :7 |
-| Social links (screen-reader names) | GitHub · LinkedIn · dev/null | :28, 32, 36 |
-| Copyright | © {{ current year }} Brandon Hamm | :45 |
-| Hosting credit | Proudly hosted on [Laravel Cloud logo] (alt: Laravel Cloud) | :45 |
+| Elephant speech bubble (animated in by js) | ship it! | :8 |
+| Social links (screen-reader names) | GitHub · LinkedIn · dev/null | :32, 36, 40 |
+| Status | ● production (dot decorative; "production" hidden on phones) | :48 |
+| Hosting credit | deployed on [Laravel Cloud logo] (alt: Laravel Cloud) | :49 |
+| Copyright | © {{ current year }} Brandon Hamm | :50 |
 
 ## 10. AI-facing copy
 

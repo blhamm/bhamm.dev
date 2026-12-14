@@ -5,7 +5,7 @@
      * commands, then switch traffic. (This site actually ships on push.)
      */
     $steps = [
-        ['label' => 'Building image', 'meta' => 'php 8.5 · 38s'],
+        ['label' => 'Building image', 'meta' => 'php 8.6 · 38s'],
         ['label' => 'composer install --no-dev', 'meta' => '6.2s'],
         ['label' => 'npm run build', 'meta' => 'vite · 4.1s'],
         ['label' => 'php artisan migrate --force', 'meta' => '3 migrations'],

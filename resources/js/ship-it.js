@@ -9,7 +9,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
  *
  * Footer elephant: once the footer's top line is in view, the PHP elephant
  * gallops in from the right along it, skids to a stop in the middle, and
- * says ship it! in a speech bubble.
+ * says ship it! in a speech bubble, which then hops three times.
  *
  * Both move only by transform and opacity, and text only changes when the
  * visible value does. The markup is each scene's finished frame, so reduced
@@ -170,7 +170,19 @@ function initFooterElephant(footer) {
         ? gsap.fromTo(
               bubble,
               { autoAlpha: 0, scale: 0.3, y: 6 },
-              { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(2.2)', paused: true },
+              {
+                  autoAlpha: 1,
+                  scale: 1,
+                  y: 0,
+                  duration: 0.45,
+                  ease: 'back.out(2.2)',
+                  paused: true,
+                  // Hand the transform to the CSS hop (see app.css) once it's up.
+                  onComplete: () => {
+                      gsap.set(bubble, { clearProps: 'transform' });
+                      bubble.classList.add('footer-bubble-chatty');
+                  },
+              },
           )
         : null;
 
@@ -188,7 +200,9 @@ function initFooterElephant(footer) {
 
     ScrollTrigger.create({
         trigger: footer,
-        start: 'top 90%',
+        // Half the footer's height above the screen's bottom: at the nav's
+        // height, the footer's top never reaches 90% at the end of the page.
+        start: 'top bottom-=32',
         invalidateOnRefresh: true,
         onRefresh: () => {
             measure();
@@ -197,6 +211,7 @@ function initFooterElephant(footer) {
         onEnter: () => tween.play(),
         onLeaveBack: () => {
             tween.pause(0);
+            bubble?.classList.remove('footer-bubble-chatty');
             pop?.pause(0);
         },
     });

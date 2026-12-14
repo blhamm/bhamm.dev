@@ -195,6 +195,63 @@ html.dark, html.dark body {
   .ship-it-caret { animation: none; }
 }
 
+/* Footer elephant's "ship it!" bubble: its fill runs the header .dev color
+   cycle, in step with it (both start with the page). Once it has popped up
+   (ship-it.js adds .footer-bubble-chatty), it gives a double hop three times
+   over, tipping on its bottom-left corner as if the elephant keeps saying it.
+   The hop is listed second, so adding it leaves the color cycle running. */
+.footer-bubble {
+  background-color: var(--color-ink-blue);
+  animation: footer-bubble-cycle 12s linear infinite;
+}
+
+html.dark .footer-bubble {
+  background-color: var(--color-pale-night-blue);
+  animation-name: footer-bubble-cycle-dark;
+}
+
+.footer-bubble.footer-bubble-chatty {
+  animation: footer-bubble-cycle 12s linear infinite, footer-bubble-hop 3s ease-in-out 0.8s 3;
+}
+
+html.dark .footer-bubble.footer-bubble-chatty {
+  animation-name: footer-bubble-cycle-dark, footer-bubble-hop;
+}
+
+@keyframes footer-bubble-cycle {
+  0% { background-color: var(--color-ink-blue); }
+  16% { background-color: var(--color-ink-green); }
+  33% { background-color: var(--color-ink-yellow); }
+  50% { background-color: var(--color-ink-red); }
+  66% { background-color: var(--color-ink-purple); }
+  83% { background-color: var(--color-ink-teal); }
+  100% { background-color: var(--color-ink-blue); }
+}
+
+@keyframes footer-bubble-cycle-dark {
+  0% { background-color: var(--color-pale-night-blue); }
+  16% { background-color: var(--color-pale-night-green); }
+  33% { background-color: var(--color-pale-night-yellow); }
+  50% { background-color: var(--color-pale-night-red); }
+  66% { background-color: var(--color-pale-night-purple); }
+  83% { background-color: var(--color-pale-night-teal); }
+  100% { background-color: var(--color-pale-night-blue); }
+}
+
+@keyframes footer-bubble-hop {
+  0%, 22%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  5% { transform: translateY(-10px) rotate(-8deg) scale(1.1); }
+  10% { transform: translateY(0) rotate(0deg) scale(0.96, 1.04); }
+  14% { transform: translateY(-5px) rotate(4deg) scale(1.04); }
+  18% { transform: translateY(0) rotate(-1deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-bubble,
+  html.dark .footer-bubble,
+  .footer-bubble.footer-bubble-chatty { animation: none; }
+}
+
 canvas#particles {
   position: absolute;
   top: 0;

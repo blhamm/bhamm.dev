@@ -83,9 +83,9 @@ it('credits the stack and links the profiles in the footer', function () {
         'href="https://github.com/blhamm"',
         'href="https://www.linkedin.com/in/blhamm/"',
         'href="https://dev-null.sh/@blhamm"',
-        '&copy;',
         'href="https://cloud.laravel.com"',
         'alt="Laravel Cloud"',
+        '&copy;',
     ], false);
 });
 
@@ -132,4 +132,29 @@ it('keeps the particle canvas inside the hero on phones', function () {
     expect(file_get_contents(resource_path('css/app.css')))
         ->toContain("height: var(--stable-svh);\n  z-index: 0;")
         ->not->toContain("height: 100vh;\n  z-index: 0;");
+});
+
+it('keeps the footer a nav-height status bar and still walks the elephant in', function () {
+    homePage()
+        ->assertSee('<footer class="bg-pale-night-white dark:bg-pale-night-black relative mt-auto overflow-x-clip border-t border-zinc-200 dark:border-frame">', false)
+        ->assertSee('class="relative mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 md:h-16 md:py-0 lg:px-8"', false)
+        ->assertSee('<span class="max-md:hidden">production &middot; </span>deployed on', false)
+        ->assertSee('flex flex-col-reverse font-brand', false)
+        ->assertDontSee('Proudly hosted', false)
+        ->assertDontSee('py-12 dark:border-frame', false);
+
+    expect(file_get_contents(resource_path('js/ship-it.js')))
+        ->toContain("start: 'top bottom-=32',")
+        ->not->toContain("start: 'top 90%',");
+});
+
+it('builds the deploy image on php 8.6', function () {
+    homePage()->assertSee('php 8.6 · 38s', false)->assertDontSee('php 8.5', false);
+});
+
+it('says ship it in the header color cycle with a triangle tail', function () {
+    homePage()
+        ->assertSee('<span data-footer-elephant-bubble class="footer-bubble font-brand text-pale-night-white dark:text-pale-night-black', false)
+        ->assertSee('class="bg-inherit absolute top-[calc(100%-1px)]', false)
+        ->assertSee('[clip-path:polygon(0_0,100%_0,100%_100%)]', false);
 });

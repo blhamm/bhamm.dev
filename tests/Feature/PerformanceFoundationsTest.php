@@ -160,3 +160,13 @@ it('keeps the frame trace overlay off unless the build allows it', function () {
         ->and(file_get_contents(base_path('.env.example')))
         ->toContain('VITE_FRAME_TRACE=false');
 });
+
+it('hops the footer bubble with a css animation once it has popped up', function () {
+    expect(file_get_contents(resource_path('css/app.css')))
+        ->toContain('animation: footer-bubble-cycle 12s linear infinite, footer-bubble-hop 3s ease-in-out 0.8s 3;')
+        ->toContain('animation-name: footer-bubble-cycle-dark, footer-bubble-hop;')
+        ->toContain('.footer-bubble.footer-bubble-chatty { animation: none; }')
+        ->and(file_get_contents(resource_path('js/ship-it.js')))
+        ->toContain("bubble.classList.add('footer-bubble-chatty');")
+        ->toContain("bubble?.classList.remove('footer-bubble-chatty');");
+});
