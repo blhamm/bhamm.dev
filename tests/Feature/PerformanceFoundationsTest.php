@@ -150,3 +150,11 @@ it('holds screen-height sections steady while the browser toolbar shows and hide
         ->toContain('stableViewportHeight() * (window.innerWidth < 768 ? 1.3 : 1.5)')
         ->not->toContain('window.innerHeight * (');
 });
+
+it('keeps the frame trace overlay off unless the build allows it', function () {
+    expect(file_get_contents(resource_path('js/app.js')))
+        ->toContain("const frameTraceAllowed = import.meta.env.VITE_FRAME_TRACE === 'true';")
+        ->toContain("if (frameTraceAllowed && new URLSearchParams(window.location.search).get('debug') === 'trace') {")
+        ->and(file_get_contents(base_path('.env.example')))
+        ->toContain('VITE_FRAME_TRACE=false');
+});

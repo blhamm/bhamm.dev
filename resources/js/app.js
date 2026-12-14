@@ -55,8 +55,10 @@ window.initExpertiseAnimations = initExpertiseAnimations;
 const trace = false;
 let particlesOn = true;
 
-// On-device frame overlay, see frame-trace.js: ?debug=trace
-if (new URLSearchParams(window.location.search).get('debug') === 'trace') {
+// On-device frame overlay, see frame-trace.js: ?debug=trace. Off unless the
+// assets are built with VITE_FRAME_TRACE=true, so production ignores the query.
+const frameTraceAllowed = import.meta.env.VITE_FRAME_TRACE === 'true';
+if (frameTraceAllowed && new URLSearchParams(window.location.search).get('debug') === 'trace') {
   startFrameTrace(() => ({
     particles: particleTotal(),
     tier: motionTier(),

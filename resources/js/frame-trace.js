@@ -1,5 +1,6 @@
 /**
- * On-device frame trace, shown as an overlay with ?debug=trace.
+ * On-device frame trace, shown as an overlay with ?debug=trace when the
+ * assets are built with VITE_FRAME_TRACE=true.
  *
  * Phones have no console without a cabled Web Inspector, so this prints the
  * numbers on the page. Each ticker frame records the gap since the previous
