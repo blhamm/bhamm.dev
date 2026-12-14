@@ -160,3 +160,9 @@ it('keeps the frame trace overlay off unless the build allows it', function () {
         ->and(file_get_contents(base_path('.env.example')))
         ->toContain('VITE_FRAME_TRACE=false');
 });
+
+it('smooths wheel scrolling with Lenis in desktop Safari too', function () {
+    expect(file_get_contents(resource_path('js/app.js')))
+        ->toContain('const lenis = hasFinePointer && !reduceMotionQuery.matches')
+        ->not->toContain('!isSafari');
+});
