@@ -18,6 +18,15 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 
 const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
 
+/**
+ * The held screen height from the head script (see partials/head). innerHeight
+ * follows the toolbar, so a refresh with the bar hidden made the pin longer.
+ */
+const stableViewportHeight = () => {
+    const held = getComputedStyle(document.documentElement).getPropertyValue('--stable-svh').trim();
+    return held.endsWith('px') ? parseFloat(held) : window.innerHeight;
+};
+
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -94,7 +103,7 @@ function initDeploy(root) {
         scrollTrigger: {
             trigger: root,
             start: 'top top',
-            end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 768 ? 1.3 : 1.5))}`,
+            end: () => `+=${Math.round(stableViewportHeight() * (window.innerWidth < 768 ? 1.3 : 1.5))}`,
             // A short catch-up instead of 1:1: hides Safari's whole-pixel steps.
             scrub: 0.2,
             pin: true,

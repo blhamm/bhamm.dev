@@ -109,12 +109,12 @@ it('ends with the deploy terminal and its five steps', function () {
 });
 
 it('lets the deploy terminal shadow fall below the section', function () {
-    homePage()->assertSee('class="relative h-svh w-full overflow-x-clip"', false);
+    homePage()->assertSee('class="relative h-(--stable-svh) w-full overflow-x-clip"', false);
 });
 
 it('keeps the hero inside the visible screen and lets about appear without an entrance', function () {
     homePage()
-        ->assertSee('<section id="hero" class="relative flex h-svh', false)
+        ->assertSee('<section id="hero" class="relative flex h-(--stable-svh)', false)
         ->assertDontSee('<section id="hero" class="relative flex h-screen', false);
 
     expect(file_get_contents(resource_path('views/components/home/about.blade.php')))->not->toContain('x-gsap-wrapper')
@@ -127,9 +127,9 @@ it('keeps the deploy duration on the same line as the word before it', function 
 });
 
 it('keeps the particle canvas inside the hero on phones', function () {
-    homePage()->assertSee('<canvas id="particles" class="pointer-events-none absolute top-0 left-0 h-svh', false);
+    homePage()->assertSee('<canvas id="particles" class="pointer-events-none absolute top-0 left-0 h-(--stable-svh)', false);
 
     expect(file_get_contents(resource_path('css/app.css')))
-        ->toContain("height: 100svh;\n  z-index: 0;")
+        ->toContain("height: var(--stable-svh);\n  z-index: 0;")
         ->not->toContain("height: 100vh;\n  z-index: 0;");
 });

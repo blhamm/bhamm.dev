@@ -26,7 +26,7 @@
 <section
     data-ship-it
     aria-labelledby="ship-it-heading"
-    class="relative h-svh w-full overflow-x-clip"
+    class="relative h-(--stable-svh) w-full overflow-x-clip"
 >
     <h2 id="ship-it-heading" class="sr-only">Ship It!</h2>
     <div data-ship-stage class="relative mx-auto flex h-full w-full max-w-7xl items-center justify-center px-4 pt-16 sm:px-6 lg:px-8">

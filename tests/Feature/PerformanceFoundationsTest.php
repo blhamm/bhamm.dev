@@ -99,18 +99,20 @@ it('starts MapKit when the guestbook is on screen or clicked, not a viewport ear
         ->and($source)->not->toContain("rootMargin: '100% 0px'");
 });
 
-it('types the hero one glyph at a time with a compositor-only caret', function () {
+it('reveals the hero line by transform alone, with no paint per keystroke', function () {
     $app = file_get_contents(resource_path('js/app.js'));
     $css = file_get_contents(resource_path('css/app.css'));
 
     expect($app)
-        ->toContain("chars[count - 1].style.visibility = '';")
-        ->toContain('caret.style.transform = `translate3d(')
+        ->toContain('typingWindow.animate(slide(-lineWidth, 0), timing)')
+        ->toContain('glyphs.animate(slide(lineWidth, 0), timing)')
+        ->toContain('easing: `steps(${Math.max(charCount, 1)}, jump-start)`')
+        ->not->toContain('style.visibility')
         ->not->toContain('clipPath')
         ->not->toContain("setProperty('--typed'")
         ->and($css)
+        ->toContain(".typing-window,\n.typing-glyphs {\n  display: inline-block;\n  will-change: transform;")
         ->toContain(".typing-caret {\n  position: absolute;")
-        ->toContain('will-change: transform;')
         ->not->toContain('var(--typed');
 });
 
@@ -120,4 +122,30 @@ it('runs the hero terminal parallax on a scroll timeline where the browser has o
         ->toContain('@keyframes hero-terminal-rise')
         ->and(file_get_contents(resource_path('js/app.js')))
         ->toContain("if (terminalWrapper && !reduceMotionQuery.matches && !CSS.supports('animation-timeline: scroll()')) {");
+});
+
+it('holds screen-height sections steady while the browser toolbar shows and hides', function () {
+    $html = $this->get('/')->getContent();
+
+    expect($html)
+        ->toContain("root.style.setProperty('--stable-svh', height + 'px');")
+        ->toContain('if (width === lastWidth && !finePointer.matches) return;')
+        ->toContain('<section id="hero" class="relative flex h-(--stable-svh)')
+        ->toContain('class="relative h-(--stable-svh) w-full overflow-x-clip"')
+        ->not->toContain('h-svh')
+        ->and(file_get_contents(resource_path('css/app.css')))
+        ->toContain('animation-range: 0 var(--stable-svh);')
+        ->not->toContain('100svh;\n  z-index')
+        ->and(file_get_contents(resource_path('js/ship-it.js')))
+        ->toContain('stableViewportHeight() * (window.innerWidth < 768 ? 1.3 : 1.5)')
+        ->not->toContain('window.innerHeight * (');
+});
+
+it('offers an on-device switch that changes the page like the old typewriter with nothing moving', function () {
+    expect(file_get_contents(resource_path('js/app.js')))
+        ->toContain("const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') ?? '').split(','));")
+        ->toContain("if (debugFlags.has('trace')) {")
+        ->toContain("if (debugFlags.has('mutate')) {")
+        ->toContain('probe.textContent = text.slice(0, count);')
+        ->toContain('}, 80);');
 });

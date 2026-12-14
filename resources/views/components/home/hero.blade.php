@@ -1,6 +1,7 @@
-{{-- svh, the height with the browser's bars showing, so on phones the hero ends where the bottom
-     bar begins and the typed line sits above it. 100vh ran on under Safari's bar at load. --}}
-<section id="hero" class="relative flex h-svh flex-col items-center justify-end overflow-hidden">
+{{-- The small screen height (bars showing), held steady through toolbar changes (see the
+     --stable-svh script in partials/head), so on phones the hero ends where the bottom bar begins
+     and the typed line sits above it. 100vh ran on under Safari's bar at load. --}}
+<section id="hero" class="relative flex h-(--stable-svh) flex-col items-center justify-end overflow-hidden">
     {{-- Avatar and name. pb-15 holds the room the old scroll chevron took (44px plus the 16px gap),
          so the name and the terminal below stay where they were. --}}
     <div class="z-20 mb-8 md:mb-4 flex flex-col items-center gap-4 pb-15 text-center">

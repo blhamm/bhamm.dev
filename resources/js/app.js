@@ -55,8 +55,12 @@ window.initExpertiseAnimations = initExpertiseAnimations;
 const trace = false;
 let particlesOn = true;
 
-// On-device frame overlay, see frame-trace.js: ?debug=trace
-if (new URLSearchParams(window.location.search).get('debug') === 'trace') {
+// On-device debug switches, comma-separated: ?debug=trace,mutate
+// trace: the frame overlay, see frame-trace.js.
+// mutate: see startMutationProbe().
+const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') ?? '').split(','));
+
+if (debugFlags.has('trace')) {
   startFrameTrace(() => ({
     particles: particleTotal(),
     tier: motionTier(),
@@ -143,18 +147,23 @@ function typingComplete() {
 /**
  * Types a line into a .typing-animation element.
  *
- * Every keystroke used to change the whole line: first its text, then a
- * clip-path over it, with the caret walking on CSS variables. Inside the
- * blurred terminal that made WebKit restyle and repaint the line on every
- * step, and on iPhone it added up to a ~140ms stall about every second while
- * a line typed, gone the moment typing stopped. Now each keystroke shows one
- * glyph (a repaint the size of a character) and moves a caret that is its own
- * compositor layer (a transform, no repaint at all). Nothing on the heading
- * itself changes until the line is done, when it goes back to plain text.
+ * On iPhone the hero stalled for ~140ms about every second while a line typed,
+ * and stopped the moment typing did. Repainting inside the blurred terminal is
+ * not the cost: at rest the caret's gradient repaints there every frame, and
+ * the particles redraw behind it, with no stall. What only typing did was
+ * change the page from script every 80ms (the text, then a clip-path, then a
+ * glyph's visibility and the caret's position), and each fix made those
+ * changes cheaper without removing them. Now a line makes no page changes
+ * while it types. The whole line is set once, inside a clipping window, and
+ * revealed by Web Animations alone: the window slides right as the text
+ * inside it slides left by the same amount, so the text holds still while its
+ * visible edge advances one character per step. The caret rides the same
+ * steps. Once typed, the line goes back to plain text. ?debug=mutate checks
+ * the theory on a device (see startMutationProbe()).
  */
 function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = null, charDelay = 0.08) {
-  el._typingTimeline?.kill();
-  el._typingTimeline = null;
+  el._typingRun?.cancel();
+  el._typingRun = null;
   el.querySelector('.typing-caret')?.remove();
 
   el.classList.add('visible');
@@ -173,20 +182,18 @@ function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = nul
     el.replaceChildren(line);
   }
 
-  // Screen readers get the whole line at once; the glyphs are for the eye.
+  // Screen readers get the whole line at once; the reveal is for the eye.
   const spoken = document.createElement('span');
   spoken.className = 'sr-only';
   spoken.textContent = text;
 
+  const typingWindow = document.createElement('span');
+  typingWindow.className = 'typing-window';
+  typingWindow.setAttribute('aria-hidden', 'true');
   const glyphs = document.createElement('span');
-  glyphs.setAttribute('aria-hidden', 'true');
-  const chars = [...text].map((char) => {
-    const glyph = document.createElement('span');
-    glyph.textContent = char;
-    glyph.style.visibility = 'hidden';
-    return glyph;
-  });
-  glyphs.append(...chars);
+  glyphs.className = 'typing-glyphs';
+  glyphs.textContent = text;
+  typingWindow.append(glyphs);
 
   const caret = document.createElement('span');
   caret.className = 'typing-caret';
@@ -196,43 +203,70 @@ function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = nul
   // monospace, but the bold is synthesized from the regular file, so measure
   // the real advance rather than trusting 1ch. The caret's 0.22em gap matches
   // where the resting caret (right: -0.3em) sits once the line is complete.
+  const measureStart = performance.now();
   el.classList.add('is-typing');
-  line.replaceChildren(spoken, glyphs);
+  line.replaceChildren(spoken, typingWindow);
   el.appendChild(caret);
 
-  const charWidth = chars.length ? glyphs.offsetWidth / chars.length : 0;
+  const charCount = [...text].length;
+  const lineWidth = glyphs.offsetWidth;
+  const charWidth = charCount ? lineWidth / charCount : 0;
   const caretStart = line.offsetLeft + parseFloat(getComputedStyle(el).fontSize) * 0.22;
-  const moveCaret = (count) => {
-    caret.style.transform = `translate3d(${caretStart + count * charWidth}px, 0, 0)`;
+  traceMark(`type ${charCount} chars`, performance.now() - measureStart);
+
+  const slide = (from, to) => [
+    { transform: `translate3d(${from}px, 0, 0)` },
+    { transform: `translate3d(${to}px, 0, 0)` },
+  ];
+
+  // Resting state before the delay runs out: the window sits wholly left of
+  // the text, so none of it shows, and the caret waits at the start.
+  typingWindow.style.transform = `translate3d(${-lineWidth}px, 0, 0)`;
+  glyphs.style.transform = `translate3d(${lineWidth}px, 0, 0)`;
+  caret.style.transform = `translate3d(${caretStart}px, 0, 0)`;
+
+  // jump-start shows the first character the moment the delay ends, and the
+  // last one charDelay before the animation finishes, as the old per-glyph
+  // timeline did.
+  const timing = {
+    duration: Math.max(charCount, 1) * charDelay * 1000,
+    delay: initialDelay * 1000,
+    easing: `steps(${Math.max(charCount, 1)}, jump-start)`,
+    fill: 'forwards',
   };
-  moveCaret(0);
+  const animations = [
+    typingWindow.animate(slide(-lineWidth, 0), timing),
+    glyphs.animate(slide(lineWidth, 0), timing),
+    caret.animate(slide(caretStart, caretStart + charCount * charWidth), timing),
+  ];
 
-  const reveal = (count) => {
-    const start = performance.now();
-    chars[count - 1].style.visibility = '';
-    moveCaret(count);
-    traceMark(`type ${count}/${chars.length}`, performance.now() - start);
+  let completeCall = null;
+  const run = {
+    cancel() {
+      animations.forEach((animation) => animation.cancel());
+      completeCall?.kill();
+    },
   };
+  el._typingRun = run;
 
-  const tl = gsap.timeline({ delay: initialDelay });
-  el._typingTimeline = tl;
+  Promise.all(animations.map((animation) => animation.finished))
+    .then(() => {
+      if (el._typingRun !== run) return;
 
-  for (let i = 1; i <= chars.length; i++) {
-    tl.call(() => reveal(i), null, (i - 1) * charDelay);
-  }
+      // Back to plain text, and the blinking resting caret takes over.
+      line.textContent = text;
+      caret.remove();
+      el.classList.remove('is-typing');
 
-  // Back to plain text, and the blinking resting caret takes over.
-  tl.call(() => {
-    line.textContent = text;
-    caret.remove();
-    el.classList.remove('is-typing');
-  }, null, `+=${charDelay}`);
+      if (onComplete) {
+        completeCall = gsap.delayedCall(0.07, onComplete);
+      }
+    })
+    .catch(() => {
+      // Cancelled by a newer line.
+    });
 
-  if (onComplete) {
-    tl.call(onComplete, null, '+=0.07');
-  }
-
-  return tl;
+  return run;
 }
 
 const heroText = document.querySelector('#hero-typing');
@@ -285,6 +319,27 @@ function cycleHeroText(firstDelay = null) {
   }, delay, heroStrings[heroIndex]);
 }
 
+/**
+ * ?debug=mutate: the hero rests on its first line, and a hidden element's
+ * text changes every 80ms, as the old typewriter changed the page, with
+ * nothing on screen moving. If the ~1s iPhone stalls come back with this on,
+ * page changes alone set them off, not rendering.
+ */
+function startMutationProbe() {
+  const probe = document.createElement('span');
+  probe.className = 'sr-only';
+  probe.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(probe);
+
+  const text = heroStrings.join(' ');
+  let count = 0;
+  setInterval(() => {
+    count = (count % text.length) + 1;
+    probe.textContent = text.slice(0, count);
+    traceMark(`mutate ${count}`);
+  }, 80);
+}
+
 function startHeroIntro() {
   // The name and the opening line are already in the HTML and visible.
   // Wait two frames so that paint can record them, then let the typewriter
@@ -294,6 +349,12 @@ function startHeroIntro() {
 
     if (reduceMotionQuery.matches) {
       heroText.classList.add('visible');
+      return;
+    }
+
+    if (debugFlags.has('mutate')) {
+      heroText.classList.add('visible');
+      startMutationProbe();
       return;
     }
 

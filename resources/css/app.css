@@ -167,6 +167,12 @@ html.dark, html.dark body {
   color: var(--color-pale-night-white);
 }
 
+/* Set by the head script to the measured 100svh, held through toolbar
+   changes. The fallback covers a page without that script. */
+:root {
+  --stable-svh: 100svh;
+}
+
 #app {
   position: relative;
 }
@@ -196,7 +202,7 @@ canvas#particles {
   width: 100%;
   /* svh, the hero's own height. At 100vh the canvas ran past the hero on phones,
      behind the header and About, by the height of the browser's bars. */
-  height: 100svh;
+  height: var(--stable-svh);
   z-index: 0;
   pointer-events: none;
   background-color: var(--color-pale-night-white);
@@ -338,7 +344,7 @@ html.dark .header-dev {
     .terminal-parallax-wrapper {
       animation: hero-terminal-rise linear both;
       animation-timeline: scroll(root block);
-      animation-range: 0 100svh;
+      animation-range: 0 var(--stable-svh);
     }
   }
 }
@@ -352,8 +358,25 @@ html.dark .header-dev {
   display: inline-block;
 }
 
-/* The caret while a line types (see typeText()): its own compositor layer,
-   moved by transform, so a keystroke never repaints the line. Solid while
+/* While a line types (see typeText()), the window clips and the glyphs
+   counter-slide inside it: each its own layer, moved by transform only.
+   The padding gives descenders and the synthesized bold room inside the clip
+   without moving the line. */
+.typing-window,
+.typing-glyphs {
+  display: inline-block;
+  will-change: transform;
+}
+
+.typing-window {
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.25em;
+  margin-block: -0.25em;
+}
+
+/* The caret while a line types: its own compositor layer, moved by
+   transform, so a keystroke never repaints the line. Solid while
    typing, as in a real terminal; the blinking ::after returns once the line
    is done. */
 .typing-caret {
