@@ -55,12 +55,8 @@ window.initExpertiseAnimations = initExpertiseAnimations;
 const trace = false;
 let particlesOn = true;
 
-// On-device debug switches, comma-separated: ?debug=trace,mutate
-// trace: the frame overlay, see frame-trace.js.
-// mutate: see startMutationProbe().
-const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') ?? '').split(','));
-
-if (debugFlags.has('trace')) {
+// On-device frame overlay, see frame-trace.js: ?debug=trace
+if (new URLSearchParams(window.location.search).get('debug') === 'trace') {
   startFrameTrace(() => ({
     particles: particleTotal(),
     tier: motionTier(),
@@ -147,19 +143,17 @@ function typingComplete() {
 /**
  * Types a line into a .typing-animation element.
  *
- * On iPhone the hero stalled for ~140ms about every second while a line typed,
- * and stopped the moment typing did. Repainting inside the blurred terminal is
- * not the cost: at rest the caret's gradient repaints there every frame, and
- * the particles redraw behind it, with no stall. What only typing did was
- * change the page from script every 80ms (the text, then a clip-path, then a
- * glyph's visibility and the caret's position), and each fix made those
- * changes cheaper without removing them. Now a line makes no page changes
- * while it types. The whole line is set once, inside a clipping window, and
- * revealed by Web Animations alone: the window slides right as the text
- * inside it slides left by the same amount, so the text holds still while its
- * visible edge advances one character per step. The caret rides the same
- * steps. Once typed, the line goes back to plain text. ?debug=mutate checks
- * the theory on a device (see startMutationProbe()).
+ * The whole line is set once, inside a clipping window, and revealed by Web
+ * Animations alone: the window slides right as the text inside it slides left
+ * by the same amount, so the text holds still while its visible edge advances
+ * one character per step. The caret rides the same steps. Nothing on the page
+ * changes from script while a line types; once typed, it goes back to plain
+ * text.
+ *
+ * A ~140ms stall about every second while the hero typed on iPhone was not
+ * ours: a Web Inspector recording put every one in an ad-block extension's
+ * content script (eyeo's ewe-content.js), re-scanning the page about a second
+ * after it changes. Test phone performance with content blockers off.
  */
 function typeText(el, onComplete = null, initialDelay = 0.75, textOverride = null, charDelay = 0.08) {
   el._typingRun?.cancel();
@@ -319,27 +313,6 @@ function cycleHeroText(firstDelay = null) {
   }, delay, heroStrings[heroIndex]);
 }
 
-/**
- * ?debug=mutate: the hero rests on its first line, and a hidden element's
- * text changes every 80ms, as the old typewriter changed the page, with
- * nothing on screen moving. If the ~1s iPhone stalls come back with this on,
- * page changes alone set them off, not rendering.
- */
-function startMutationProbe() {
-  const probe = document.createElement('span');
-  probe.className = 'sr-only';
-  probe.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(probe);
-
-  const text = heroStrings.join(' ');
-  let count = 0;
-  setInterval(() => {
-    count = (count % text.length) + 1;
-    probe.textContent = text.slice(0, count);
-    traceMark(`mutate ${count}`);
-  }, 80);
-}
-
 function startHeroIntro() {
   // The name and the opening line are already in the HTML and visible.
   // Wait two frames so that paint can record them, then let the typewriter
@@ -349,12 +322,6 @@ function startHeroIntro() {
 
     if (reduceMotionQuery.matches) {
       heroText.classList.add('visible');
-      return;
-    }
-
-    if (debugFlags.has('mutate')) {
-      heroText.classList.add('visible');
-      startMutationProbe();
       return;
     }
 

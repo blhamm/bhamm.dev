@@ -257,12 +257,22 @@ html.dark .guestbook-map-container canvas.syrup-canvas {
   transform: translateZ(0);
 }
 
-.header-dev {
+/* The header's .dev and the brackets around the hero name share one color cycle. */
+.header-dev,
+.hero-bracket {
   color: var(--color-ink-blue);
   animation: header-dev-cycle 12s linear infinite;
 }
 
-html.dark .header-dev {
+/* Each bracket on its own small layer, so the cycle repaints two glyphs and
+   never the hero around them. */
+.hero-bracket {
+  display: inline-block;
+  transform: translateZ(0);
+}
+
+html.dark .header-dev,
+html.dark .hero-bracket {
   color: var(--color-pale-night-blue);
   animation-name: header-dev-cycle-dark;
 }
@@ -289,6 +299,7 @@ html.dark .header-dev {
 
 @media (prefers-reduced-motion: reduce) {
   .header-dev,
+  .hero-bracket,
   .typing-animation::after,
   .marquee[data-running] > .marquee-track {
     animation: none;

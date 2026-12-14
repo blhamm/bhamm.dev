@@ -116,6 +116,16 @@ it('reveals the hero line by transform alone, with no paint per keystroke', func
         ->not->toContain('var(--typed');
 });
 
+it('cycles the hero name brackets with the header .dev colors', function () {
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    expect($css)
+        ->toContain(".header-dev,\n.hero-bracket {\n  color: var(--color-ink-blue);\n  animation: header-dev-cycle 12s linear infinite;")
+        ->toContain("html.dark .header-dev,\nhtml.dark .hero-bracket {")
+        ->and($this->get('/')->getContent())
+        ->toContain('<span aria-hidden="true" class="hero-bracket mr-2 md:mr-3">[</span>');
+});
+
 it('runs the hero terminal parallax on a scroll timeline where the browser has one', function () {
     expect(file_get_contents(resource_path('css/app.css')))
         ->toContain('animation-timeline: scroll(root block);')
@@ -139,13 +149,4 @@ it('holds screen-height sections steady while the browser toolbar shows and hide
         ->and(file_get_contents(resource_path('js/ship-it.js')))
         ->toContain('stableViewportHeight() * (window.innerWidth < 768 ? 1.3 : 1.5)')
         ->not->toContain('window.innerHeight * (');
-});
-
-it('offers an on-device switch that changes the page like the old typewriter with nothing moving', function () {
-    expect(file_get_contents(resource_path('js/app.js')))
-        ->toContain("const debugFlags = new Set((new URLSearchParams(window.location.search).get('debug') ?? '').split(','));")
-        ->toContain("if (debugFlags.has('trace')) {")
-        ->toContain("if (debugFlags.has('mutate')) {")
-        ->toContain('probe.textContent = text.slice(0, count);')
-        ->toContain('}, 80);');
 });

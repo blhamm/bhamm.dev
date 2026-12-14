@@ -6,7 +6,7 @@
          so the name and the terminal below stay where they were. --}}
     <div class="z-20 mb-8 md:mb-4 flex flex-col items-center gap-4 pb-15 text-center">
         <div class="hero-identity">
-            <p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="text-pale-night-blue mr-2 md:mr-3">[</span>Brandon Hamm<span aria-hidden="true" class="text-pale-night-blue ml-2 md:ml-3">]</span></p>
+            <p class="font-brand text-pale-night-black dark:text-pale-night-white text-2xl font-normal md:text-4xl"><span aria-hidden="true" class="hero-bracket mr-2 md:mr-3">[</span>Brandon Hamm<span aria-hidden="true" class="hero-bracket ml-2 md:ml-3">]</span></p>
             <p class="font-brand text-pale-night-black/75 dark:text-pale-night-white/75 mt-2 text-sm font-medium md:text-base">Senior Product Engineer</p>
         </div>
     </div>
