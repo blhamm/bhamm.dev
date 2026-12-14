@@ -257,22 +257,34 @@ html.dark .guestbook-map-container canvas.syrup-canvas {
   transform: translateZ(0);
 }
 
-/* The header's .dev and the brackets around the hero name share one color cycle. */
+/* The header's .dev, the brackets around the hero name and the hero title
+   share one color cycle. */
 .header-dev,
-.hero-bracket {
+.hero-bracket,
+.hero-title {
   color: var(--color-ink-blue);
   animation: header-dev-cycle 12s linear infinite;
 }
 
-/* Each bracket on its own small layer, so the cycle repaints two glyphs and
+/* Each on its own small layer, so the cycle repaints only its own glyphs and
    never the hero around them. */
-.hero-bracket {
-  display: inline-block;
+.hero-bracket,
+.hero-title {
   transform: translateZ(0);
 }
 
+.hero-bracket {
+  display: inline-block;
+}
+
+/* The title stays a step quieter than the name, as its /75 colors had it. */
+.hero-title {
+  opacity: 0.75;
+}
+
 html.dark .header-dev,
-html.dark .hero-bracket {
+html.dark .hero-bracket,
+html.dark .hero-title {
   color: var(--color-pale-night-blue);
   animation-name: header-dev-cycle-dark;
 }
@@ -300,6 +312,7 @@ html.dark .hero-bracket {
 @media (prefers-reduced-motion: reduce) {
   .header-dev,
   .hero-bracket,
+  .hero-title,
   .typing-animation::after,
   .marquee[data-running] > .marquee-track {
     animation: none;

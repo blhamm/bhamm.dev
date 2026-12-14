@@ -116,14 +116,16 @@ it('reveals the hero line by transform alone, with no paint per keystroke', func
         ->not->toContain('var(--typed');
 });
 
-it('cycles the hero name brackets with the header .dev colors', function () {
+it('cycles the hero name brackets and title with the header .dev colors', function () {
     $css = file_get_contents(resource_path('css/app.css'));
 
     expect($css)
-        ->toContain(".header-dev,\n.hero-bracket {\n  color: var(--color-ink-blue);\n  animation: header-dev-cycle 12s linear infinite;")
-        ->toContain("html.dark .header-dev,\nhtml.dark .hero-bracket {")
+        ->toContain(".header-dev,\n.hero-bracket,\n.hero-title {\n  color: var(--color-ink-blue);\n  animation: header-dev-cycle 12s linear infinite;")
+        ->toContain("html.dark .header-dev,\nhtml.dark .hero-bracket,\nhtml.dark .hero-title {")
+        ->toContain("  .hero-bracket,\n  .hero-title,\n")
         ->and($this->get('/')->getContent())
-        ->toContain('<span aria-hidden="true" class="hero-bracket mr-2 md:mr-3">[</span>');
+        ->toContain('<span aria-hidden="true" class="hero-bracket mr-2 md:mr-3">[</span>')
+        ->toContain('<p class="hero-title font-brand mt-2 text-sm font-medium md:text-base">Senior Product Engineer</p>');
 });
 
 it('runs the hero terminal parallax on a scroll timeline where the browser has one', function () {
