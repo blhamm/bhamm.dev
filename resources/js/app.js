@@ -10,7 +10,7 @@ window.ScrollTrigger = ScrollTrigger;
 window.ScrollToPlugin = ScrollToPlugin;
 window.Lenis = Lenis;
 
-import { motionTier, onMotionTier, sampleFrame } from '@/performance.js';
+import { isSafari, motionTier, onMotionTier, sampleFrame } from '@/performance.js';
 import { emitParticles, particleUp, heroInView, particleTotal } from '@/particles.js';
 import { isTracing, startFrameTrace, traceFrame, traceMark } from '@/frame-trace.js';
 import { initExpertiseAnimations } from '@/expertise-animations.js';
@@ -26,10 +26,11 @@ const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 // Lenis only earns its keep on wheel and trackpad scrolling. With syncTouch
 // off it passed touch scrolls straight through, so phones get native scroll
 // with no Lenis in the loop, and its scrollTo cannot fight a content swap.
-// Desktop Safari gets Lenis like Chrome and Firefox. Every window.lenis caller
-// already falls back when it is missing.
+// Desktop Safari stutters under Lenis where Chrome and Firefox stay smooth,
+// so it gets native scrolling too. Every window.lenis caller already falls
+// back when it is missing.
 const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const lenis = hasFinePointer && !reduceMotionQuery.matches
+const lenis = hasFinePointer && !isSafari && !reduceMotionQuery.matches
     ? new Lenis({
         // Lenis 1.3 damps with delta time (lerp * 60 as the decay), so this
         // already matches a 60Hz feel at 120Hz. Do not also scale it per frame.
