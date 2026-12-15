@@ -31,12 +31,20 @@
                     @endforeach
                 </dl>
                 <div class="mt-8 flex flex-wrap items-center gap-5">
-                    {{-- The explorer sits right below, so the buttons point past it: the guestbook first, then the kit. --}}
-                    <x-button href="#guestbook" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 gap-2">
+                    {{-- Below md the page stacks, so the button goes to Expertise and the text link to the guestbook. From md up the button skips to the guestbook and the text link goes to the kit. Visibility utilities are important because both controls set inline-flex, and Tailwind emits that after hidden. --}}
+                    <x-button href="#expertise" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 gap-2 md:hidden!">
+                        Explore my expertise
+                        <flux:icon.arrow-down variant="micro" class="size-4"/>
+                    </x-button>
+                    <x-button href="#guestbook" class="bg-pale-night-blue hover:bg-pale-night-blue/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 gap-2 hidden! md:inline-flex!">
                         Say Hi
                         <flux:icon.arrow-down variant="micro" class="size-4"/>
                     </x-button>
-                    <a href="#kit" class="group text-pale-night-black/80 hover:text-pale-night-black decoration-pale-night-blue/40 hover:decoration-pale-night-blue dark:text-pale-night-white/80 dark:hover:text-pale-night-white inline-flex items-center gap-1.5 font-medium underline underline-offset-4 transition-colors">
+                    <a href="#guestbook" class="group text-pale-night-black/80 hover:text-pale-night-black decoration-pale-night-blue/40 hover:decoration-pale-night-blue dark:text-pale-night-white/80 dark:hover:text-pale-night-white inline-flex items-center gap-1.5 font-medium underline underline-offset-4 transition-colors md:hidden!">
+                        Say Hi
+                        <flux:icon.arrow-down variant="micro" class="size-4 transition-transform group-hover:translate-y-0.5"/>
+                    </a>
+                    <a href="#kit" class="group text-pale-night-black/80 hover:text-pale-night-black decoration-pale-night-blue/40 hover:decoration-pale-night-blue dark:text-pale-night-white/80 dark:hover:text-pale-night-white inline-flex items-center gap-1.5 font-medium underline underline-offset-4 transition-colors hidden! md:inline-flex!">
                         See My Tool Kit
                         <flux:icon.arrow-down variant="micro" class="size-4 transition-transform group-hover:translate-y-0.5"/>
                     </a>
