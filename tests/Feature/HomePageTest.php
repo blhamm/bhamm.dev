@@ -168,3 +168,25 @@ it('says ship it in the header color cycle with a triangle tail', function () {
         ->assertSee('class="bg-inherit absolute top-[calc(100%-1px)]', false)
         ->assertSee('[clip-path:polygon(0_0,100%_0,100%_100%)]', false);
 });
+
+test('a phone turned sideways gets compact hero, about, finale and footer layouts', function () {
+    expect(file_get_contents(resource_path('css/app.css')))
+        ->toContain('@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 500px));');
+
+    homePage()
+        ->assertSee('phone-landscape:max-w-2xl phone-landscape:translate-y-6', false)
+        ->assertSee('phone-landscape:min-h-32 phone-landscape:px-8 phone-landscape:py-6', false)
+        ->assertSee('md:h-148 phone-landscape:h-auto', false)
+        ->assertSee('<div class="flex flex-col justify-center phone-landscape:pb-12">', false)
+        ->assertSee('md:h-135 md:w-auto phone-landscape:h-auto phone-landscape:max-h-[75svh] phone-landscape:w-auto phone-landscape:max-w-full', false)
+        ->assertSee('phone-landscape:items-start phone-landscape:pt-[4.5rem]', false)
+        ->assertSee('phone-landscape:text-xs phone-landscape:leading-5', false)
+        ->assertSee('phone-landscape:w-14', false);
+});
+
+test('the brands label and comment hold one line each beside the logos', function () {
+    homePage()
+        ->assertSee('md:grid-cols-[max-content_minmax(0,1fr)]', false)
+        ->assertSee('tracking-[0.2em] whitespace-nowrap uppercase', false)
+        ->assertSee('text-sm whitespace-nowrap"><span', false);
+});

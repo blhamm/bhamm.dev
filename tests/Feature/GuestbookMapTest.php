@@ -177,6 +177,11 @@ test('guestbook buttons use pale night green', function () {
 
 test('guestbook privacy link sits close under the sign button', function () {
     expect(file_get_contents(resource_path('views/livewire/guestbook-map.blade.php')))
-        ->toContain('<div class="relative z-10 flex flex-col items-center justify-center gap-1 w-full md:w-auto">')
+        ->toContain('<div class="relative z-10 flex flex-col items-center justify-center gap-1 w-full md:w-auto md:shrink-0">')
         ->toContain('inline-flex min-h-11 items-center gap-1.5 px-2 text-[13px]');
+});
+
+test('the sign button keeps its label on one line beside the intro', function () {
+    expect(file_get_contents(resource_path('views/livewire/guestbook-map.blade.php')))
+        ->toContain('w-full whitespace-nowrap sm:w-auto">'."\n".'                            Sign the Guestbook');
 });

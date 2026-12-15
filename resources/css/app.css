@@ -71,6 +71,10 @@ html.lenis body {
 
 @variant dark (&:where(.dark, .dark *));
 
+/* A phone turned sideways: md-wide but only ~400px tall, so the md layouts
+   built for tall screens overflow. Declared after the breakpoints, so it wins. */
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 500px));
+
 [x-cloak] { display: none !important; }
 
  @utility no-scrollbar {

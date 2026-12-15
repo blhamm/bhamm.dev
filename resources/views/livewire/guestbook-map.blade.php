@@ -99,7 +99,7 @@ new class extends Component {
         </div>
 
         {{-- The privacy link's 44px tap target already pads it, so only a small gap is added. --}}
-        <div class="relative z-10 flex flex-col items-center justify-center gap-1 w-full md:w-auto">
+        <div class="relative z-10 flex flex-col items-center justify-center gap-1 w-full md:w-auto md:shrink-0">
 
             @if($authenticated)
                 <div
@@ -122,7 +122,7 @@ new class extends Component {
                 <div class="relative z-10 w-full sm:w-auto">
                     <flux:dropdown align="center" class="w-full sm:w-auto">
                         <x-button icon-trailing="chevron-down"
-                                  class="bg-pale-night-green hover:bg-pale-night-green/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full sm:w-auto">
+                                  class="bg-pale-night-green hover:bg-pale-night-green/80 text-pale-night-black ring-pale-night-black/10 dark:ring-white/20 w-full whitespace-nowrap sm:w-auto">
                             Sign the Guestbook
                         </x-button>
 

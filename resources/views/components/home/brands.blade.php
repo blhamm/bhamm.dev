@@ -25,11 +25,11 @@
      logos to its right (side by side from tablets up). Like the explorer, it is pulled onto
      the rule above and mb-12 lands the rule below on its bottom edge. --}}
 <section id="experience" class="relative -mt-[calc(3rem+1px)] mb-12" aria-labelledby="experience-label" x-data="{ paused: false }">
-    <div class="mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1360px]:border-x dark:border-frame dark:bg-frame">
+    <div class="mx-auto grid w-full max-w-7xl gap-px border-t border-zinc-200 bg-zinc-200 md:grid-cols-[max-content_minmax(0,1fr)] lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1360px]:border-x dark:border-frame dark:bg-frame">
         <div class="bg-pale-night-white dark:bg-pale-night-black flex items-center justify-between gap-4 py-4 pr-3 pl-6 md:py-5">
             <div class="flex flex-col gap-1.5">
-                <p id="experience-label" class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 text-[13px] tracking-[0.2em] uppercase">Brands I've Shipped For</p>
-                <p class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 text-sm"><span class="text-pale-night-black/45 dark:text-pale-night-white/45">//</span> Travel, finance &amp; hospitality</p>
+                <p id="experience-label" class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 text-[13px] tracking-[0.2em] whitespace-nowrap uppercase">Brands I've Shipped For</p>
+                <p class="font-brand text-pale-night-black/60 dark:text-pale-night-white/60 text-sm whitespace-nowrap"><span class="text-pale-night-black/45 dark:text-pale-night-white/45">//</span> Travel, finance &amp; hospitality</p>
             </div>
             {{-- WCAG 2.2.2: anything that moves for more than five seconds needs a way to stop it.
                  Reduced motion never starts the strip, so the button has nothing to do there. --}}

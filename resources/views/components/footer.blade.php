@@ -1,7 +1,7 @@
 {{-- overflow-x-clip keeps the elephant's entrance from the right edge from scrolling the page sideways; overflow-y stays visible so it can stand above the border. --}}
 <footer class="bg-pale-night-white dark:bg-pale-night-black relative mt-auto overflow-x-clip border-t border-zinc-200 dark:border-frame">
     {{-- The PHP elephant, standing on the footer's top line at the page's center: body center (43% across the image, the tail trails right) on the middle, feet on the line. ship-it.js runs it in from the right as the footer arrives. --}}
-    <div data-footer-elephant class="pointer-events-none absolute bottom-[calc(100%+1px)] left-[calc(50%-36px*0.86)] w-[72px] md:left-[calc(50%-48px*0.86)] md:w-24" aria-hidden="true">
+    <div data-footer-elephant class="pointer-events-none absolute bottom-[calc(100%+1px)] left-[calc(50%-36px*0.86)] w-[72px] md:left-[calc(50%-48px*0.86)] md:w-24 phone-landscape:left-[calc(50%-28px*0.86)] phone-landscape:w-14" aria-hidden="true">
         {{-- What it says once it stops: a bubble above its head in the header .dev color cycle (see
              .footer-bubble in app.css), squared off like the terminal, its tail a triangle slanting down and in toward the head. --}}
         <span data-footer-elephant-bubble class="footer-bubble font-brand text-pale-night-white dark:text-pale-night-black absolute bottom-[calc(100%+12px)] left-[-18%] block origin-bottom-left rounded-[3px] px-2.5 py-1.5 text-xs leading-none font-bold whitespace-nowrap shadow-[0_8px_18px_-8px_rgba(41,45,62,0.55)] md:text-sm dark:shadow-[0_8px_18px_-8px_rgba(0,0,0,0.7)]">

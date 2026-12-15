@@ -5,8 +5,8 @@
         id="about"
         class="relative"
     >
-        <div class="relative grid gap-10 md:h-148 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div class="flex flex-col justify-center">
+        <div class="relative grid gap-10 md:h-148 phone-landscape:h-auto md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div class="flex flex-col justify-center phone-landscape:pb-12">
                 {{-- Two lines, one heading. The caret sits on the last line: the first span
                      ends where the sentence breaks, and a caret there stops at the break. --}}
                 <h2 class="text-pale-night-black dark:text-pale-night-white mb-5 flex flex-col items-start text-xl font-bold md:text-4xl">
@@ -53,7 +53,7 @@
             {{-- Bleeds past the page padding so the photo meets the screen edge on phones and the frame rail on desktop, rather than stopping short with a hard cut. --}}
             <div class="relative -mx-4 flex items-end justify-end overflow-hidden sm:-mx-6 md:mx-0 md:-mr-6 lg:-mr-8">
                 <div class="pointer-events-none absolute bottom-[18%] left-1/2 aspect-square w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.09),rgba(255,255,255,0.03)_45%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(130,170,255,0.05),rgba(130,170,255,0.015)_45%,transparent_70%)]" aria-hidden="true"></div>
-                <img class="relative block h-auto w-full max-w-none md:h-135 md:w-auto" src="/images/me2-1024.webp" srcset="/images/me2-1024.webp 1024w, /images/me2.webp 2030w" sizes="(min-width: 768px) 502px, 298px" width="1024" height="1102" loading="lazy" decoding="async" alt="Brandon Hamm">
+                <img class="relative block h-auto w-full max-w-none md:h-135 md:w-auto phone-landscape:h-auto phone-landscape:max-h-[75svh] phone-landscape:w-auto phone-landscape:max-w-full" src="/images/me2-1024.webp" srcset="/images/me2-1024.webp 1024w, /images/me2.webp 2030w" sizes="(min-width: 768px) 502px, 298px" width="1024" height="1102" loading="lazy" decoding="async" alt="Brandon Hamm">
             </div>
         </div>
     </section>
