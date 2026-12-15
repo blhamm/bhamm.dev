@@ -45,12 +45,14 @@
                 </svg>
             </a>
         </div>
-        {{-- Phones stack it, the shorter copyright line on top; from md it runs as one line.
+        {{-- The copyright, then the status, its live dot standing in for a separator. Phones stack
+             them; from md they run as one line.
              The logo file pads its mark with 2/9 of its height above and below, so the image drops
-             by that much (about 0.32em at these sizes) to stand the mark on the text's baseline. --}}
-        <p class="order-1 flex flex-col-reverse font-brand text-xs leading-6 text-pale-night-black/70 md:block md:text-[13px] dark:text-zinc-400">
-            <span><span aria-hidden="true" class="bg-ink-green dark:bg-pale-night-green mr-2 inline-block size-1.5 rounded-full align-middle motion-safe:animate-pulse"></span><span class="max-md:hidden">production &middot; </span>deployed on <a href="https://cloud.laravel.com" class="relative after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']"><img src="/images/brands/laravel-cloud-logo.png" alt="Laravel Cloud" class="inline-block h-4 w-auto align-[-0.32em] invert md:h-[18px] dark:invert-0" width="973" height="180" /></a></span><span class="hidden md:inline" aria-hidden="true"> &middot; </span>
+             by that much (0.26em on phones, 0.32em from md) to stand the mark on the text's baseline.
+             Phones keep the lines tight, the logo small enough not to push its line taller. --}}
+        <p class="order-1 flex flex-col font-brand text-xs leading-4 text-pale-night-black/70 md:block md:text-[13px] md:leading-6 dark:text-zinc-400">
             <span>&copy; {{ date('Y') }} Brandon Hamm</span>
+            <span><span aria-hidden="true" class="bg-ink-green dark:bg-pale-night-green mr-2 inline-block size-1.5 rounded-full align-middle motion-safe:animate-pulse"></span><span class="max-md:hidden">production <span aria-hidden="true">-&gt;</span> </span>deployed on <a href="https://cloud.laravel.com" class="relative after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']"><img src="/images/brands/laravel-cloud-logo.png" alt="Laravel Cloud" class="inline-block h-3.5 w-auto align-[-0.26em] invert md:h-[18px] md:align-[-0.32em] dark:invert-0" width="973" height="180" /></a></span>
         </p>
     </div>
 </footer>

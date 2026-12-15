@@ -83,9 +83,9 @@ it('credits the stack and links the profiles in the footer', function () {
         'href="https://github.com/blhamm"',
         'href="https://www.linkedin.com/in/blhamm/"',
         'href="https://dev-null.sh/@blhamm"',
+        '&copy;',
         'href="https://cloud.laravel.com"',
         'alt="Laravel Cloud"',
-        '&copy;',
     ], false);
 });
 
@@ -138,8 +138,8 @@ it('keeps the footer a nav-height status bar and still walks the elephant in', f
     homePage()
         ->assertSee('<footer class="bg-pale-night-white dark:bg-pale-night-black relative mt-auto overflow-x-clip border-t border-zinc-200 dark:border-frame">', false)
         ->assertSee('class="relative mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 md:h-16 md:py-0 lg:px-8"', false)
-        ->assertSee('<span class="max-md:hidden">production &middot; </span>deployed on', false)
-        ->assertSee('flex flex-col-reverse font-brand', false)
+        ->assertSee('<span class="max-md:hidden">production <span aria-hidden="true">-&gt;</span> </span>deployed on', false)
+        ->assertSee('flex flex-col font-brand', false)
         ->assertDontSee('Proudly hosted', false)
         ->assertDontSee('py-12 dark:border-frame', false);
 

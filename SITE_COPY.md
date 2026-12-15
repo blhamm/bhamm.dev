@@ -346,9 +346,9 @@ Source: `resources/views/components/footer.blade.php`
 |---|---|---|
 | Elephant speech bubble (animated in by js) | ship it! | :8 |
 | Social links (screen-reader names) | GitHub · LinkedIn · dev/null | :32, 36, 40 |
-| Status | ● production (dot decorative; "production" hidden on phones) | :48 |
-| Hosting credit | deployed on [Laravel Cloud logo] (alt: Laravel Cloud) | :49 |
-| Copyright | © {{ current year }} Brandon Hamm | :50 |
+| Copyright | © {{ current year }} Brandon Hamm | :53 |
+| Status | ● production -> (dot and arrow decorative; "production ->" hidden on phones) | :54 |
+| Hosting credit | deployed on [Laravel Cloud logo] (alt: Laravel Cloud) | :54 |
 
 ## 10. AI-facing copy
 
