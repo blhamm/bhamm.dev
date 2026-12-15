@@ -1,3 +1,18 @@
+@php
+    $onHome = request()->routeIs('home');
+    $sections = [
+        'hero' => 'Home',
+        'about' => 'About',
+        'expertise' => 'Expertise',
+        'guestbook' => 'Guestbook',
+        'kit' => 'Tool Kit',
+    ];
+    $pages = [
+        'blog.*' => ['blog.index', 'Blog'],
+        'case-studies.*' => ['case-studies.index', 'Case Studies'],
+    ];
+@endphp
+
 <header
     x-data="{
         mobileMenuOpen: false,
@@ -32,13 +47,22 @@
                 >bhamm<span class="header-dev">.dev</span></a>
         </div>
 
-        <div class="hidden items-center gap-8 text-pale-night-black md:flex dark:text-zinc-400">
+        <div class="hidden items-center gap-1 text-pale-night-black md:flex lg:gap-4 xl:gap-8 dark:text-zinc-400">
             <flux:navlist variant="pills" aria-label="Primary" class="flex-row items-center">
-                <flux:navlist.item href="#hero" x-bind:data-current="currentSection === 'hero'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Home</flux:navlist.item>
-                <flux:navlist.item href="#about" x-bind:data-current="currentSection === 'about'" class="data-current:text-pale-night-black! dark:data-current:text-white!">About</flux:navlist.item>
-                <flux:navlist.item href="#expertise" x-bind:data-current="currentSection === 'expertise'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Expertise</flux:navlist.item>
-                <flux:navlist.item href="#guestbook" x-bind:data-current="currentSection === 'guestbook'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Guestbook</flux:navlist.item>
-                <flux:navlist.item href="#kit" x-bind:data-current="currentSection === 'kit'" class="data-current:text-pale-night-black! dark:data-current:text-white!">Tool Kit</flux:navlist.item>
+                @foreach ($sections as $id => $label)
+                    @if ($onHome)
+                        <flux:navlist.item href="#{{ $id }}" x-bind:data-current="currentSection === '{{ $id }}'" class="data-current:text-pale-night-black! dark:data-current:text-white! px-2! xl:px-3!">{{ $label }}</flux:navlist.item>
+                    @else
+                        <flux:navlist.item href="/#{{ $id }}" class="data-current:text-pale-night-black! dark:data-current:text-white! px-2! xl:px-3!">{{ $label }}</flux:navlist.item>
+                    @endif
+                @endforeach
+                @foreach ($pages as $pattern => [$route, $label])
+                    @if (request()->routeIs($pattern))
+                        <flux:navlist.item href="{{ route($route) }}" data-current aria-current="page" class="data-current:text-pale-night-black! dark:data-current:text-white! px-2! xl:px-3!">{{ $label }}</flux:navlist.item>
+                    @else
+                        <flux:navlist.item href="{{ route($route) }}" class="data-current:text-pale-night-black! dark:data-current:text-white! px-2! xl:px-3!">{{ $label }}</flux:navlist.item>
+                    @endif
+                @endforeach
             </flux:navlist>
         </div>
 
@@ -84,20 +108,20 @@
         x-transition:leave-end="opacity-0 -translate-y-4"
         @click.away="mobileMenuOpen = false"
         id="mobile-menu"
-        class="absolute top-full left-0 z-50 w-full border-b border-zinc-200 bg-pale-night-white shadow-xl md:hidden dark:border-zinc-800 dark:bg-pale-night-darker"
+        class="absolute top-full left-0 z-50 max-h-[calc(100dvh-4rem)] w-full overflow-y-auto border-b border-zinc-200 bg-pale-night-white shadow-xl md:hidden dark:border-zinc-800 dark:bg-pale-night-darker"
         x-cloak
     >
         <flux:navlist variant="outline" aria-label="Mobile" class="space-y-6 px-6 py-12">
-            <flux:navlist.item href="#hero" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
-                Home</flux:navlist.item>
-            <flux:navlist.item href="#about" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
-                About</flux:navlist.item>
-            <flux:navlist.item href="#expertise" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
-                Expertise</flux:navlist.item>
-            <flux:navlist.item href="#guestbook" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
-                Guestbook</flux:navlist.item>
-            <flux:navlist.item href="#kit" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">
-                Tool Kit</flux:navlist.item>
+            @foreach ($sections as $id => $label)
+                <flux:navlist.item href="{{ $onHome ? '#'.$id : '/#'.$id }}" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">{{ $label }}</flux:navlist.item>
+            @endforeach
+            @foreach ($pages as $pattern => [$route, $label])
+                @if (request()->routeIs($pattern))
+                    <flux:navlist.item href="{{ route($route) }}" x-on:click="mobileMenuOpen = false" data-current aria-current="page" class="py-4 text-3xl font-bold">{{ $label }}</flux:navlist.item>
+                @else
+                    <flux:navlist.item href="{{ route($route) }}" x-on:click="mobileMenuOpen = false" class="py-4 text-3xl font-bold">{{ $label }}</flux:navlist.item>
+                @endif
+            @endforeach
         </flux:navlist>
     </div>
 </header>

@@ -575,3 +575,482 @@ html:not(.dark) :is(
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
+
+/* Reading pages. The column is 66 characters of the face in use, plus the
+   padding, so a monospace switch keeps the line length and recenters. */
+.reading-column {
+  box-sizing: border-box;
+  width: min(100%, calc(66ch + 2rem));
+  margin-inline: auto;
+  padding-inline: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.reading-body,
+.case-body {
+  color: color-mix(in oklab, var(--color-pale-night-black) 88%, transparent);
+}
+
+.case-body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+html.reading-mono .reading-body {
+  font-family: var(--font-brand);
+  font-weight: 450;
+}
+
+html.dark .reading-body,
+html.dark .case-body {
+  color: color-mix(in oklab, var(--color-pale-night-white) 88%, transparent);
+}
+
+.reading-body :is(h2, h3, h4),
+.case-body :is(h2, h3, h4) {
+  color: var(--color-pale-night-black);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+  scroll-margin-top: 8rem;
+}
+
+html.dark .reading-body :is(h2, h3, h4),
+html.dark .case-body :is(h2, h3, h4) {
+  color: var(--color-pale-night-white);
+}
+
+.reading-body h2,
+.case-body h2 {
+  margin: 2.4rem 0 0.65rem;
+  font-size: 1.5rem;
+}
+
+.reading-body h3,
+.case-body h3 {
+  margin: 1.8rem 0 0.45rem;
+  font-size: 1.2rem;
+}
+
+.reading-body p,
+.case-body p {
+  margin: 1.05rem 0;
+}
+
+.reading-body > :first-child,
+.case-body > :first-child {
+  margin-top: 0;
+}
+
+.reading-body :is(a),
+.case-body :is(a) {
+  color: var(--color-ink-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in oklab, var(--color-ink-blue) 45%, transparent);
+}
+
+html.dark .reading-body :is(a),
+html.dark .case-body :is(a) {
+  color: var(--color-pale-night-blue);
+  text-decoration-color: color-mix(in oklab, var(--color-pale-night-blue) 55%, transparent);
+}
+
+.reading-body a:hover,
+.case-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.reading-body strong,
+.case-body strong {
+  font-weight: 650;
+  color: var(--color-pale-night-black);
+}
+
+html.dark .reading-body strong,
+html.dark .case-body strong {
+  color: var(--color-pale-night-white);
+}
+
+.reading-body :is(ul, ol),
+.case-body :is(ul, ol) {
+  margin: 1.15rem 0;
+  padding-left: 1.25rem;
+}
+
+.reading-body ul,
+.case-body ul {
+  list-style: disc;
+}
+
+.reading-body ol,
+.case-body ol {
+  list-style: decimal;
+}
+
+.reading-body li + li,
+.case-body li + li {
+  margin-top: 0.4rem;
+}
+
+.reading-body li::marker,
+.case-body li::marker {
+  color: var(--color-ink-blue);
+}
+
+html.dark .reading-body li::marker,
+html.dark .case-body li::marker {
+  color: var(--color-pale-night-blue);
+}
+
+.reading-body blockquote,
+.case-body blockquote {
+  position: relative;
+  margin: 1.75rem 0;
+  padding: 0.1rem 0 0.1rem 1.6rem;
+  font-family: var(--font-brand);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--color-pale-night-black) 80%, transparent);
+}
+
+html.dark .reading-body blockquote,
+html.dark .case-body blockquote {
+  color: color-mix(in oklab, var(--color-pale-night-white) 80%, transparent);
+}
+
+.reading-body blockquote::before,
+.case-body blockquote::before {
+  content: ">";
+  position: absolute;
+  top: 0.1rem;
+  left: 0;
+  color: #0090f7;
+}
+
+.reading-body :not(pre) > code,
+.case-body :not(pre) > code {
+  font-family: var(--font-brand);
+  font-size: 0.86em;
+  padding: 0.08em 0.35em;
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--color-pale-night-black) 6%, transparent);
+}
+
+html.dark .reading-body :not(pre) > code,
+html.dark .case-body :not(pre) > code {
+  background: color-mix(in oklab, var(--color-pale-night-white) 8%, transparent);
+}
+
+/* A caption is a paragraph whose only child is emphasis. */
+.reading-body p:has(> em:only-child),
+.case-body p:has(> em:only-child) {
+  margin-top: 0.35rem;
+  font-family: var(--font-brand);
+  font-size: 0.78rem;
+  font-style: normal;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--color-pale-night-black) 62%, transparent);
+}
+
+.reading-body p:has(> em:only-child) em,
+.case-body p:has(> em:only-child) em {
+  font-style: normal;
+}
+
+html.dark .reading-body p:has(> em:only-child),
+html.dark .case-body p:has(> em:only-child) {
+  color: color-mix(in oklab, var(--color-pale-night-white) 62%, transparent);
+}
+
+.reading-body hr,
+.case-body hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid rgb(228 228 231);
+}
+
+html.dark .reading-body hr,
+html.dark .case-body hr {
+  border-top-color: var(--color-frame);
+}
+
+.reading-body img,
+.case-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.75rem 0 0.5rem;
+  border: 1px solid rgb(228 228 231);
+}
+
+html.dark .reading-body img,
+html.dark .case-body img {
+  border-color: var(--color-frame);
+}
+
+.table-scroll {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table-scroll :is(th, td) {
+  border-bottom: 1px solid rgb(228 228 231);
+  padding: 0.6rem 0.85rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+html.dark .table-scroll :is(th, td) {
+  border-bottom-color: var(--color-frame);
+}
+
+.table-scroll th {
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-pale-night-black) 62%, transparent);
+}
+
+html.dark .table-scroll th {
+  color: color-mix(in oklab, var(--color-pale-night-white) 62%, transparent);
+}
+
+.code-block {
+  margin: 1.75rem 0;
+  border: 1px solid rgb(228 228 231);
+  background: color-mix(in oklab, var(--color-pale-night-black) 3.5%, var(--color-pale-night-white));
+  color: var(--color-pale-night-black);
+  overflow: hidden;
+}
+
+html.dark .code-block {
+  border-color: var(--color-frame);
+  background: var(--color-pale-night-darker);
+  color: var(--color-pale-night-white);
+}
+
+.code-label {
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid rgb(228 228 231);
+  font-family: var(--font-brand);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-pale-night-black) 50%, transparent);
+}
+
+html.dark .code-label {
+  border-bottom-color: var(--color-frame);
+  color: color-mix(in oklab, var(--color-pale-night-white) 50%, transparent);
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-brand);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.code-block code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.code-block .hljs-keyword,
+.code-block .hljs-selector-tag {
+  color: var(--color-ink-purple);
+}
+
+.code-block .hljs-string,
+.code-block .hljs-regexp {
+  color: var(--color-ink-green);
+}
+
+.code-block .hljs-number,
+.code-block .hljs-literal {
+  color: var(--color-ink-orange);
+}
+
+.code-block .hljs-title,
+.code-block .hljs-section,
+.code-block .hljs-title.function_ {
+  color: var(--color-ink-blue);
+}
+
+.code-block .hljs-built_in,
+.code-block .hljs-type,
+.code-block .hljs-attr {
+  color: var(--color-ink-teal);
+}
+
+.code-block .hljs-attribute,
+.code-block .hljs-variable,
+.code-block .hljs-property {
+  color: var(--color-ink-red);
+}
+
+.code-block .hljs-comment,
+.code-block .hljs-quote {
+  color: color-mix(in oklab, var(--color-pale-night-black) 55%, transparent);
+  font-style: italic;
+}
+
+html.dark .code-block .hljs-keyword,
+html.dark .code-block .hljs-selector-tag {
+  color: var(--color-pale-night-purple);
+}
+
+html.dark .code-block .hljs-string,
+html.dark .code-block .hljs-regexp {
+  color: var(--color-pale-night-green);
+}
+
+html.dark .code-block .hljs-number,
+html.dark .code-block .hljs-literal {
+  color: var(--color-pale-night-yellow);
+}
+
+html.dark .code-block .hljs-title,
+html.dark .code-block .hljs-section,
+html.dark .code-block .hljs-title.function_ {
+  color: var(--color-pale-night-blue);
+}
+
+html.dark .code-block .hljs-built_in,
+html.dark .code-block .hljs-type,
+html.dark .code-block .hljs-attr {
+  color: var(--color-pale-night-teal);
+}
+
+html.dark .code-block .hljs-attribute,
+html.dark .code-block .hljs-variable,
+html.dark .code-block .hljs-property {
+  color: var(--color-pale-night-red);
+}
+
+html.dark .code-block .hljs-comment,
+html.dark .code-block .hljs-quote {
+  color: color-mix(in oklab, var(--color-pale-night-white) 50%, transparent);
+}
+
+.reading-spinner {
+  display: inline-block;
+  width: 1ch;
+  font-family: var(--font-brand);
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--color-ink-blue);
+}
+
+html.dark .reading-spinner {
+  color: var(--color-pale-night-blue);
+}
+
+.reading-spinner::before {
+  content: "⠋";
+}
+
+.reading-track {
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-pale-night-black) 14%, transparent);
+  overflow: hidden;
+}
+
+html.dark .reading-track {
+  background: color-mix(in oklab, var(--color-pale-night-white) 18%, transparent);
+}
+
+.reading-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-ink-blue);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+}
+
+html.dark .reading-fill {
+  background: var(--color-pale-night-blue);
+}
+
+.font-choice,
+.reading-progress-toggle {
+  color: color-mix(in oklab, var(--color-pale-night-black) 70%, transparent);
+}
+
+.reading-progress-toggle {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-pale-night-black) 16%, transparent);
+}
+
+html:not(.reading-mono) .font-choice-sans,
+html.reading-mono .font-choice-mono,
+html:not([data-reading-progress="off"]) .reading-progress-toggle {
+  background: var(--color-pale-night-black);
+  color: var(--color-pale-night-white);
+  box-shadow: none;
+}
+
+html.dark .font-choice,
+html.dark .reading-progress-toggle {
+  color: color-mix(in oklab, var(--color-pale-night-white) 75%, transparent);
+}
+
+html.dark .reading-progress-toggle {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-pale-night-white) 22%, transparent);
+}
+
+html.dark:not(.reading-mono) .font-choice-sans,
+html.dark.reading-mono .font-choice-mono,
+html.dark:not([data-reading-progress="off"]) .reading-progress-toggle {
+  background: var(--color-pale-night-white);
+  color: var(--color-pale-night-black);
+  box-shadow: none;
+}
+
+html[data-reading-progress="off"] .reading-progress-cluster,
+html[data-reading-progress="off"] .when-progress-on,
+html:not([data-reading-progress="off"]) .when-progress-off {
+  display: none;
+}
+
+/* The spinner walks only while the page is moving, and not at all when the
+   reader has asked for less motion. The bar still fills. */
+@media (prefers-reduced-motion: no-preference) {
+  .reading-spinner.is-scrolling::before {
+    animation: reading-spinner 0.9s steps(10) infinite;
+  }
+
+  .reading-fill {
+    transition: transform 120ms linear;
+  }
+}
+
+@keyframes reading-spinner {
+  0% { content: "⠋"; }
+  10% { content: "⠙"; }
+  20% { content: "⠹"; }
+  30% { content: "⠸"; }
+  40% { content: "⠼"; }
+  50% { content: "⠴"; }
+  60% { content: "⠦"; }
+  70% { content: "⠧"; }
+  80% { content: "⠇"; }
+  90%, 100% { content: "⠏"; }
+}

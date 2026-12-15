@@ -20,10 +20,12 @@
         "laravel/pennant": "^1.24",
         "laravel/socialite": "^5.29",
         "laravel/tinker": "^3.0",
+        "league/commonmark": "^2.10",
         "livewire/blaze": "^1.0",
         "livewire/flux": "^2.1.1",
         "livewire/livewire": "^4.0",
         "livewire/volt": "^1.10",
+        "scrivo/highlight.php": "^9.18",
         "socialiteproviders/apple": "^5.10",
         "socialiteproviders/github": "^4.1",
         "socialiteproviders/google": "^4.1"
