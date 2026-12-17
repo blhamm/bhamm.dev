@@ -4,6 +4,9 @@ namespace App\Services;
 
 use App\Contracts\GeocodingInterface;
 
+/**
+ * @phpstan-import-type GeocodeResult from \App\Contracts\GeocodingInterface
+ */
 class GeocodeService implements GeocodingInterface
 {
     public function __construct(
@@ -14,7 +17,7 @@ class GeocodeService implements GeocodingInterface
     /**
      * Lookup location data for an IP address or query.
      *
-     * @return array<string, string|float|null>
+     * @return GeocodeResult
      */
     public function lookup(?string $query): array
     {

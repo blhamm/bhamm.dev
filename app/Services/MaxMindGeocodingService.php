@@ -6,13 +6,16 @@ use App\Contracts\GeocodingInterface;
 use GeoIp2\Database\Reader;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * @phpstan-import-type GeocodeResult from \App\Contracts\GeocodingInterface
+ */
 class MaxMindGeocodingService implements GeocodingInterface
 {
     /**
      * Lookup location data for an IP address using MaxMind GeoIP2.
      *
      * @param  string|null  $query  IP address
-     * @return array<string, string|float|null>
+     * @return GeocodeResult
      */
     public function lookup(?string $query): array
     {

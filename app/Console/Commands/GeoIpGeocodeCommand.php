@@ -8,6 +8,9 @@ use App\Services\GeocodeService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 
+/**
+ * @phpstan-import-type GeocodeResult from \App\Contracts\GeocodingInterface
+ */
 class GeoIpGeocodeCommand extends Command
 {
     /**
@@ -244,7 +247,7 @@ class GeoIpGeocodeCommand extends Command
     }
 
     /**
-     * @param  array<string, string|float|null>  $location
+     * @param  GeocodeResult  $location
      */
     private function storeMaxMindLocation(Signee|Visitor $record, array $location): void
     {

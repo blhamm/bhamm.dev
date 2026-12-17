@@ -6,11 +6,15 @@ use App\Contracts\GeocodingInterface;
 use Geocodio\Geocodio;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * @phpstan-import-type GeocodeResult from \App\Contracts\GeocodingInterface
+ */
 class GeocodioGeocodingService implements GeocodingInterface
 {
     /**
-     * @return array<string, string|float|null> $items
-     *                                          Geocode an address query using Geocodio API.
+     * Geocode an address query using the Geocodio API.
+     *
+     * @return GeocodeResult
      */
     public function lookup(string $query): array
     {
