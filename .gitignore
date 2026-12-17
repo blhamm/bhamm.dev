@@ -37,3 +37,4 @@ docs/
 /.claude/
 /.ai/mcp/
 /docs/
+storage/framework/testing-geolite.mmdb

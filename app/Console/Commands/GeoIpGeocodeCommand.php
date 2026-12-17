@@ -85,8 +85,6 @@ class GeoIpGeocodeCommand extends Command
                     continue;
                 }
 
-                $locationQuery = $ip; // Default to IP if MaxMind fails
-
                 $location = $geocodeService->lookup($ip);
                 $city = $location['city'];
                 $state = $location['state'];
@@ -101,14 +99,19 @@ class GeoIpGeocodeCommand extends Command
                     continue;
                 }
 
-                if ($city && $state) {
-                    $locationQuery = "$city, $state, $country";
-                    $ipToLocation[$ip] = [
-                        'city' => $city,
-                        'state' => $state,
-                        'country' => $country,
-                    ];
+                $locationQuery = $this->placeName($city, $state, $country);
+
+                if ($locationQuery === null) {
+                    $this->warn("Skipped $ip: MaxMind can't place it, and only place names go to Geocodio.");
+
+                    continue;
                 }
+
+                $ipToLocation[$ip] = [
+                    'city' => $city,
+                    'state' => $state,
+                    'country' => $country,
+                ];
 
                 $locationsToGeocode[$locationQuery][] = $record;
             }
@@ -219,6 +222,20 @@ class GeoIpGeocodeCommand extends Command
         $this->info("Re-geocoded {$updated} records from MaxMind. Skipped {$skipped}.");
 
         return 0;
+    }
+
+    /**
+     * The place MaxMind found for an IP, as the query Geocodio gets: a city, with its state and
+     * country when known. Null when MaxMind has no city, so an IP address is never sent instead:
+     * the privacy policy promises IPs stay on this server, and Geocodio can't place one anyway.
+     */
+    private function placeName(?string $city, ?string $state, ?string $country): ?string
+    {
+        if (blank($city)) {
+            return null;
+        }
+
+        return implode(', ', array_filter([$city, $state, $country], fn (?string $part): bool => filled($part)));
     }
 
     private function hasCoordinates(mixed $latitude, mixed $longitude): bool
