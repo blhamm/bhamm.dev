@@ -14,7 +14,14 @@ class GeocodeService implements GeocodingInterface
     /**
      * Lookup location data for an IP address or query.
      *
-     * @return array<string, string|float|null>
+     * @return array{
+     *     city: string|null,
+     *     state: string|null,
+     *     country: string|null,
+     *     latitude: float|null,
+     *     longitude: float|null,
+     *     place_id: string|null
+     * }
      */
     public function lookup(?string $query): array
     {

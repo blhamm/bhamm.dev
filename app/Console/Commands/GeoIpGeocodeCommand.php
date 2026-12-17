@@ -244,7 +244,14 @@ class GeoIpGeocodeCommand extends Command
     }
 
     /**
-     * @param  array<string, string|float|null>  $location
+     * @param  array{
+     *     city: string|null,
+     *     state: string|null,
+     *     country: string|null,
+     *     latitude: float|null,
+     *     longitude: float|null,
+     *     place_id: string|null
+     * }  $location
      */
     private function storeMaxMindLocation(Signee|Visitor $record, array $location): void
     {

@@ -9,8 +9,16 @@ use Illuminate\Support\Facades\Log;
 class GeocodioGeocodingService implements GeocodingInterface
 {
     /**
-     * @return array<string, string|float|null> $items
-     *                                          Geocode an address query using Geocodio API.
+     * Geocode an address query using the Geocodio API.
+     *
+     * @return array{
+     *     city: string|null,
+     *     state: string|null,
+     *     country: string|null,
+     *     latitude: float|null,
+     *     longitude: float|null,
+     *     place_id: string|null
+     * }
      */
     public function lookup(string $query): array
     {
@@ -45,12 +53,12 @@ class GeocodioGeocodingService implements GeocodingInterface
                 $components = $data['address_components'] ?? [];
 
                 return [
-                    'city' => $components['city'] ?? null,
-                    'state' => $components['state'] ?? null,
-                    'country' => $components['country'] ?? null,
-                    'latitude' => $lat,
-                    'longitude' => $lng,
-                    'place_id' => $formattedAddress,
+                    'city' => is_string($components['city'] ?? null) ? $components['city'] : null,
+                    'state' => is_string($components['state'] ?? null) ? $components['state'] : null,
+                    'country' => is_string($components['country'] ?? null) ? $components['country'] : null,
+                    'latitude' => is_numeric($lat) ? (float) $lat : null,
+                    'longitude' => is_numeric($lng) ? (float) $lng : null,
+                    'place_id' => is_string($formattedAddress) ? $formattedAddress : null,
                 ];
             }
         } catch (\Exception $e) {
